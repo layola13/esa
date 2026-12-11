@@ -143,13 +143,13 @@ impl Translator {
     }
 
     /// Lower one record field value to (type, code, static value). A
-    /// string literal (or a variable holding a static string)
-    /// becomes Bytes via bytes_from_str, like map values — a char
-    /// list's length is part of its type, so it cannot be a struct
-    /// field. Atoms (including the `undefined` default) are stored
-    /// with the module-global code. Tuple/list/map values are
-    /// refused 4012; a dynamic (non-static) string is refused 4012
-    /// too — only a statically known string can become Bytes.
+    /// string literal (or a variable holding a static string) and
+    /// a static binary (literal or bound, any bytes) become Bytes
+    /// via bytes_from_static, like map values — a char list's
+    /// length is part of its type, so it cannot be a struct field.
+    /// Atoms (including the `undefined` default) are stored with
+    /// the module-global code. Tuple/list/map values are refused
+    /// 4012; a dynamic (non-static) string is refused 4012 too.
     fn lower_record_field(
         &mut self,
         node: &Node,
@@ -209,7 +209,8 @@ impl Translator {
             }
             return Err(Refusal::new(
                 "4012",
-                "record field list value not supported (only strings)".to_string(),
+                "record field list value not supported                  (only static strings and binaries)"
+                    .to_string(),
             ));
         }
         match v.ty {

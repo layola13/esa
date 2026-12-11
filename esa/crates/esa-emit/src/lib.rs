@@ -24,6 +24,7 @@ pub mod bifs_tuple_lists;
 pub mod bllist;
 pub mod binfn;
 pub mod bind;
+pub mod bytes_mat;
 pub mod bytes_scan;
 pub mod call;
 pub mod call_fallback;
