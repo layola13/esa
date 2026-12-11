@@ -285,8 +285,13 @@ impl Translator {
             // callers are match-statement semantics (case clauses
             // refuse Bin
             // patterns earlier), so an unconditional trap is exact.
-            let p = self.panic();
-            w.w(&format!("panic({});", p));
+            // binary2 (muse 48095): a binary literal carries
+            // Ty::List array layout but statik=Bytes (e51c19c);
+            // it is a true binary, not a list, so no trap.
+            if !matches!(val.statik, Some(Value::Bytes(_))) {
+                let p = self.panic();
+                w.w(&format!("panic({});", p));
+            }
             let (arr, ln) = match &val.code {
                 Code::Pair(a, l) => (a.clone(), l.clone()),
                 _ => unreachable!(),
