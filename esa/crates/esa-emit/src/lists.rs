@@ -377,9 +377,9 @@ impl Translator {
         let cnt = self.tmp();
         let idx = self.tmp();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             out,
-            vec![zero; n].join(", ")
+            crate::nest_pair::repeat_array(zero, n)
         ));
         w.w(&format!("let {} = 0;", cnt));
         w.w(&format!("let {} = 0;", idx));
@@ -576,9 +576,9 @@ impl Translator {
         let out = self.tmp();
         let idx = self.tmp();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             out,
-            vec!["0"; n_a + n_b].join(", ")
+            crate::nest_pair::repeat_array("0", n_a + n_b)
         ));
         w.w(&format!("let {} = 0;", idx));
         w.open(&format!("while {} < {}", idx, len_a));

@@ -45,7 +45,7 @@ fn main() -> i32 {
     let t8 = 2;
     let t9 = 2;
     let t10 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t4, v: t5 }], n: 1 };
-    let t11 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t11 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     if t10.n > 2 { panic(501); };
     let t12 = 0;
     while t12 < t10.n {
@@ -67,7 +67,7 @@ fn main() -> i32 {
     let t19 = 2;
     let t20 = 2;
     let t21 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t15, v: t16 }], n: 1 };
-    let t22 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t22 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     if t21.n > 2 { panic(502); };
     let t23 = 0;
     while t23 < t21.n {

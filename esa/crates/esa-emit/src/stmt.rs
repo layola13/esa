@@ -386,12 +386,12 @@ impl Translator {
                 }
             }
             Ty::Bytes => "bytes_new()".to_string(),
-            Ty::List(inner, m) => {
+            Ty::List(_, _) => {
                 // G34: the inner zero must itself be an array when
                 // the element is a nested list (zero_lit gives "0"
-                // for any List); zero_array recurses to any depth.
-                let izero = crate::nest_pair::zero_array(inner);
-                format!("[{}]", vec![izero; *m].join(", "))
+                // for any List); zero_array recurses to any depth
+                // and renders the repeat form (muse 48588).
+                crate::nest_pair::zero_array(&vet)
             }
             // G38 (B1): a hetero element zeroes per position
             // (zero_lit gives "0", which makes the out array
@@ -400,8 +400,11 @@ impl Translator {
             Ty::HeteroList(_) => crate::nest_pair::zero_array(&vet),
             _ => self.zero_lit(&vet),
         };
-        let zeros: Vec<String> = (0..n).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            tmp,
+            crate::nest_pair::repeat_array(&zero, n)
+        ));
         let idx = self.tmp();
         w.w(&format!("let {} = 0;", idx));
         w.open(&format!("while {} < {}", idx, ln));

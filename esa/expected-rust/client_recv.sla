@@ -36,7 +36,7 @@ struct MbRet {
 }
 
 fn sim_mailbox_new() -> SimMailbox {
-    return SimMailbox { q: [MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }, MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }], head: 0, tail: 0, ticks: 0, wait_until: 0 };
+    return SimMailbox { q: [MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }; 16], head: 0, tail: 0, ticks: 0, wait_until: 0 };
 }
 
 fn sim_send(mb: SimMailbox, tag: i64, v0: i64, v1: i64, v2: i64, v3: i64) -> SimMailbox {
@@ -54,6 +54,11 @@ fn sim_remove(mb: SimMailbox, idx: i64) -> SimMailbox {
     }
     mb.tail = mb.tail - 1;
     return mb;
+}
+
+fn srv_send_step(mb_srv: SimMailbox, caller: SimMailbox, self_pid: i64, tag: i64, v0: i64, v1: i64, v2: i64, v3: i64) -> RoundOut {
+    let m = sim_send(mb_srv, tag, v0, v1, v2, v3);
+    return srv_round(m, caller, self_pid);
 }
 
 fn srv_round(mb_in: SimMailbox, caller_in: SimMailbox, self_pid: i64) -> RoundOut {
@@ -105,8 +110,7 @@ fn main() -> i32 {
     let mb_S = sim_mailbox_new();
     let alive_S = true;
     // SEQ-SIM-MB: S ! msg -> enqueue + srv_round() (diagnostic 3001)
-    mb_S = sim_send(mb_S, 1, 0, 0, 0, 0);
-    let t7 = srv_round(mb_S, mb_main, 1);
+    let t7 = srv_send_step(mb_S, mb_main, 1, 1, 0, 0, 0, 0);
     mb_S = t7.mb;
     mb_main = t7.caller;
     if t7.exited { alive_S = false; };

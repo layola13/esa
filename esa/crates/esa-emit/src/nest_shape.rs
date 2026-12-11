@@ -104,19 +104,33 @@ fn shape_from_code(code: &str, true_len: usize, ty: &Ty) -> Result<NestShape, Re
         return Err(list_refusal());
     }
     let inner = strip_array_literal(code).ok_or_else(list_refusal)?;
+    // muse 48588: repeat-form literal `[z; n]` — every element is
+    // the same code; shape it as true_len copies of that element.
+    if let Some((elem, _count)) = crate::coerce::parse_repeat_literal(inner) {
+        let parts = vec![elem; true_len];
+        return shape_from_parts(&parts, true_len, &elem_ty);
+    }
     let parts = split_top_level(inner);
+    shape_from_parts(&parts, true_len, &elem_ty)
+}
+
+fn shape_from_parts(
+    parts: &[String],
+    true_len: usize,
+    elem_ty: &Ty,
+) -> Result<NestShape, Refusal> {
     if parts.len() < true_len {
         return Err(list_refusal());
     }
     let mut elems = Vec::new();
     for p in parts.iter().take(true_len) {
         let p = p.trim();
-        match &elem_ty {
+        match elem_ty {
             Ty::List(_, _) => {
                 if !p.starts_with('[') {
                     return Err(list_refusal());
                 }
-                elems.push(shape_from_code(p, 1, &elem_ty)?);
+                elems.push(shape_from_code(p, 1, elem_ty)?);
             }
             _ => elems.push(NestShape::Scalar),
         }

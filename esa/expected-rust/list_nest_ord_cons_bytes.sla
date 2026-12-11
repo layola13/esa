@@ -50,14 +50,14 @@ fn mk(l: [Bytes; 2], l_len: i64) -> MkOut {
         t6 = t6 + 1;
     }
     let t7 = [1];
-    let t8 = [0];
+    let t8 = [0; 1];
     let t9 = 0;
     while t9 < 1 {
         t8[t9] = t7[t9];
         t9 = t9 + 1;
     }
     let t10 = [[l_len]];
-    let t11 = [[0]];
+    let t11 = [[0; 1]; 1];
     let t12 = 0;
     while t12 < 1 {
         t11[t12] = t10[t12];
@@ -88,14 +88,14 @@ fn main() -> i32 {
         t25[1 + t26] = t24.vals[t26];
         t26 = t26 + 1;
     }
-    let t27 = [[0], [0]];
+    let t27 = [[0; 1]; 2];
     t27[0] = [t17.n];
     let t28 = 0;
     while t28 < t24.n {
         t27[1 + t28] = t24.lens2[t28];
         t28 = t28 + 1;
     }
-    let t29 = [0, 0];
+    let t29 = [0; 2];
     t29[0] = 1;
     let t30 = 0;
     while t30 < t24.n {
@@ -355,14 +355,14 @@ fn main() -> i32 {
         t102[1 + t103] = t101.vals[t103];
         t103 = t103 + 1;
     }
-    let t104 = [[0], [0]];
+    let t104 = [[0; 1]; 2];
     t104[0] = [t94.n];
     let t105 = 0;
     while t105 < t101.n {
         t104[1 + t105] = t101.lens2[t105];
         t105 = t105 + 1;
     }
-    let t106 = [0, 0];
+    let t106 = [0; 2];
     t106[0] = 1;
     let t107 = 0;
     while t107 < t101.n {

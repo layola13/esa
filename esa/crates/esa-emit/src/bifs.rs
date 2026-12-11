@@ -494,9 +494,9 @@ impl Translator {
         let off = self.tmp();
         let j = self.tmp();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             out,
-            vec!["0"; 20].join(", ")
+            crate::nest_pair::repeat_array("0", 20)
         ));
         w.w(&format!("let {} = {};", n, x));
         w.w(&format!("let {} = false;", neg));
@@ -505,9 +505,9 @@ impl Translator {
         w.w(&format!("{} = -{};", n, n));
         w.close();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             digits,
-            vec!["0"; 20].join(", ")
+            crate::nest_pair::repeat_array("0", 20)
         ));
         w.w(&format!("let {} = 0;", cnt));
         w.open(&format!("if {} == 0", n));

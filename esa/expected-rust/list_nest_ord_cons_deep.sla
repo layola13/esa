@@ -5,42 +5,42 @@
 @import "sa_std/fmt.sai"
 
 fn f(t: [[[i64; 1]; 1]; 1], t_len: i64, t_lens: [i64; 1], t_lens2: [[i64; 1]; 1]) -> i64 {
-    let t1 = [[[0]], [[0]]];
+    let t1 = [[[0; 1]; 1]; 2];
     t1[0] = [[1]];
     let t2 = 0;
     while t2 < t_len {
         t1[1 + t2] = t[t2];
         t2 = t2 + 1;
     }
-    let t3 = [[0], [0]];
+    let t3 = [[0; 1]; 2];
     t3[0] = [1];
     let t4 = 0;
     while t4 < t_len {
         t3[1 + t4] = t_lens2[t4];
         t4 = t4 + 1;
     }
-    let t5 = [0, 0];
+    let t5 = [0; 2];
     t5[0] = 1;
     let t6 = 0;
     while t6 < t_len {
         t5[1 + t6] = t_lens[t6];
         t6 = t6 + 1;
     }
-    let t7 = [[[0]], [[0]]];
+    let t7 = [[[0; 1]; 1]; 2];
     t7[0] = [[1]];
     let t8 = 0;
     while t8 < t_len {
         t7[1 + t8] = t[t8];
         t8 = t8 + 1;
     }
-    let t9 = [[0], [0]];
+    let t9 = [[0; 1]; 2];
     t9[0] = [1];
     let t10 = 0;
     while t10 < t_len {
         t9[1 + t10] = t_lens2[t10];
         t10 = t10 + 1;
     }
-    let t11 = [0, 0];
+    let t11 = [0; 2];
     t11[0] = 1;
     let t12 = 0;
     while t12 < t_len {
@@ -120,42 +120,42 @@ fn f(t: [[[i64; 1]; 1]; 1], t_len: i64, t_lens: [i64; 1], t_lens2: [[i64; 1]; 1]
 }
 
 fn g(t: [[[i64; 1]; 1]; 1], t_len: i64, t_lens: [i64; 1], t_lens2: [[i64; 1]; 1]) -> i64 {
-    let t23 = [[[0]], [[0]]];
+    let t23 = [[[0; 1]; 1]; 2];
     t23[0] = [[1]];
     let t24 = 0;
     while t24 < t_len {
         t23[1 + t24] = t[t24];
         t24 = t24 + 1;
     }
-    let t25 = [[0], [0]];
+    let t25 = [[0; 1]; 2];
     t25[0] = [1];
     let t26 = 0;
     while t26 < t_len {
         t25[1 + t26] = t_lens2[t26];
         t26 = t26 + 1;
     }
-    let t27 = [0, 0];
+    let t27 = [0; 2];
     t27[0] = 1;
     let t28 = 0;
     while t28 < t_len {
         t27[1 + t28] = t_lens[t28];
         t28 = t28 + 1;
     }
-    let t29 = [[[0]], [[0]]];
+    let t29 = [[[0; 1]; 1]; 2];
     t29[0] = [[2]];
     let t30 = 0;
     while t30 < t_len {
         t29[1 + t30] = t[t30];
         t30 = t30 + 1;
     }
-    let t31 = [[0], [0]];
+    let t31 = [[0; 1]; 2];
     t31[0] = [1];
     let t32 = 0;
     while t32 < t_len {
         t31[1 + t32] = t_lens2[t32];
         t32 = t32 + 1;
     }
-    let t33 = [0, 0];
+    let t33 = [0; 2];
     t33[0] = 1;
     let t34 = 0;
     while t34 < t_len {

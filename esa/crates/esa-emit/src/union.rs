@@ -226,14 +226,9 @@ impl Translator {
         sla_args.push("false".to_string());
         if let Ty::List(et, n) = c.as_ref() {
             let z = self.zero_expr(et);
-            if *n == 0 {
-                // The sa checker cannot infer the element type of a
-                // bare `[]`, so use the repeat form (as in lit.rs).
-                sla_args.push(format!("[{}; 0]", z));
-            } else {
-                let zeros: Vec<String> = (0..*n).map(|_| z.clone()).collect();
-                sla_args.push(format!("[{}]", zeros.join(", ")));
-            }
+            // muse 48588: repeat form at every capacity (also the
+            // typed-empty form at n == 0, as in lit.rs).
+            sla_args.push(crate::nest_pair::repeat_array(&z, *n));
             sla_args.push("0".to_string());
         } else if let Ty::TupleVal(ts) = c.as_ref() {
             sla_args.push("0".to_string());

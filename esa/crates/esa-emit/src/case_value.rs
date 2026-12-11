@@ -185,9 +185,9 @@ impl Translator {
         let tv_len = self.tmp();
         let fq = self.tmp();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             tv_arr,
-            vec![zero; maxn].join(", ")
+            crate::nest_pair::repeat_array(zero, maxn)
         ));
         w.w(&format!("let {} = 0;", tv_len));
         // A clause body assigns to the pair temps (it does not

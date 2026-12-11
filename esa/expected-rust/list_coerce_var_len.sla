@@ -5,14 +5,14 @@
 @import "sa_std/fmt.sai"
 
 fn f(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
-    let t1 = [[0, 0], [0, 0]];
-    let t2 = [0];
+    let t1 = [[0; 2]; 2];
+    let t2 = [0; 1];
     let t3 = 0;
     while t3 < h_len {
         t2[t3] = h[t3];
         t3 = t3 + 1;
     }
-    let t4 = [0, 0];
+    let t4 = [0; 2];
     let t5 = 0;
     while t5 < h_len {
         t4[t5] = t2[t5];
@@ -24,21 +24,21 @@ fn f(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) ->
         t1[1 + t6] = t[t6];
         t6 = t6 + 1;
     }
-    let t7 = [0, 0];
+    let t7 = [0; 2];
     t7[0] = h_len;
     let t8 = 0;
     while t8 < t_len {
         t7[1 + t8] = t_lens[t8];
         t8 = t8 + 1;
     }
-    let t9 = [[0, 0], [0, 0]];
+    let t9 = [[0; 2]; 2];
     t9[0] = [9, 9];
     let t10 = 0;
     while t10 < t_len {
         t9[1 + t10] = t[t10];
         t10 = t10 + 1;
     }
-    let t11 = [0, 0];
+    let t11 = [0; 2];
     t11[0] = 2;
     let t12 = 0;
     while t12 < t_len {
@@ -102,28 +102,28 @@ fn f(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) ->
 }
 
 fn g(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
-    let t21 = [[0, 0], [0, 0]];
+    let t21 = [[0; 2]; 2];
     t21[0] = [9, 9];
     let t22 = 0;
     while t22 < t_len {
         t21[1 + t22] = t[t22];
         t22 = t22 + 1;
     }
-    let t23 = [0, 0];
+    let t23 = [0; 2];
     t23[0] = 2;
     let t24 = 0;
     while t24 < t_len {
         t23[1 + t24] = t_lens[t24];
         t24 = t24 + 1;
     }
-    let t25 = [[0, 0], [0, 0]];
-    let t26 = [0];
+    let t25 = [[0; 2]; 2];
+    let t26 = [0; 1];
     let t27 = 0;
     while t27 < h_len {
         t26[t27] = h[t27];
         t27 = t27 + 1;
     }
-    let t28 = [0, 0];
+    let t28 = [0; 2];
     let t29 = 0;
     while t29 < h_len {
         t28[t29] = t26[t29];
@@ -135,7 +135,7 @@ fn g(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) ->
         t25[1 + t30] = t[t30];
         t30 = t30 + 1;
     }
-    let t31 = [0, 0];
+    let t31 = [0; 2];
     t31[0] = h_len;
     let t32 = 0;
     while t32 < t_len {

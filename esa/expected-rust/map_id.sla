@@ -16,7 +16,7 @@ struct MapOut_MapPair_I64_I64_1 {
 }
 
 fn id(m: MapOut_MapPair_I64_I64_1) -> MapOut_MapPair_I64_I64_1 {
-    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }];
+    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }; 1];
     if m.n > 1 { panic(500); };
     let t2 = 0;
     while t2 < m.n {

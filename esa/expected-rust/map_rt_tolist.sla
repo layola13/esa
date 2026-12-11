@@ -21,7 +21,7 @@ struct TolistOut {
 }
 
 fn tolist(m: MapOut_MapPair_I64_I64_2) -> TolistOut {
-    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     let t2 = 0;
     while t2 < m.n {
         t1[t2] = m.vals[t2];

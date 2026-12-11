@@ -70,7 +70,12 @@ pub fn cases_early() -> Vec<Case> {
             src: format!("{}/exam/comp_basic/comp_basic.esa", REPO),
             golden: format!("{}/exam/comp_basic/golden.txt", REPO),
             gen_dir: format!("{}/exam/comp_basic/gen", REPO),
-            baseline: Baseline::Python,
+            // Rust (muse 48588): zero arrays now render in repeat
+            // form ([0; n]) instead of enumerated literals, so the
+            // generated text diverges from the frozen Python
+            // baseline by that spelling only (stdout still
+            // byte-identical to the native golden).
+            baseline: Baseline::Rust,
         },
         Case {
             name: "comp_sum",

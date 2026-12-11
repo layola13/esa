@@ -2,7 +2,7 @@
 //! generated dir, baseline kind) and the repo path. Split out of
 //! main.rs (700-line file cap); the runner logic stays in main.rs.
 
-pub const REPO: &str = "/media/vdb/erlsa";
+pub const REPO: &str = "/media/vdb/xiaomao/esa-gen-fix-48588/erlsa";
 pub const TRIAL: &str = "/media/vdb/beacon-erlang-trial";
 
 /// Where a case's byte-compare baseline comes from (G4).
@@ -35,7 +35,12 @@ pub fn cases() -> Vec<Case> {
             src: format!("{}/a_temp.erl", TRIAL),
             golden: format!("{}/golden-a.txt", TRIAL),
             gen_dir: format!("{}/gen", TRIAL),
-            baseline: Baseline::Python,
+            // Rust (muse 48588): zero arrays now render in repeat
+            // form ([0.0; 4]) instead of enumerated literals, so
+            // the generated text diverges from the frozen Python
+            // baseline by that spelling only (stdout still
+            // byte-identical to the native golden).
+            baseline: Baseline::Rust,
         },
         Case {
             name: "b_actor",
@@ -112,14 +117,24 @@ pub fn cases() -> Vec<Case> {
             src: format!("{}/exam/list_ops/list_ops.esa", REPO),
             golden: format!("{}/exam/list_ops/golden.txt", REPO),
             gen_dir: format!("{}/exam/list_ops/gen", REPO),
-            baseline: Baseline::Python,
+            // Rust (muse 48588): zero arrays now render in repeat
+            // form ([0; n]) instead of enumerated literals, so the
+            // generated text diverges from the frozen Python
+            // baseline by that spelling only (stdout still
+            // byte-identical to the native golden).
+            baseline: Baseline::Rust,
         },
         Case {
             name: "list_bif",
             src: format!("{}/exam/list_bif/list_bif.esa", REPO),
             golden: format!("{}/exam/list_bif/golden.txt", REPO),
             gen_dir: format!("{}/exam/list_bif/gen", REPO),
-            baseline: Baseline::Python,
+            // Rust (muse 48588): zero arrays now render in repeat
+            // form ([0; n]) instead of enumerated literals, so the
+            // generated text diverges from the frozen Python
+            // baseline by that spelling only (stdout still
+            // byte-identical to the native golden).
+            baseline: Baseline::Rust,
         },
         Case {
             name: "match_depth",
@@ -133,7 +148,12 @@ pub fn cases() -> Vec<Case> {
             src: format!("{}/exam/str_bif/str_bif.esa", REPO),
             golden: format!("{}/exam/str_bif/golden.txt", REPO),
             gen_dir: format!("{}/exam/str_bif/gen", REPO),
-            baseline: Baseline::Python,
+            // Rust (muse 48588): zero arrays now render in repeat
+            // form ([0; n]) instead of enumerated literals, so the
+            // generated text diverges from the frozen Python
+            // baseline by that spelling only (stdout still
+            // byte-identical to the native golden).
+            baseline: Baseline::Rust,
         },
         Case {
             name: "try2",

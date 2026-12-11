@@ -134,11 +134,18 @@ impl Translator {
                     Ty::List(e, m) => ((**e).clone(), *m),
                     _ => unreachable!(),
                 };
-                let zeros: Vec<String> =
-                    (0..m).map(|_| self.zero_lit(&vet)).collect();
                 // G34: a nested-list out-struct also needs its lens
                 // fields (zeroed: the accumulator starts empty).
-                let mut inits = format!("vals: [{}], n: 0", zeros.join(", "));
+                // muse 48588: zero_array renders the repeat form
+                // (and the correct nested zero, where zero_lit
+                // gave a bare "0" per element).
+                let mut inits = format!(
+                    "vals: {}, n: 0",
+                    crate::nest_pair::zero_array(&Ty::List(
+                        Box::new(vet.clone()),
+                        m
+                    ))
+                );
                 for (fname, ftype) in out_fields.iter().skip(2) {
                     if fname.starts_with("lens") {
                         inits.push_str(&format!(

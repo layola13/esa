@@ -41,7 +41,7 @@ struct MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 {
 }
 
 fn gx(m: MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1) -> i64 {
-    let t1 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }], n: 0 };
+    let t1 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 2], n: 0 };
     let t2 = -1;
     let t3 = 0;
     while t3 < m.n {
@@ -52,7 +52,7 @@ fn gx(m: MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1) -> i64 {
     }
     if t2 == -1 { panic(500); };
     let t4 = m.vals[t2].v;
-    let t5 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t5 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     if t4.n > 2 { panic(501); };
     let t6 = 0;
     while t6 < t4.n {
@@ -82,12 +82,12 @@ fn main() -> i32 {
     let t12 = 1;
     let t13 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t11, v: t12 }], n: 1 };
     let t14 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: t10, v: t13 }], n: 1 };
-    let t15 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
+    let t15 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 2], n: 0 } }; 1];
     if t14.n > 1 { panic(503); };
     let t16 = 0;
     while t16 < t14.n {
         let t17 = t14.vals[t16].v;
-        let t18 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+        let t18 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
         if t17.n > 2 { panic(504); };
         let t19 = 0;
         while t19 < t17.n {
@@ -116,12 +116,12 @@ fn main() -> i32 {
     let t30 = 1;
     let t31 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t29, v: t30 }], n: 1 };
     let t32 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: t28, v: t31 }], n: 1 };
-    let t33 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
+    let t33 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 2], n: 0 } }; 1];
     if t32.n > 1 { panic(505); };
     let t34 = 0;
     while t34 < t32.n {
         let t35 = t32.vals[t34].v;
-        let t36 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+        let t36 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
         if t35.n > 2 { panic(506); };
         let t37 = 0;
         while t37 < t35.n {

@@ -21,9 +21,9 @@ fn double_rec(p0: [i64; 3], i: i64, out: DoubleOut) -> DoubleOut {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t1 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
+    let t1 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
     println("{}", t1.n);
-    let t2 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
+    let t2 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
     let t3 = 0;
     let t4 = 0;
     while t4 < t2.n {
@@ -31,8 +31,8 @@ fn main() -> i32 {
         t4 = t4 + 1;
     }
     println("{}", t3);
-    let t5 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
-    let t6 = [0, 0, 0];
+    let t5 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
+    let t6 = [0; 3];
     let t7 = 0;
     let t8 = 0;
     while t8 < t5.n {
@@ -45,9 +45,9 @@ fn main() -> i32 {
 }
 
 @test "listrec_len.esa main values"() {
-    let t9 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
+    let t9 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
     if t9.n != 3 { panic(101); };
-    let t10 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
+    let t10 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
     let t11 = 0;
     let t12 = 0;
     while t12 < t10.n {
@@ -55,8 +55,8 @@ fn main() -> i32 {
         t12 = t12 + 1;
     }
     if t11 != 12 { panic(102); };
-    let t13 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0, 0, 0], n: 0 });
-    let t14 = [0, 0, 0];
+    let t13 = double_rec([1, 2, 3], 0, DoubleOut { vals: [0; 3], n: 0 });
+    let t14 = [0; 3];
     let t15 = 0;
     let t16 = 0;
     while t16 < t13.n {

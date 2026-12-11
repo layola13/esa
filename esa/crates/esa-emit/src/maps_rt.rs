@@ -151,8 +151,11 @@ impl Translator {
         let field = if name == "keys" { "k" } else { "v" };
         let zero = self.zero_map_value(&ety)?;
         let out = self.tmp();
-        let zeros: Vec<String> = (0..cap).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", out, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            out,
+            crate::nest_pair::repeat_array(&zero, cap)
+        ));
         let cnt = self.tmp();
         w.w(&format!("let {} = 0;", cnt));
         let idx = self.tmp();
@@ -219,8 +222,11 @@ impl Translator {
         let out_name = self.map_out_struct(&pair_name, cap)?;
         let tmp = self.tmp();
         let zero = self.zero_map_pair(&pair_name)?;
-        let zeros: Vec<String> = (0..cap).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            tmp,
+            crate::nest_pair::repeat_array(&zero, cap)
+        ));
         let i = self.tmp();
         let j = self.tmp();
         w.w(&format!("let {} = 0;", i));
@@ -427,8 +433,11 @@ impl Translator {
         let src_tmp = self.materialize(src.code.as_str(), w);
         let narr = self.tmp();
         let nzero = self.zero_map_pair(&want_pair)?;
-        let nzeros: Vec<String> = (0..want_cap).map(|_| nzero.clone()).collect();
-        w.w(&format!("let {} = [{}];", narr, nzeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            narr,
+            crate::nest_pair::repeat_array(&nzero, want_cap)
+        ));
         let p = self.panic();
         w.w(&format!(
             "if {}.n > {} {{ panic({}); }};",
@@ -623,8 +632,11 @@ impl Translator {
         let out_name = self.map_out_struct(&pair_name, src_cap + 1)?;
         let tmp = self.tmp();
         let zero = self.zero_map_pair(&pair_name)?;
-        let zeros: Vec<String> = (0..src_cap + 1).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            tmp,
+            crate::nest_pair::repeat_array(&zero, src_cap + 1)
+        ));
         let i = self.tmp();
         let j = self.tmp();
         let found = self.tmp();

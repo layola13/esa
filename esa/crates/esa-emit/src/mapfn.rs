@@ -80,12 +80,7 @@ impl Translator {
                     }
                 };
                 let zp = self.zero_map_pair(&pair)?;
-                let vals = if cap == 0 {
-                    format!("[{}; 0]", zp)
-                } else {
-                    let zeros: Vec<_> = (0..cap).map(|_| zp.as_str()).collect();
-                    format!("[{}]", zeros.join(", "))
-                };
+                let vals = crate::nest_pair::repeat_array(&zp, cap);
                 Ok(format!("{} {{ vals: {}, n: 0 }}", s, vals))
             }
             _ => Ok("0".to_string()),
@@ -170,8 +165,11 @@ impl Translator {
         let src = self.materialize(v.code.as_str(), w);
         let tmp = self.tmp();
         let zero = self.zero_map_pair(&pair_w)?;
-        let zeros: Vec<String> = (0..want_cap).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            tmp,
+            crate::nest_pair::repeat_array(&zero, want_cap)
+        ));
         let p = self.panic();
         w.w(&format!(
             "if {}.n > {} {{ panic({}); }};",
@@ -244,8 +242,11 @@ impl Translator {
         }
         let tmp = self.tmp();
         let zero = self.zero_map_pair(&pair_out)?;
-        let zeros: Vec<String> = (0..n).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            tmp,
+            crate::nest_pair::repeat_array(&zero, n)
+        ));
         let p = self.panic();
         w.w(&format!("if {}.n > {} {{ panic({}); }};", src, n, p));
         let idx = self.tmp();

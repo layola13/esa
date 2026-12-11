@@ -21,7 +21,7 @@ struct VsOut {
 }
 
 fn vs(m: MapOut_MapPair_I64_I64_2) -> VsOut {
-    let t1 = [0, 0];
+    let t1 = [0; 2];
     let t2 = 0;
     let t3 = 0;
     while t3 < m.n {
@@ -29,7 +29,7 @@ fn vs(m: MapOut_MapPair_I64_I64_2) -> VsOut {
         t2 = t2 + 1;
         t3 = t3 + 1;
     }
-    let t4 = [0, 0];
+    let t4 = [0; 2];
     let t5 = 0;
     while t5 < t2 {
         t4[t5] = t1[t5];

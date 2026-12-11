@@ -180,9 +180,9 @@ impl Translator {
         let idx = self.tmp();
         let zero = if et == Ty::I64 { "0" } else { "0.0" };
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             out,
-            vec![zero; n].join(", ")
+            crate::nest_pair::repeat_array(zero, n)
         ));
         w.w(&format!("let {} = 0;", cnt));
         w.w(&format!("let {} = 0;", idx));

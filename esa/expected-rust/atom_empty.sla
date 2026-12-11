@@ -11,7 +11,7 @@ struct FOut {
 
 fn f(p0: i64) -> FOut {
     if p0 == 0 {
-        let t1 = [0];
+        let t1 = [0; 1];
         let t2 = 0;
         while t2 < 0 {
             t1[t2] = [0][t2];
@@ -20,7 +20,7 @@ fn f(p0: i64) -> FOut {
         return FOut { vals: t1, n: 0 };
     };
     if p0 == 1 {
-        let t3 = [0];
+        let t3 = [0; 1];
         let t4 = 0;
         while t4 < 1 {
             t3[t4] = [1][t4];

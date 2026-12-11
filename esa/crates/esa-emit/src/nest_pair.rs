@@ -295,15 +295,34 @@ fn out_shape_level(tmp: &str, ty: &Ty, level: usize) -> RuntimeShape {
     }
 }
 
+/// Render `n` copies of an element zero as an sla array literal.
+/// muse 48588 (esa gen scale): the repeat form `[z; n]` keeps the
+/// sla frontend from expanding every element into load/store/
+/// release instructions (a 2000-element enumerated zero literal
+/// alone blew the fn-size guard: x_strcat sla__build 18237).
+/// Probe-verified repeat forms: scalar, nested array, bool, f64
+/// and scalar-field struct elements all check/build/run with
+/// independent slots. The one unsafe element is `bytes_new()`:
+/// enumerated form calls it per slot (fresh Bytes each), repeat
+/// form would evaluate once and alias, so any zero containing it
+/// stays enumerated.
+pub(crate) fn repeat_array(zero: &str, n: usize) -> String {
+    if zero.contains("bytes_new()") {
+        format!("[{}]", vec![zero; n].join(", "))
+    } else {
+        format!("[{}; {}]", zero, n)
+    }
+}
+
 /// A zero literal for an array type (fresh lens arrays, listrec
 /// zero accumulators). Scalars are `0` (`0.0` for f64, `false`
-/// for bool, `bytes_new()` for Bytes); a list is a literal array
-/// of its element zero.
+/// for bool, `bytes_new()` for Bytes); a list is the repeat form
+/// of its element zero (see repeat_array).
 pub(crate) fn zero_array(ty: &Ty) -> String {
     match ty {
         Ty::List(inner, n) => {
             let z = zero_array(inner);
-            format!("[{}]", vec![z; *n].join(", "))
+            repeat_array(&z, *n)
         }
         // G38 (B1): a hetero list zeroes per position (one zero
         // per element type, in order).

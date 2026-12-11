@@ -11,14 +11,14 @@ struct Mk2Out {
 }
 
 fn mk2(a: i64) -> Mk2Out {
-    let t1 = [[0, 0], [0, 0]];
+    let t1 = [[0; 2]; 2];
     let t2 = 0;
     while t2 < 2 {
         t1[t2] = [[1, 2], [a, 0]][t2];
         t2 = t2 + 1;
     }
     let t3 = [2, 1];
-    let t4 = [0, 0];
+    let t4 = [0; 2];
     let t5 = 0;
     while t5 < 2 {
         t4[t5] = t3[t5];

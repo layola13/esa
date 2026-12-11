@@ -5,8 +5,8 @@
 @import "sa_std/fmt.sai"
 
 fn f(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
-    let t1 = [[0], [0]];
-    let t2 = [0];
+    let t1 = [[0; 1]; 2];
+    let t2 = [0; 1];
     let t3 = 0;
     while t3 < a_len {
         t2[t3] = a[t3];
@@ -18,15 +18,15 @@ fn f(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) ->
         t1[1 + t4] = t[t4];
         t4 = t4 + 1;
     }
-    let t5 = [0, 0];
+    let t5 = [0; 2];
     t5[0] = a_len;
     let t6 = 0;
     while t6 < t_len {
         t5[1 + t6] = t_lens[t6];
         t6 = t6 + 1;
     }
-    let t7 = [[0], [0]];
-    let t8 = [0];
+    let t7 = [[0; 1]; 2];
+    let t8 = [0; 1];
     let t9 = 0;
     while t9 < a_len {
         t8[t9] = a[t9];
@@ -38,7 +38,7 @@ fn f(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) ->
         t7[1 + t10] = t[t10];
         t10 = t10 + 1;
     }
-    let t11 = [0, 0];
+    let t11 = [0; 2];
     t11[0] = a_len;
     let t12 = 0;
     while t12 < t_len {
@@ -102,8 +102,8 @@ fn f(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) ->
 }
 
 fn h(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
-    let t21 = [[0], [0]];
-    let t22 = [0];
+    let t21 = [[0; 1]; 2];
+    let t22 = [0; 1];
     let t23 = 0;
     while t23 < a_len {
         t22[t23] = a[t23];
@@ -115,21 +115,21 @@ fn h(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) ->
         t21[1 + t24] = t[t24];
         t24 = t24 + 1;
     }
-    let t25 = [0, 0];
+    let t25 = [0; 2];
     t25[0] = a_len;
     let t26 = 0;
     while t26 < t_len {
         t25[1 + t26] = t_lens[t26];
         t26 = t26 + 1;
     }
-    let t27 = [[0], [0]];
+    let t27 = [[0; 1]; 2];
     t27[0] = [9];
     let t28 = 0;
     while t28 < t_len {
         t27[1 + t28] = t[t28];
         t28 = t28 + 1;
     }
-    let t29 = [0, 0];
+    let t29 = [0; 2];
     t29[0] = 1;
     let t30 = 0;
     while t30 < t_len {

@@ -478,8 +478,11 @@ impl Translator {
         for t in tails {
             let tmp = self.tmp();
             let zero = self.zero_lit(&t.elem);
-            let zeros: Vec<String> = (0..t.cap).map(|_| zero.clone()).collect();
-            w.w(&format!("let {} = [{}];", tmp, zeros.join(", ")));
+            w.w(&format!(
+                "let {} = {};",
+                tmp,
+                crate::nest_pair::repeat_array(&zero, t.cap)
+            ));
             let idx = self.tmp();
             w.w(&format!("let {} = 0;", idx));
             w.open(&format!("while {} < ({} - {})", idx, t.len, t.k));

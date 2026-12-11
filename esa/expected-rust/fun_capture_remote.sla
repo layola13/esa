@@ -8,7 +8,7 @@
 
 fn main() -> i32 {
     let t1 = [3, 2, 1];
-    let t2 = [0, 0, 0];
+    let t2 = [0; 3];
     let t3 = 0;
     while t3 < 3 {
         t2[t3] = t1[3 - 1 - t3];
@@ -22,7 +22,7 @@ fn main() -> i32 {
 
 @test "fun_capture_remote.esa main values"() {
     let t6 = [3, 2, 1];
-    let t7 = [0, 0, 0];
+    let t7 = [0; 3];
     let t8 = 0;
     while t8 < 3 {
         t7[t8] = t6[3 - 1 - t8];

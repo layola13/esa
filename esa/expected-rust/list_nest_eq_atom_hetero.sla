@@ -10,7 +10,7 @@ struct MkOut {
 }
 
 fn mk(a: i64, b: i64) -> MkOut {
-    let t1 = [[0, 0]];
+    let t1 = [[0, 0]; 1];
     let t2 = 0;
     while t2 < 1 {
         t1[t2] = [[a, b]][t2];

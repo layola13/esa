@@ -35,14 +35,14 @@ fn mk(l: [Bytes; 2], l_len: i64) -> MkOut {
         t4 = t4 + 1;
     }
     let t5 = [1];
-    let t6 = [0];
+    let t6 = [0; 1];
     let t7 = 0;
     while t7 < 1 {
         t6[t7] = t5[t7];
         t7 = t7 + 1;
     }
     let t8 = [[l_len]];
-    let t9 = [[0]];
+    let t9 = [[0; 1]; 1];
     let t10 = 0;
     while t10 < 1 {
         t9[t10] = t8[t10];

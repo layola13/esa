@@ -121,8 +121,11 @@ impl Translator {
         } else {
             self.zero_lit(&et)
         };
-        let zeros: Vec<String> = (0..wsize).map(|_| zero.clone()).collect();
-        w.w(&format!("let {} = [{}];", out, zeros.join(", ")));
+        w.w(&format!(
+            "let {} = {};",
+            out,
+            crate::nest_pair::repeat_array(&zero, wsize)
+        ));
         // G40 (item 2): a non-literal list head is moved by the
         // first cons that writes it whole, so a second cons reusing
         // the same head fails UseAfterMove at build-exe. Clone each

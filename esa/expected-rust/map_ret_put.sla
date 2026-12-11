@@ -27,7 +27,7 @@ fn mk2() -> MapOut_MapPair_I64_I64_2 {
     let t4 = 2;
     let t5 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t1, v: t2 }], n: 1 };
     let t6 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t5.vals[0].k, v: t5.vals[0].v }, MapPair_I64_I64 { k: t3, v: t4 }], n: 2 };
-    let t7 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t7 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     if t6.n > 2 { panic(500); };
     let t8 = 0;
     while t8 < t6.n {

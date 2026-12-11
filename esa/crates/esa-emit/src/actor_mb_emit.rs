@@ -51,12 +51,11 @@ impl Translator {
         out.close_nosemi();
         out.w("");
         out.open("fn sim_mailbox_new() -> SimMailbox");
-        let zero = "MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }";
-        let qs: Vec<&str> = (0..16).map(|_| zero).collect();
-        out.w(&format!(
-            "return SimMailbox {{ q: [{}], head: 0, tail: 0, ticks: 0, wait_until: 0 }};",
-            qs.join(", ")
-        ));
+        // muse 48588: repeat form for the zero queue (probe-verified
+        // for scalar-field struct elements, slots independent).
+        out.w(
+            "return SimMailbox { q: [MbMsg { tag: 0, v0: 0, v1: 0, v2: 0, v3: 0 }; 16], head: 0, tail: 0, ticks: 0, wait_until: 0 };",
+        );
         out.close_nosemi();
         out.w("");
         out.open(
@@ -82,6 +81,30 @@ impl Translator {
         out.w("return mb;");
         out.close_nosemi();
         out.w("");
+        // muse 48588 (esa gen scale, item ii): one <srv>_send_step
+        // helper per mailbox server, fusing enqueue + round. The
+        // inline form made every send site in main pay two
+        // SimMailbox-by-value copies (sim_send in/out, round in)
+        // expanded per field by the sla frontend — 92% of an
+        // 11862-instruction main (after_wait_timeout). The helper
+        // pays that once; each site keeps only the RoundOut
+        // extraction. Sorted for deterministic emission; the
+        // <srv>_round forward reference is fine (helpers are
+        // emitted before the round functions).
+        let mut srvs: Vec<&String> =
+            self.mb_servers.iter().map(|k| &k.0).collect();
+        srvs.sort();
+        srvs.dedup();
+        for srv in srvs {
+            out.open(&format!(
+                "fn {}_send_step(mb_srv: SimMailbox, caller: SimMailbox, self_pid: i64, tag: i64, v0: i64, v1: i64, v2: i64, v3: i64) -> RoundOut",
+                srv
+            ));
+            out.w("let m = sim_send(mb_srv, tag, v0, v1, v2, v3);");
+            out.w(&format!("return {}_round(m, caller, self_pid);", srv));
+            out.close_nosemi();
+            out.w("");
+        }
     }
 
 
@@ -254,14 +277,13 @@ impl Translator {
             "// SEQ-SIM-MB: {} ! msg -> enqueue + {}_round() (diagnostic 3001)",
             pidvar, srv
         ));
-        w.w(&format!(
-            "{} = sim_send({}, {}, {}, {}, {}, {});",
-            mbvar, mbvar, tag, slots[0], slots[1], slots[2], slots[3]
-        ));
+        // muse 48588 item (ii): fused send_step helper (see
+        // emit_mb_helpers) instead of inline sim_send + round.
         let r = self.tmp();
         w.w(&format!(
-            "let {} = {}_round({}, mb_main, {});",
-            r, srv, mbvar, pidcode
+            "let {} = {}_send_step({}, mb_main, {}, {}, {}, {}, {}, {});",
+            r, srv, mbvar, pidcode, tag, slots[0], slots[1], slots[2],
+            slots[3]
         ));
         w.w(&format!("{} = {}.mb;", mbvar, r));
         w.w(&format!("mb_main = {}.caller;", r));

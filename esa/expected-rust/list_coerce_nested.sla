@@ -12,17 +12,17 @@ struct FOut {
 }
 
 fn f(x: [[i64; 2]; 1], x_len: i64, x_lens: [i64; 1], t: [[[i64; 3]; 1]; 1], t_len: i64, t_lens: [i64; 1], t_lens2: [[i64; 1]; 1]) -> FOut {
-    let t1 = [[[0, 0, 0]], [[0, 0, 0]]];
-    let t2 = [[0, 0]];
+    let t1 = [[[0; 3]; 1]; 2];
+    let t2 = [[0; 2]; 1];
     let t3 = 0;
     while t3 < x_len {
         t2[t3] = x[t3];
         t3 = t3 + 1;
     }
-    let t4 = [[0, 0, 0]];
+    let t4 = [[0; 3]; 1];
     let t5 = 0;
     while t5 < x_len {
-        let t6 = [0, 0, 0];
+        let t6 = [0; 3];
         let t7 = 0;
         while t7 < 2 {
             t6[t7] = t2[t5][t7];
@@ -37,33 +37,33 @@ fn f(x: [[i64; 2]; 1], x_len: i64, x_lens: [i64; 1], t: [[[i64; 3]; 1]; 1], t_le
         t1[1 + t8] = t[t8];
         t8 = t8 + 1;
     }
-    let t9 = [[0], [0]];
+    let t9 = [[0; 1]; 2];
     t9[0] = x_lens;
     let t10 = 0;
     while t10 < t_len {
         t9[1 + t10] = t_lens2[t10];
         t10 = t10 + 1;
     }
-    let t11 = [0, 0];
+    let t11 = [0; 2];
     t11[0] = x_len;
     let t12 = 0;
     while t12 < t_len {
         t11[1 + t12] = t_lens[t12];
         t12 = t12 + 1;
     }
-    let t13 = [[[0, 0, 0]], [[0, 0, 0]]];
+    let t13 = [[[0; 3]; 1]; 2];
     let t14 = 0;
     while t14 < (1 + t_len) {
         t13[t14] = t1[t14];
         t14 = t14 + 1;
     }
-    let t15 = [0, 0];
+    let t15 = [0; 2];
     let t16 = 0;
     while t16 < 2 {
         t15[t16] = t11[t16];
         t16 = t16 + 1;
     }
-    let t17 = [[0], [0]];
+    let t17 = [[0; 1]; 2];
     let t18 = 0;
     while t18 < 2 {
         t17[t18] = t9[t18];

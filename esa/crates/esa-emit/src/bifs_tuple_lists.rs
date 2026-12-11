@@ -204,10 +204,9 @@ impl Translator {
         } else {
             e.ty.clone()
         };
-        let arr = format!(
-            "[{}]",
-            vec![code.as_str(); n as usize].join(", ")
-        );
+        // muse 48588: repeat form (code is a spilled name, so the
+        // enumerated form only repeated the name per element).
+        let arr = format!("[{}; {}]", code, n);
         let statik = match &e.statik {
             Some(sv) => Some(Value::List(vec![sv.clone(); n as usize])),
             None => None,
@@ -313,9 +312,9 @@ impl Translator {
         let out = self.tmp();
         let idx = self.tmp();
         w.w(&format!(
-            "let {} = [{}];",
+            "let {} = {};",
             out,
-            vec![zero.as_str(); n].join(", ")
+            crate::nest_pair::repeat_array(&zero, n)
         ));
         w.w(&format!("let {} = 0;", idx));
         w.open(&format!("while {} < {}", idx, ln));

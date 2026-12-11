@@ -21,7 +21,7 @@ struct MapOut_MapPair_I64_I64_2 {
 }
 
 fn upd(m: MapOut_MapPair_I64_I64_1) -> MapOut_MapPair_I64_I64_2 {
-    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t1 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     let t2 = 0;
     let t3 = 0;
     let t4 = 0;
@@ -40,7 +40,7 @@ fn upd(m: MapOut_MapPair_I64_I64_1) -> MapOut_MapPair_I64_I64_2 {
         t3 = t3 + 1;
     };
     let t5 = MapOut_MapPair_I64_I64_2 { vals: t1, n: t3 };
-    let t6 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    let t6 = [MapPair_I64_I64 { k: 0, v: 0 }; 2];
     if t5.n > 2 { panic(500); };
     let t7 = 0;
     while t7 < t5.n {

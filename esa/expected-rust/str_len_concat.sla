@@ -8,7 +8,7 @@
 
 fn main() -> i32 {
     println("{}", 5);
-    let t1 = [0, 0, 0, 0, 0, 0];
+    let t1 = [0; 6];
     let t2 = 0;
     while t2 < 3 {
         t1[t2] = [102, 111, 111][t2];
@@ -20,7 +20,7 @@ fn main() -> i32 {
         t2 = t2 + 1;
     }
     println("\"foobar\"");
-    let t3 = [0, 0, 0, 0];
+    let t3 = [0; 4];
     let t4 = 0;
     while t4 < 2 {
         t3[t4] = [97, 98][t4];
@@ -38,7 +38,7 @@ fn main() -> i32 {
 
 @test "str_len_concat.esa main values"() {
     if 5 != 5 { panic(101); };
-    let t6 = [0, 0, 0, 0, 0, 0];
+    let t6 = [0; 6];
     let t7 = 0;
     while t7 < 3 {
         t6[t7] = [102, 111, 111][t7];
@@ -56,7 +56,7 @@ fn main() -> i32 {
     if t6[3] != 98 { panic(106); };
     if t6[4] != 97 { panic(107); };
     if t6[5] != 114 { panic(108); };
-    let t8 = [0, 0, 0, 0];
+    let t8 = [0; 4];
     let t9 = 0;
     while t9 < 2 {
         t8[t9] = [97, 98][t9];

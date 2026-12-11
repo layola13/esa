@@ -36,7 +36,7 @@ struct MapOut_MapPair_I64_MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1_1 {
 }
 
 fn geta(m: MapOut_MapPair_I64_MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1_1) -> MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 {
-    let t1 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }], n: 0 };
+    let t1 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 1], n: 0 } }; 1], n: 0 };
     let t2 = -1;
     let t3 = 0;
     while t3 < m.n {
@@ -47,12 +47,12 @@ fn geta(m: MapOut_MapPair_I64_MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1_1) -
     }
     if t2 == -1 { panic(500); };
     let t4 = m.vals[t2].v;
-    let t5 = [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
+    let t5 = [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 1], n: 0 } }; 1];
     if t4.n > 1 { panic(501); };
     let t6 = 0;
     while t6 < t4.n {
         let t7 = t4.vals[t6].v;
-        let t8 = [MapPair_I64_I64 { k: 0, v: 0 }];
+        let t8 = [MapPair_I64_I64 { k: 0, v: 0 }; 1];
         if t7.n > 1 { panic(502); };
         let t9 = 0;
         while t9 < t7.n {
@@ -63,7 +63,7 @@ fn geta(m: MapOut_MapPair_I64_MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1_1) -
         t6 = t6 + 1;
     }
     t1 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: t5, n: t4.n };
-    let t10 = [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
+    let t10 = [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: 0, v: MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 1], n: 0 } }; 1];
     if t1.n > 1 { panic(503); };
     let t11 = 0;
     while t11 < t1.n {
@@ -74,7 +74,7 @@ fn geta(m: MapOut_MapPair_I64_MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1_1) -
 }
 
 fn getb(m: MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1) -> MapOut_MapPair_I64_I64_1 {
-    let t12 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }], n: 0 };
+    let t12 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: 0, v: 0 }; 1], n: 0 };
     let t13 = -1;
     let t14 = 0;
     while t14 < m.n {
@@ -85,7 +85,7 @@ fn getb(m: MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1) -> MapOut_MapPair_I64_
     }
     if t13 == -1 { panic(504); };
     let t15 = m.vals[t13].v;
-    let t16 = [MapPair_I64_I64 { k: 0, v: 0 }];
+    let t16 = [MapPair_I64_I64 { k: 0, v: 0 }; 1];
     if t15.n > 1 { panic(505); };
     let t17 = 0;
     while t17 < t15.n {
@@ -93,7 +93,7 @@ fn getb(m: MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1) -> MapOut_MapPair_I64_
         t17 = t17 + 1;
     }
     t12 = MapOut_MapPair_I64_I64_1 { vals: t16, n: t15.n };
-    let t18 = [MapPair_I64_I64 { k: 0, v: 0 }];
+    let t18 = [MapPair_I64_I64 { k: 0, v: 0 }; 1];
     if t12.n > 1 { panic(506); };
     let t19 = 0;
     while t19 < t12.n {

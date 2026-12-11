@@ -100,9 +100,11 @@ impl Translator {
                 self.coerce_nested_check(&ea, &eb)?;
                 let zero = zero_code(&eb)?;
                 let new_arr = self.tmp();
-                let zeros: Vec<String> =
-                    (0..nb).map(|_| zero.clone()).collect();
-                w.w(&format!("let {} = [{}];", new_arr, zeros.join(", ")));
+                w.w(&format!(
+                    "let {} = {};",
+                    new_arr,
+                    crate::nest_pair::repeat_array(&zero, nb)
+                ));
                 let idx = self.tmp();
                 w.w(&format!("let {} = 0;", idx));
                 w.open(&format!("while {} < {}", idx, len));
@@ -247,11 +249,9 @@ impl Translator {
                 Ty::Bool => "false",
                 _ => "0",
             };
-            let rep = if nb == 0 {
-                format!("[{}; 0]", zero)
-            } else {
-                format!("[{}]", vec![zero; nb].join(", "))
-            };
+            // muse 48588: repeat form at every capacity (the
+            // enumerated form expanded per element in sla).
+            let rep = format!("[{}; {}]", zero, nb);
             let code = crate::Code::Pair(rep, "0".to_string());
             return Ok(Val::new(code, to_type.clone(), val.statik.clone()));
         }
@@ -259,6 +259,33 @@ impl Translator {
             Some(s) => s,
             None => return Err(refusal()),
         };
+        // muse 48588: a repeat-form literal `[z; n]` (zero_array /
+        // lists:duplicate emission) coerces element-wise on the
+        // single element code, not by splitting (split would read
+        // "z; n" as one element). Same capacity keeps the repeat
+        // form; a wider target pads with the target zero.
+        if let Some((elem, count)) = parse_repeat_literal(inner) {
+            if count > nb {
+                return Err(refusal());
+            }
+            let ev = Val::new(crate::Code::Str(elem), ea.clone(), None);
+            let cv = self.coerce(&ev, eb)?;
+            let cv_code = crate::expr::elem_code(&cv)?;
+            let arr = if count == nb {
+                crate::nest_pair::repeat_array(&cv_code, nb)
+            } else {
+                let mut out: Vec<String> = vec![cv_code; count];
+                for _ in count..nb {
+                    out.push(zero_code(eb)?);
+                }
+                format!("[{}]", out.join(", "))
+            };
+            let code = match len_s {
+                Some(ln) => crate::Code::Pair(arr, ln),
+                None => crate::Code::Str(arr),
+            };
+            return Ok(Val::new(code, to_type.clone(), val.statik.clone()));
+        }
         let parts = split_top_level(inner);
         if parts.len() > nb {
             return Err(refusal());
@@ -328,6 +355,44 @@ pub(crate) fn split_top_level(s: &str) -> Vec<String> {
     parts
 }
 
+/// muse 48588: parse a repeat-form array literal body `z; n`
+/// (the inside of `[z; n]`) into (element code, count). The
+/// semicolon must be top-level (not inside nested brackets or a
+/// string) and the count a plain non-negative integer; anything
+/// else is not a repeat literal.
+pub(crate) fn parse_repeat_literal(inner: &str) -> Option<(String, usize)> {
+    let mut depth = 0i32;
+    let mut in_str = false;
+    let mut esc = false;
+    for (i, c) in inner.char_indices() {
+        if in_str {
+            if esc {
+                esc = false;
+            } else if c == '\\' {
+                esc = true;
+            } else if c == '"' {
+                in_str = false;
+            }
+            continue;
+        }
+        match c {
+            '"' => in_str = true,
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' => depth -= 1,
+            ';' if depth == 0 => {
+                let elem = inner[..i].trim().to_string();
+                let count: usize = inner[i + 1..].trim().parse().ok()?;
+                if elem.is_empty() {
+                    return None;
+                }
+                return Some((elem, count));
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
 /// G32: strip the outer brackets of an array-literal code string.
 /// Returns None when the code is not a literal (a path, a temp, a
 /// call, or an expression such as `[1] ++ [2]`) -- the caller then
@@ -392,8 +457,7 @@ fn zero_code(ty: &Ty) -> Result<String, Refusal> {
                 ));
             }
             let z = zero_code(inner)?;
-            let parts = vec![z; *n];
-            Ok(format!("[{}]", parts.join(", ")))
+            Ok(crate::nest_pair::repeat_array(&z, *n))
         }
         _ => Err(Refusal::new(
             "4011",

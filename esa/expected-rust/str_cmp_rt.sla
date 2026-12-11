@@ -10,7 +10,7 @@ struct MkOut {
 }
 
 fn mk() -> MkOut {
-    let t1 = [0, 0];
+    let t1 = [0; 2];
     let t2 = 0;
     while t2 < 2 {
         t1[t2] = [97, 98][t2];
@@ -67,7 +67,7 @@ fn cmp_eq(x: [i64; 2], x_len: i64, y: [i64; 2], y_len: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t10 = [0, 0];
+    let t10 = [0; 2];
     let t11 = 0;
     let t12 = false;
     if 1 == 1 {
@@ -163,7 +163,7 @@ fn main() -> i32 {
 }
 
 @test "str_cmp_rt.esa main values"() {
-    let t39 = [0, 0];
+    let t39 = [0; 2];
     let t40 = 0;
     let t41 = false;
     if 1 == 1 {

@@ -7,7 +7,7 @@
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t1 = [0, 0, 0];
+    let t1 = [0; 3];
     let t2 = 0;
     let t3 = 0;
     while t3 < 3 {
@@ -16,7 +16,7 @@ fn main() -> i32 {
         t3 = t3 + 1;
     }
     println("[{},{},{}]", t1[0], t1[1], t1[2]);
-    let t4 = [0, 0, 0, 0];
+    let t4 = [0; 4];
     let t5 = 0;
     let t6 = 0;
     while t6 < 4 {
@@ -38,7 +38,7 @@ fn main() -> i32 {
 }
 
 @test "fun_lists.esa main values"() {
-    let t9 = [0, 0, 0];
+    let t9 = [0; 3];
     let t10 = 0;
     let t11 = 0;
     while t11 < 3 {
@@ -50,7 +50,7 @@ fn main() -> i32 {
     if t9[0] != 2 { panic(102); };
     if t9[1] != 4 { panic(103); };
     if t9[2] != 6 { panic(104); };
-    let t12 = [0, 0, 0, 0];
+    let t12 = [0; 4];
     let t13 = 0;
     let t14 = 0;
     while t14 < 4 {
