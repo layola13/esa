@@ -38,50 +38,61 @@ fn gt(p0: Bytes) -> i64 {
     return t12;
 }
 
-fn s(s1: [i64; 3], s1_len: i64, s2: [i64; 3], s2_len: i64) -> i64 {
-    let t13 = bytes_new();
-    let t14 = 1;
-    while t14 < 1 + (s1_len - 1) {
-        t13 = bytes_push(&t13, (s1[t14] as u8));
-        t14 = t14 + 1;
-    }
-    let t15 = bytes_new();
-    let t16 = 1;
-    while t16 < 1 + (s2_len - 1) {
-        t15 = bytes_push(&t15, (s2[t16] as u8));
-        t16 = t16 + 1;
-    }
-    let t17 = 2;
-    if (bytes_eq(&t13, &t15)) {
-        t17 = 1;
+fn tail(p0: Bytes) -> Bytes {
+    let t13 = bytes_slice(&p0, 1, bytes_len(&p0), 1);
+    return t13;
+}
+
+fn s(s1: Bytes, s2: Bytes) -> i64 {
+    let t14 = tail(s1);
+    let t15 = tail(s2);
+    let t16 = 2;
+    if (bytes_eq(&t14, &t15)) {
+        t16 = 1;
     };
-    return t17;
+    return t16;
 }
 
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t18 = bytes_new();
-    let t19 = bytes_push(&t18, ([97, 98, 99][0] as u8));
-    let t20 = bytes_push(&t19, ([97, 98, 99][1] as u8));
-    let t21 = bytes_push(&t20, ([97, 98, 99][2] as u8));
-    let t22 = f(t21);
+    let t17 = bytes_new();
+    let t18 = bytes_push(&t17, ([97, 98, 99][0] as u8));
+    let t19 = bytes_push(&t18, ([97, 98, 99][1] as u8));
+    let t20 = bytes_push(&t19, ([97, 98, 99][2] as u8));
+    let t21 = f(t20);
     println("true");
-    let t23 = bytes_new();
-    let t24 = bytes_push(&t23, ([97, 98, 99][0] as u8));
-    let t25 = bytes_push(&t24, ([97, 98, 99][1] as u8));
-    let t26 = bytes_push(&t25, ([97, 98, 99][2] as u8));
-    let t27 = g(t26);
+    let t22 = bytes_new();
+    let t23 = bytes_push(&t22, ([97, 98, 99][0] as u8));
+    let t24 = bytes_push(&t23, ([97, 98, 99][1] as u8));
+    let t25 = bytes_push(&t24, ([97, 98, 99][2] as u8));
+    let t26 = g(t25);
     println("true");
-    let t28 = bytes_new();
-    let t29 = bytes_push(&t28, ([97, 98, 99][0] as u8));
-    let t30 = bytes_push(&t29, ([97, 98, 99][1] as u8));
-    let t31 = bytes_push(&t30, ([97, 98, 99][2] as u8));
-    let t32 = gt(t31);
+    let t27 = bytes_new();
+    let t28 = bytes_push(&t27, ([97, 98, 99][0] as u8));
+    let t29 = bytes_push(&t28, ([97, 98, 99][1] as u8));
+    let t30 = bytes_push(&t29, ([97, 98, 99][2] as u8));
+    let t31 = gt(t30);
     println("true");
-    let t33 = s([97, 98, 99], 3, [120, 98, 99], 3);
+    let t32 = bytes_new();
+    let t33 = bytes_push(&t32, ([97, 98, 99][0] as u8));
+    let t34 = bytes_push(&t33, ([97, 98, 99][1] as u8));
+    let t35 = bytes_push(&t34, ([97, 98, 99][2] as u8));
+    let t36 = bytes_new();
+    let t37 = bytes_push(&t36, ([120, 98, 99][0] as u8));
+    let t38 = bytes_push(&t37, ([120, 98, 99][1] as u8));
+    let t39 = bytes_push(&t38, ([120, 98, 99][2] as u8));
+    let t40 = s(t35, t39);
     println("true");
-    let t34 = s([97, 98, 99], 3, [120, 98, 100], 3);
+    let t41 = bytes_new();
+    let t42 = bytes_push(&t41, ([97, 98, 99][0] as u8));
+    let t43 = bytes_push(&t42, ([97, 98, 99][1] as u8));
+    let t44 = bytes_push(&t43, ([97, 98, 99][2] as u8));
+    let t45 = bytes_new();
+    let t46 = bytes_push(&t45, ([120, 98, 100][0] as u8));
+    let t47 = bytes_push(&t46, ([120, 98, 100][1] as u8));
+    let t48 = bytes_push(&t47, ([120, 98, 100][2] as u8));
+    let t49 = s(t44, t48);
     println("false");
     return 0;
 }

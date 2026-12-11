@@ -163,22 +163,15 @@ pub fn ev_match_bin(
     val: &Value,
     env: &Env,
 ) -> Result<Option<Env>, Refusal> {
-    // G23 (Item 3): a binary pattern may also match a string (a char
-    // list), mirroring the emitter's bind_bin_pattern List branch:
-    // the list's elements are the bytes. A non-integer element, or
-    // any other scrutinee type, still fails to match (None).
+    // DEF-ESA-DUAL-SLICE-BADMATCH (muse 47680): a binary pattern
+    // matches a binary (Bytes) only. A list scrutinee -- a string
+    // is a char list -- never matches; BEAM raises badmatch. The
+    // G23 extension that read the list elements as bytes is
+    // abolished. Returning None lets each caller fail correctly:
+    // match statements, fun application and foldl raise 4012, case
+    // clauses try the next clause.
     let bytes = match val {
         Value::Bytes(b) => b.clone(),
-        Value::List(items) => {
-            let mut bs = Vec::with_capacity(items.len());
-            for it in items {
-                match it {
-                    Value::Int(n) => bs.push(*n as u8),
-                    _ => return Ok(None),
-                }
-            }
-            bs
-        }
         _ => return Ok(None),
     };
     let bits = bits_of(&bytes);

@@ -26,20 +26,25 @@ fn cmp(isfa_x: bool, x_i: i64, x_f: f64) -> i64 {
     return 0;
 }
 
-fn cmp2(isfa_x: bool, x_i: i64, x_f: f64, s: [i64; 2], s_len: i64) -> i64 {
+fn tail(p0: Bytes) -> Bytes {
+    let t4 = bytes_slice(&p0, 1, bytes_len(&p0), 1);
+    return t4;
+}
+
+fn cmp2(isfa_x: bool, x_i: i64, x_f: f64, s: Bytes) -> i64 {
     if isfa_x {
-        let t4 = 2;
-        if true {
-            t4 = 1;
-        };
-        return t4;
-    };
-    if (!isfa_x) {
         let t5 = 2;
         if true {
             t5 = 1;
         };
         return t5;
+    };
+    if (!isfa_x) {
+        let t6 = 2;
+        if true {
+            t6 = 1;
+        };
+        return t6;
     };
     panic(501);
     return 0;
@@ -48,13 +53,19 @@ fn cmp2(isfa_x: bool, x_i: i64, x_f: f64, s: [i64; 2], s_len: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t6 = cmp(true, 0, 1.5);
+    let t7 = cmp(true, 0, 1.5);
     println("true");
-    let t7 = cmp(false, 1, 0.0);
+    let t8 = cmp(false, 1, 0.0);
     println("true");
-    let t8 = cmp2(true, 0, 1.5, [97, 98], 2);
+    let t9 = bytes_new();
+    let t10 = bytes_push(&t9, ([97, 98][0] as u8));
+    let t11 = bytes_push(&t10, ([97, 98][1] as u8));
+    let t12 = cmp2(true, 0, 1.5, t11);
     println("true");
-    let t9 = cmp2(false, 1, 0.0, [97, 98], 2);
+    let t13 = bytes_new();
+    let t14 = bytes_push(&t13, ([97, 98][0] as u8));
+    let t15 = bytes_push(&t14, ([97, 98][1] as u8));
+    let t16 = cmp2(false, 1, 0.0, t15);
     println("true");
     return 0;
 }

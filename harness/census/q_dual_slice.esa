@@ -1,7 +1,7 @@
 -module(q_dual_slice).
 -export([main/0]).
 %% Dual param vs a ByteSlice (string tail from binary match).
-%% BEAM: badmatch ("ab" is a list, not a binary) -- rc=1; sa accepts as ByteSlice, exe rc=0 (DEF-ESA-DUAL-SLICE-BADMATCH, muse #43748 ruling 1).
+%% BEAM: badmatch ("ab" is a list, not a binary) -- rc=1; esa exe must trap at runtime too (panic, rc!=0), never print true/true. Regression probe for DEF-ESA-DUAL-SLICE-BADMATCH (muse 47680: G23 string-as-bytes extension abolished).
 cmp(X, S) when is_float(X) ->
     <<_:8, R/binary>> = S,
     X < R;

@@ -284,9 +284,11 @@ pub fn cases() -> Vec<Case> {
     // G23: +2 (133 -> 135). ByteSlice comparisons: slice vs Bytes /
     // slice ordering and equality via materialization (slice_cmp);
     // slice vs non-binary mixed fold by Erlang term order
-    // (slice_mixed). All Rust baselines. No native goldens (see
-    // PLAN-gate23 §2: binary patterns on strings are badmatch in
-    // Erlang; esa treats a string as a byte array).
+    // (slice_mixed). All Rust baselines. The G23 string-as-byte-array
+    // extension (PLAN-gate23 §2) was abolished by
+    // DEF-ESA-DUAL-SLICE-BADMATCH: binary patterns on strings trap
+    // at runtime (badmatch, as in Erlang); these cases take true
+    // binary inputs and their goldens are native.
     for n in ["slice_cmp", "slice_mixed"] {
         v.push(Case {
             name: n,
@@ -300,9 +302,9 @@ pub fn cases() -> Vec<Case> {
     // direct comparisons (dual_cmp: <, ==, /=, > both sides) and
     // the trace-Dual helper shape (dual_helper: guard-less helper
     // + two-param alignment shape, Dual vs ByteSlice). All Rust
-    // baselines. dual_cmp has a native golden; dual_helper's slice
-    // lines are exe first-run (binary patterns on strings are
-    // badmatch in Erlang; esa treats a string as a byte array).
+    // baselines, native goldens (dual_helper takes true binary
+    // inputs since DEF-ESA-DUAL-SLICE-BADMATCH abolished the G23
+    // string extension).
     for n in ["dual_cmp", "dual_helper"] {
         v.push(Case {
             name: n,

@@ -2,18 +2,17 @@
 -export([main/0]).
 
 %% ByteSlice vs Bytes: equality + ordering (helper + body shapes),
-%% and slice vs slice. (Native: badmatch — esa treats a string as a
-%% byte array for binary patterns; see PLAN-gate23 §2.)
+%% and slice vs slice. Inputs are true binaries (DEF-ESA-DUAL-SLICE-
+%% BADMATCH abolished the G23 string-as-byte-array extension:
+%% binary patterns on strings now trap at runtime, as in Erlang).
 f(<<_:8, Rest/binary>>) -> Rest == <<"bc">>.
 g(<<_:8, Rest/binary>>) -> Rest < <<"cd">>.
 gt(<<_:8, Rest/binary>>) -> Rest > <<"a">>.
-s(S1, S2) ->
-    <<_:8, R1/binary>> = S1,
-    <<_:8, R2/binary>> = S2,
-    R1 == R2.
+tail(<<_:8, R/binary>>) -> R.
+s(S1, S2) -> tail(S1) == tail(S2).
 main() ->
-    io:format("~p~n", [f("abc")]),
-    io:format("~p~n", [g("abc")]),
-    io:format("~p~n", [gt("abc")]),
-    io:format("~p~n", [s("abc", "xbc")]),
-    io:format("~p~n", [s("abc", "xbd")]).
+    io:format("~p~n", [f(<<"abc">>)]),
+    io:format("~p~n", [g(<<"abc">>)]),
+    io:format("~p~n", [gt(<<"abc">>)]),
+    io:format("~p~n", [s(<<"abc">>, <<"xbc">>)]),
+    io:format("~p~n", [s(<<"abc">>, <<"xbd">>)]).

@@ -103,8 +103,20 @@ impl Translator {
         w: &mut Writer,
         atoms: Option<&[(String, i64)]>,
     ) -> Result<(), Refusal> {
-        let _ = (w, atoms);
+        let _ = atoms;
         if let Ty::List(_, _) = val.ty {
+            // DEF-ESA-DUAL-SLICE-BADMATCH (muse 47680): a binary
+            // pattern never matches a list (a string is a char
+            // list); BEAM raises badmatch at runtime. The G23
+            // extension that read the List Pair array as bytes is
+            // abolished. Emit a runtime trap. The binding logic
+            // below still runs so later references to the pattern
+            // variables compile, but the trap fires first. All
+            // callers are match-statement semantics (case clauses
+            // refuse Bin
+            // patterns earlier), so an unconditional trap is exact.
+            let p = self.panic();
+            w.w(&format!("panic({});", p));
             let (arr, ln) = match &val.code {
                 Code::Pair(a, l) => (a.clone(), l.clone()),
                 _ => unreachable!(),
