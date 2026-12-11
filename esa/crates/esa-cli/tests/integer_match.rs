@@ -405,3 +405,13 @@ fn unproven_map_shapes_and_flat_heterogeneous_equality_are_still_refused() {
         assert!(!out.exists(), "{case}: emitted a partial map lowering");
     }
 }
+
+#[test]
+fn binary_literal_record_field_emits_as_bytes() {
+    // q_g52_t18b: a binary literal in a record field keeps its
+    // Value::Bytes tag; record lowering must store it as Bytes
+    // instead of refusing it as a list value.
+    let sla = emit_fixture("binary-kind", "q_binary_record_field");
+    assert!(sla.contains("struct Rec_s"), "{sla}");
+    assert!(sla.contains("bytes_eq"), "{sla}");
+}

@@ -1,0 +1,9 @@
+-module(q_binary_record_field).
+-export([main/0]).
+-record(s, {b}).
+mk() -> #s{b = <<"hi">>}.
+mk_bound() -> X = <<"yo">>, #s{b = X}.
+main() ->
+    S = mk(),
+    T = mk_bound(),
+    io:format("~p ~p~n", [S#s.b == <<"hi">>, T#s.b == <<"yo">>]).

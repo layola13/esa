@@ -184,6 +184,14 @@ impl Translator {
         // A string held in a variable (or built by an expression)
         // is a char list statically: store it as Bytes.
         if matches!(v.ty, Ty::List(..)) {
+            // A binary literal (direct or bound) keeps its Erlang
+            // binary tag in the static value (Value::Bytes) while
+            // its layout type stays List(I64, n); store it as Bytes
+            // like a string field (q_g52_t18b).
+            if let Some(Value::Bytes(bs)) = &v.statik {
+                let code = self.bytes_from_static(&Value::Bytes(bs.clone()), w)?;
+                return Ok((Ty::Bytes, code, Some(Value::Bytes(bs.clone()))));
+            }
             if let Some(Value::List(items)) = &v.statik {
                 if items.iter().all(|x| {
                     matches!(x, Value::Int(n) if (32..=126).contains(&(*n as u32)))
