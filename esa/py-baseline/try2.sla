@@ -15,15 +15,21 @@ fn div_try(a: i64, b: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", div_try(10, 3));
-    println("{}", div_try(10, 0));
-    println("{}", div_try(7, 2));
+    let t2 = div_try(10, 3);
+    println("{}", t2);
+    let t3 = div_try(10, 0);
+    println("{}", t3);
+    let t4 = div_try(7, 2);
+    println("{}", t4);
     return 0;
 }
 
 @test "try2.esa main values"() {
-    if div_try(10, 3) != 3 { panic(101); };
-    if div_try(10, 0) != 0 { panic(102); };
-    if div_try(7, 2) != 3 { panic(103); };
+    let t5 = div_try(10, 3);
+    if t5 != 3 { panic(101); };
+    let t6 = div_try(10, 0);
+    if t6 != 0 { panic(102); };
+    let t7 = div_try(7, 2);
+    if t7 != 3 { panic(103); };
 }
 

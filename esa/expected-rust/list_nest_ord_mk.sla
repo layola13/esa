@@ -122,864 +122,871 @@ fn main() -> i32 {
             t17 = 1;
         };
     };
+    let t24 = (t17 < 0);
     println("false");
-    let t24 = 0;
-    let t25 = t12.n;
+    let t25 = 0;
+    let t26 = t12.n;
     if t14.n < t12.n {
-        t25 = t14.n;
+        t26 = t14.n;
     };
-    let t26 = 0;
-    while t24 == 0 && t26 < t25 {
-        let t27 = t12.lens[t26];
-        if t14.lens[t26] < t12.lens[t26] {
-            t27 = t14.lens[t26];
+    let t27 = 0;
+    while t25 == 0 && t27 < t26 {
+        let t28 = t12.lens[t27];
+        if t14.lens[t27] < t12.lens[t27] {
+            t28 = t14.lens[t27];
         };
-        let t28 = 0;
-        while t24 == 0 && t28 < t27 {
-            let t29 = t12.lens2[t26][t28];
-            if t14.lens2[t26][t28] < t12.lens2[t26][t28] {
-                t29 = t14.lens2[t26][t28];
+        let t29 = 0;
+        while t25 == 0 && t29 < t28 {
+            let t30 = t12.lens2[t27][t29];
+            if t14.lens2[t27][t29] < t12.lens2[t27][t29] {
+                t30 = t14.lens2[t27][t29];
             };
-            let t30 = 0;
-            while t24 == 0 && t30 < t29 {
-                if (t12.vals[t26][t28][t30] < t14.vals[t26][t28][t30]) {
-                    t24 = -1;
+            let t31 = 0;
+            while t25 == 0 && t31 < t30 {
+                if (t12.vals[t27][t29][t31] < t14.vals[t27][t29][t31]) {
+                    t25 = -1;
                 };
-                if (t12.vals[t26][t28][t30] > t14.vals[t26][t28][t30]) {
-                    t24 = 1;
+                if (t12.vals[t27][t29][t31] > t14.vals[t27][t29][t31]) {
+                    t25 = 1;
                 };
-                t30 = t30 + 1;
+                t31 = t31 + 1;
             }
-            if (t24 == 0) {
-                if (t12.lens2[t26][t28] < t14.lens2[t26][t28]) {
-                    t24 = -1;
+            if (t25 == 0) {
+                if (t12.lens2[t27][t29] < t14.lens2[t27][t29]) {
+                    t25 = -1;
                 };
-                if (t12.lens2[t26][t28] > t14.lens2[t26][t28]) {
-                    t24 = 1;
+                if (t12.lens2[t27][t29] > t14.lens2[t27][t29]) {
+                    t25 = 1;
                 };
             };
-            t28 = t28 + 1;
+            t29 = t29 + 1;
         }
-        if (t24 == 0) {
-            if (t12.lens[t26] < t14.lens[t26]) {
-                t24 = -1;
+        if (t25 == 0) {
+            if (t12.lens[t27] < t14.lens[t27]) {
+                t25 = -1;
             };
-            if (t12.lens[t26] > t14.lens[t26]) {
-                t24 = 1;
+            if (t12.lens[t27] > t14.lens[t27]) {
+                t25 = 1;
             };
         };
-        t26 = t26 + 1;
+        t27 = t27 + 1;
     }
-    if (t24 == 0) {
+    if (t25 == 0) {
         if (t12.n < t14.n) {
-            t24 = -1;
+            t25 = -1;
         };
         if (t12.n > t14.n) {
-            t24 = 1;
+            t25 = 1;
         };
     };
-    if t24 == 0 {
+    if t25 == 0 {
         if t12.n < t14.n {
-            t24 = -1;
+            t25 = -1;
         };
         if t12.n > t14.n {
-            t24 = 1;
+            t25 = 1;
         };
     };
+    let t32 = (t25 > 0);
     println("true");
-    let t31 = 0;
-    let t32 = t12.n;
-    if t14.n < t12.n {
-        t32 = t14.n;
-    };
     let t33 = 0;
-    while t31 == 0 && t33 < t32 {
-        let t34 = t12.lens[t33];
-        if t14.lens[t33] < t12.lens[t33] {
-            t34 = t14.lens[t33];
+    let t34 = t12.n;
+    if t14.n < t12.n {
+        t34 = t14.n;
+    };
+    let t35 = 0;
+    while t33 == 0 && t35 < t34 {
+        let t36 = t12.lens[t35];
+        if t14.lens[t35] < t12.lens[t35] {
+            t36 = t14.lens[t35];
         };
-        let t35 = 0;
-        while t31 == 0 && t35 < t34 {
-            let t36 = t12.lens2[t33][t35];
-            if t14.lens2[t33][t35] < t12.lens2[t33][t35] {
-                t36 = t14.lens2[t33][t35];
+        let t37 = 0;
+        while t33 == 0 && t37 < t36 {
+            let t38 = t12.lens2[t35][t37];
+            if t14.lens2[t35][t37] < t12.lens2[t35][t37] {
+                t38 = t14.lens2[t35][t37];
             };
-            let t37 = 0;
-            while t31 == 0 && t37 < t36 {
-                if (t12.vals[t33][t35][t37] < t14.vals[t33][t35][t37]) {
-                    t31 = -1;
+            let t39 = 0;
+            while t33 == 0 && t39 < t38 {
+                if (t12.vals[t35][t37][t39] < t14.vals[t35][t37][t39]) {
+                    t33 = -1;
                 };
-                if (t12.vals[t33][t35][t37] > t14.vals[t33][t35][t37]) {
-                    t31 = 1;
+                if (t12.vals[t35][t37][t39] > t14.vals[t35][t37][t39]) {
+                    t33 = 1;
                 };
-                t37 = t37 + 1;
+                t39 = t39 + 1;
             }
-            if (t31 == 0) {
-                if (t12.lens2[t33][t35] < t14.lens2[t33][t35]) {
-                    t31 = -1;
+            if (t33 == 0) {
+                if (t12.lens2[t35][t37] < t14.lens2[t35][t37]) {
+                    t33 = -1;
                 };
-                if (t12.lens2[t33][t35] > t14.lens2[t33][t35]) {
-                    t31 = 1;
+                if (t12.lens2[t35][t37] > t14.lens2[t35][t37]) {
+                    t33 = 1;
                 };
             };
-            t35 = t35 + 1;
+            t37 = t37 + 1;
         }
-        if (t31 == 0) {
-            if (t12.lens[t33] < t14.lens[t33]) {
-                t31 = -1;
+        if (t33 == 0) {
+            if (t12.lens[t35] < t14.lens[t35]) {
+                t33 = -1;
             };
-            if (t12.lens[t33] > t14.lens[t33]) {
-                t31 = 1;
+            if (t12.lens[t35] > t14.lens[t35]) {
+                t33 = 1;
             };
         };
-        t33 = t33 + 1;
+        t35 = t35 + 1;
     }
-    if (t31 == 0) {
+    if (t33 == 0) {
         if (t12.n < t14.n) {
-            t31 = -1;
+            t33 = -1;
         };
         if (t12.n > t14.n) {
-            t31 = 1;
+            t33 = 1;
         };
     };
-    if t31 == 0 {
+    if t33 == 0 {
         if t12.n < t14.n {
-            t31 = -1;
+            t33 = -1;
         };
         if t12.n > t14.n {
-            t31 = 1;
+            t33 = 1;
         };
     };
+    let t40 = (t33 >= 0);
     println("true");
-    let t38 = 0;
-    let t39 = t12.n;
+    let t41 = 0;
+    let t42 = t12.n;
     if t16.n < t12.n {
-        t39 = t16.n;
+        t42 = t16.n;
     };
-    let t40 = 0;
-    while t38 == 0 && t40 < t39 {
-        let t41 = t12.lens[t40];
-        if t16.lens[t40] < t12.lens[t40] {
-            t41 = t16.lens[t40];
+    let t43 = 0;
+    while t41 == 0 && t43 < t42 {
+        let t44 = t12.lens[t43];
+        if t16.lens[t43] < t12.lens[t43] {
+            t44 = t16.lens[t43];
         };
-        let t42 = 0;
-        while t38 == 0 && t42 < t41 {
-            let t43 = t12.lens2[t40][t42];
-            if t16.lens2[t40][t42] < t12.lens2[t40][t42] {
-                t43 = t16.lens2[t40][t42];
+        let t45 = 0;
+        while t41 == 0 && t45 < t44 {
+            let t46 = t12.lens2[t43][t45];
+            if t16.lens2[t43][t45] < t12.lens2[t43][t45] {
+                t46 = t16.lens2[t43][t45];
             };
-            let t44 = 0;
-            while t38 == 0 && t44 < t43 {
-                if (t12.vals[t40][t42][t44] < t16.vals[t40][t42][t44]) {
-                    t38 = -1;
+            let t47 = 0;
+            while t41 == 0 && t47 < t46 {
+                if (t12.vals[t43][t45][t47] < t16.vals[t43][t45][t47]) {
+                    t41 = -1;
                 };
-                if (t12.vals[t40][t42][t44] > t16.vals[t40][t42][t44]) {
-                    t38 = 1;
+                if (t12.vals[t43][t45][t47] > t16.vals[t43][t45][t47]) {
+                    t41 = 1;
                 };
-                t44 = t44 + 1;
+                t47 = t47 + 1;
             }
-            if (t38 == 0) {
-                if (t12.lens2[t40][t42] < t16.lens2[t40][t42]) {
-                    t38 = -1;
+            if (t41 == 0) {
+                if (t12.lens2[t43][t45] < t16.lens2[t43][t45]) {
+                    t41 = -1;
                 };
-                if (t12.lens2[t40][t42] > t16.lens2[t40][t42]) {
-                    t38 = 1;
+                if (t12.lens2[t43][t45] > t16.lens2[t43][t45]) {
+                    t41 = 1;
                 };
             };
-            t42 = t42 + 1;
+            t45 = t45 + 1;
         }
-        if (t38 == 0) {
-            if (t12.lens[t40] < t16.lens[t40]) {
-                t38 = -1;
+        if (t41 == 0) {
+            if (t12.lens[t43] < t16.lens[t43]) {
+                t41 = -1;
             };
-            if (t12.lens[t40] > t16.lens[t40]) {
-                t38 = 1;
+            if (t12.lens[t43] > t16.lens[t43]) {
+                t41 = 1;
             };
         };
-        t40 = t40 + 1;
+        t43 = t43 + 1;
     }
-    if (t38 == 0) {
+    if (t41 == 0) {
         if (t12.n < t16.n) {
-            t38 = -1;
+            t41 = -1;
         };
         if (t12.n > t16.n) {
-            t38 = 1;
+            t41 = 1;
         };
     };
-    if t38 == 0 {
+    if t41 == 0 {
         if t12.n < t16.n {
-            t38 = -1;
+            t41 = -1;
         };
         if t12.n > t16.n {
-            t38 = 1;
+            t41 = 1;
         };
     };
+    let t48 = (t41 < 0);
     println("false");
-    let t45 = 0;
-    let t46 = t16.n;
+    let t49 = 0;
+    let t50 = t16.n;
     if t12.n < t16.n {
-        t46 = t12.n;
+        t50 = t12.n;
     };
-    let t47 = 0;
-    while t45 == 0 && t47 < t46 {
-        let t48 = t16.lens[t47];
-        if t12.lens[t47] < t16.lens[t47] {
-            t48 = t12.lens[t47];
+    let t51 = 0;
+    while t49 == 0 && t51 < t50 {
+        let t52 = t16.lens[t51];
+        if t12.lens[t51] < t16.lens[t51] {
+            t52 = t12.lens[t51];
         };
-        let t49 = 0;
-        while t45 == 0 && t49 < t48 {
-            let t50 = t16.lens2[t47][t49];
-            if t12.lens2[t47][t49] < t16.lens2[t47][t49] {
-                t50 = t12.lens2[t47][t49];
+        let t53 = 0;
+        while t49 == 0 && t53 < t52 {
+            let t54 = t16.lens2[t51][t53];
+            if t12.lens2[t51][t53] < t16.lens2[t51][t53] {
+                t54 = t12.lens2[t51][t53];
             };
-            let t51 = 0;
-            while t45 == 0 && t51 < t50 {
-                if (t16.vals[t47][t49][t51] < t12.vals[t47][t49][t51]) {
-                    t45 = -1;
+            let t55 = 0;
+            while t49 == 0 && t55 < t54 {
+                if (t16.vals[t51][t53][t55] < t12.vals[t51][t53][t55]) {
+                    t49 = -1;
                 };
-                if (t16.vals[t47][t49][t51] > t12.vals[t47][t49][t51]) {
-                    t45 = 1;
+                if (t16.vals[t51][t53][t55] > t12.vals[t51][t53][t55]) {
+                    t49 = 1;
                 };
-                t51 = t51 + 1;
+                t55 = t55 + 1;
             }
-            if (t45 == 0) {
-                if (t16.lens2[t47][t49] < t12.lens2[t47][t49]) {
-                    t45 = -1;
+            if (t49 == 0) {
+                if (t16.lens2[t51][t53] < t12.lens2[t51][t53]) {
+                    t49 = -1;
                 };
-                if (t16.lens2[t47][t49] > t12.lens2[t47][t49]) {
-                    t45 = 1;
+                if (t16.lens2[t51][t53] > t12.lens2[t51][t53]) {
+                    t49 = 1;
                 };
             };
-            t49 = t49 + 1;
+            t53 = t53 + 1;
         }
-        if (t45 == 0) {
-            if (t16.lens[t47] < t12.lens[t47]) {
-                t45 = -1;
+        if (t49 == 0) {
+            if (t16.lens[t51] < t12.lens[t51]) {
+                t49 = -1;
             };
-            if (t16.lens[t47] > t12.lens[t47]) {
-                t45 = 1;
+            if (t16.lens[t51] > t12.lens[t51]) {
+                t49 = 1;
             };
         };
-        t47 = t47 + 1;
+        t51 = t51 + 1;
     }
-    if (t45 == 0) {
+    if (t49 == 0) {
         if (t16.n < t12.n) {
-            t45 = -1;
+            t49 = -1;
         };
         if (t16.n > t12.n) {
-            t45 = 1;
+            t49 = 1;
         };
     };
-    if t45 == 0 {
+    if t49 == 0 {
         if t16.n < t12.n {
-            t45 = -1;
+            t49 = -1;
         };
         if t16.n > t12.n {
-            t45 = 1;
+            t49 = 1;
         };
     };
+    let t56 = (t49 < 0);
     println("true");
-    let t52 = id([1, 9], 2);
-    let t53 = mk(t52.vals, t52.n);
-    let t54 = id([2, 0], 2);
-    let t55 = mk(t54.vals, t54.n);
-    let t56 = 0;
-    let t57 = t53.n;
-    if t55.n < t53.n {
-        t57 = t55.n;
+    let t57 = id([1, 9], 2);
+    let t58 = mk(t57.vals, t57.n);
+    let t59 = id([2, 0], 2);
+    let t60 = mk(t59.vals, t59.n);
+    let t61 = 0;
+    let t62 = t58.n;
+    if t60.n < t58.n {
+        t62 = t60.n;
     };
-    let t58 = 0;
-    while t56 == 0 && t58 < t57 {
-        let t59 = t53.lens[t58];
-        if t55.lens[t58] < t53.lens[t58] {
-            t59 = t55.lens[t58];
+    let t63 = 0;
+    while t61 == 0 && t63 < t62 {
+        let t64 = t58.lens[t63];
+        if t60.lens[t63] < t58.lens[t63] {
+            t64 = t60.lens[t63];
         };
-        let t60 = 0;
-        while t56 == 0 && t60 < t59 {
-            let t61 = t53.lens2[t58][t60];
-            if t55.lens2[t58][t60] < t53.lens2[t58][t60] {
-                t61 = t55.lens2[t58][t60];
+        let t65 = 0;
+        while t61 == 0 && t65 < t64 {
+            let t66 = t58.lens2[t63][t65];
+            if t60.lens2[t63][t65] < t58.lens2[t63][t65] {
+                t66 = t60.lens2[t63][t65];
             };
-            let t62 = 0;
-            while t56 == 0 && t62 < t61 {
-                if (t53.vals[t58][t60][t62] < t55.vals[t58][t60][t62]) {
-                    t56 = -1;
+            let t67 = 0;
+            while t61 == 0 && t67 < t66 {
+                if (t58.vals[t63][t65][t67] < t60.vals[t63][t65][t67]) {
+                    t61 = -1;
                 };
-                if (t53.vals[t58][t60][t62] > t55.vals[t58][t60][t62]) {
-                    t56 = 1;
+                if (t58.vals[t63][t65][t67] > t60.vals[t63][t65][t67]) {
+                    t61 = 1;
                 };
-                t62 = t62 + 1;
+                t67 = t67 + 1;
             }
-            if (t56 == 0) {
-                if (t53.lens2[t58][t60] < t55.lens2[t58][t60]) {
-                    t56 = -1;
+            if (t61 == 0) {
+                if (t58.lens2[t63][t65] < t60.lens2[t63][t65]) {
+                    t61 = -1;
                 };
-                if (t53.lens2[t58][t60] > t55.lens2[t58][t60]) {
-                    t56 = 1;
+                if (t58.lens2[t63][t65] > t60.lens2[t63][t65]) {
+                    t61 = 1;
                 };
             };
-            t60 = t60 + 1;
+            t65 = t65 + 1;
         }
-        if (t56 == 0) {
-            if (t53.lens[t58] < t55.lens[t58]) {
-                t56 = -1;
+        if (t61 == 0) {
+            if (t58.lens[t63] < t60.lens[t63]) {
+                t61 = -1;
             };
-            if (t53.lens[t58] > t55.lens[t58]) {
-                t56 = 1;
+            if (t58.lens[t63] > t60.lens[t63]) {
+                t61 = 1;
             };
         };
-        t58 = t58 + 1;
+        t63 = t63 + 1;
     }
-    if (t56 == 0) {
-        if (t53.n < t55.n) {
-            t56 = -1;
+    if (t61 == 0) {
+        if (t58.n < t60.n) {
+            t61 = -1;
         };
-        if (t53.n > t55.n) {
-            t56 = 1;
-        };
-    };
-    if t56 == 0 {
-        if t53.n < t55.n {
-            t56 = -1;
-        };
-        if t53.n > t55.n {
-            t56 = 1;
+        if (t58.n > t60.n) {
+            t61 = 1;
         };
     };
+    if t61 == 0 {
+        if t58.n < t60.n {
+            t61 = -1;
+        };
+        if t58.n > t60.n {
+            t61 = 1;
+        };
+    };
+    let t68 = (t61 < 0);
     println("true");
-    let t63 = id([2, 0], 2);
-    let t64 = mk(t63.vals, t63.n);
-    let t65 = id([1, 9], 2);
-    let t66 = mk(t65.vals, t65.n);
-    let t67 = 0;
-    let t68 = t64.n;
-    if t66.n < t64.n {
-        t68 = t66.n;
+    let t69 = id([2, 0], 2);
+    let t70 = mk(t69.vals, t69.n);
+    let t71 = id([1, 9], 2);
+    let t72 = mk(t71.vals, t71.n);
+    let t73 = 0;
+    let t74 = t70.n;
+    if t72.n < t70.n {
+        t74 = t72.n;
     };
-    let t69 = 0;
-    while t67 == 0 && t69 < t68 {
-        let t70 = t64.lens[t69];
-        if t66.lens[t69] < t64.lens[t69] {
-            t70 = t66.lens[t69];
+    let t75 = 0;
+    while t73 == 0 && t75 < t74 {
+        let t76 = t70.lens[t75];
+        if t72.lens[t75] < t70.lens[t75] {
+            t76 = t72.lens[t75];
         };
-        let t71 = 0;
-        while t67 == 0 && t71 < t70 {
-            let t72 = t64.lens2[t69][t71];
-            if t66.lens2[t69][t71] < t64.lens2[t69][t71] {
-                t72 = t66.lens2[t69][t71];
+        let t77 = 0;
+        while t73 == 0 && t77 < t76 {
+            let t78 = t70.lens2[t75][t77];
+            if t72.lens2[t75][t77] < t70.lens2[t75][t77] {
+                t78 = t72.lens2[t75][t77];
             };
-            let t73 = 0;
-            while t67 == 0 && t73 < t72 {
-                if (t64.vals[t69][t71][t73] < t66.vals[t69][t71][t73]) {
-                    t67 = -1;
+            let t79 = 0;
+            while t73 == 0 && t79 < t78 {
+                if (t70.vals[t75][t77][t79] < t72.vals[t75][t77][t79]) {
+                    t73 = -1;
                 };
-                if (t64.vals[t69][t71][t73] > t66.vals[t69][t71][t73]) {
-                    t67 = 1;
+                if (t70.vals[t75][t77][t79] > t72.vals[t75][t77][t79]) {
+                    t73 = 1;
                 };
-                t73 = t73 + 1;
+                t79 = t79 + 1;
             }
-            if (t67 == 0) {
-                if (t64.lens2[t69][t71] < t66.lens2[t69][t71]) {
-                    t67 = -1;
+            if (t73 == 0) {
+                if (t70.lens2[t75][t77] < t72.lens2[t75][t77]) {
+                    t73 = -1;
                 };
-                if (t64.lens2[t69][t71] > t66.lens2[t69][t71]) {
-                    t67 = 1;
+                if (t70.lens2[t75][t77] > t72.lens2[t75][t77]) {
+                    t73 = 1;
                 };
             };
-            t71 = t71 + 1;
+            t77 = t77 + 1;
         }
-        if (t67 == 0) {
-            if (t64.lens[t69] < t66.lens[t69]) {
-                t67 = -1;
+        if (t73 == 0) {
+            if (t70.lens[t75] < t72.lens[t75]) {
+                t73 = -1;
             };
-            if (t64.lens[t69] > t66.lens[t69]) {
-                t67 = 1;
+            if (t70.lens[t75] > t72.lens[t75]) {
+                t73 = 1;
             };
         };
-        t69 = t69 + 1;
+        t75 = t75 + 1;
     }
-    if (t67 == 0) {
-        if (t64.n < t66.n) {
-            t67 = -1;
+    if (t73 == 0) {
+        if (t70.n < t72.n) {
+            t73 = -1;
         };
-        if (t64.n > t66.n) {
-            t67 = 1;
-        };
-    };
-    if t67 == 0 {
-        if t64.n < t66.n {
-            t67 = -1;
-        };
-        if t64.n > t66.n {
-            t67 = 1;
+        if (t70.n > t72.n) {
+            t73 = 1;
         };
     };
+    if t73 == 0 {
+        if t70.n < t72.n {
+            t73 = -1;
+        };
+        if t70.n > t72.n {
+            t73 = 1;
+        };
+    };
+    let t80 = (t73 < 0);
     println("false");
     return 0;
 }
 
 @test "list_nest_ord_mk.esa main values"() {
-    let t74 = id([1, 2], 2);
-    let t75 = mk(t74.vals, t74.n);
-    let t76 = id([1, 0], 2);
-    let t77 = mk(t76.vals, t76.n);
-    let t78 = id([1, 0], 1);
-    let t79 = mk(t78.vals, t78.n);
-    let t80 = 0;
-    let t81 = t75.n;
-    if t77.n < t75.n {
-        t81 = t77.n;
-    };
-    let t82 = 0;
-    while t80 == 0 && t82 < t81 {
-        let t83 = t75.lens[t82];
-        if t77.lens[t82] < t75.lens[t82] {
-            t83 = t77.lens[t82];
-        };
-        let t84 = 0;
-        while t80 == 0 && t84 < t83 {
-            let t85 = t75.lens2[t82][t84];
-            if t77.lens2[t82][t84] < t75.lens2[t82][t84] {
-                t85 = t77.lens2[t82][t84];
-            };
-            let t86 = 0;
-            while t80 == 0 && t86 < t85 {
-                if (t75.vals[t82][t84][t86] < t77.vals[t82][t84][t86]) {
-                    t80 = -1;
-                };
-                if (t75.vals[t82][t84][t86] > t77.vals[t82][t84][t86]) {
-                    t80 = 1;
-                };
-                t86 = t86 + 1;
-            }
-            if (t80 == 0) {
-                if (t75.lens2[t82][t84] < t77.lens2[t82][t84]) {
-                    t80 = -1;
-                };
-                if (t75.lens2[t82][t84] > t77.lens2[t82][t84]) {
-                    t80 = 1;
-                };
-            };
-            t84 = t84 + 1;
-        }
-        if (t80 == 0) {
-            if (t75.lens[t82] < t77.lens[t82]) {
-                t80 = -1;
-            };
-            if (t75.lens[t82] > t77.lens[t82]) {
-                t80 = 1;
-            };
-        };
-        t82 = t82 + 1;
-    }
-    if (t80 == 0) {
-        if (t75.n < t77.n) {
-            t80 = -1;
-        };
-        if (t75.n > t77.n) {
-            t80 = 1;
-        };
-    };
-    if t80 == 0 {
-        if t75.n < t77.n {
-            t80 = -1;
-        };
-        if t75.n > t77.n {
-            t80 = 1;
-        };
-    };
-    if (t80 < 0) != false { panic(101); };
+    let t81 = id([1, 2], 2);
+    let t82 = mk(t81.vals, t81.n);
+    let t83 = id([1, 0], 2);
+    let t84 = mk(t83.vals, t83.n);
+    let t85 = id([1, 0], 1);
+    let t86 = mk(t85.vals, t85.n);
     let t87 = 0;
-    let t88 = t75.n;
-    if t77.n < t75.n {
-        t88 = t77.n;
+    let t88 = t82.n;
+    if t84.n < t82.n {
+        t88 = t84.n;
     };
     let t89 = 0;
     while t87 == 0 && t89 < t88 {
-        let t90 = t75.lens[t89];
-        if t77.lens[t89] < t75.lens[t89] {
-            t90 = t77.lens[t89];
+        let t90 = t82.lens[t89];
+        if t84.lens[t89] < t82.lens[t89] {
+            t90 = t84.lens[t89];
         };
         let t91 = 0;
         while t87 == 0 && t91 < t90 {
-            let t92 = t75.lens2[t89][t91];
-            if t77.lens2[t89][t91] < t75.lens2[t89][t91] {
-                t92 = t77.lens2[t89][t91];
+            let t92 = t82.lens2[t89][t91];
+            if t84.lens2[t89][t91] < t82.lens2[t89][t91] {
+                t92 = t84.lens2[t89][t91];
             };
             let t93 = 0;
             while t87 == 0 && t93 < t92 {
-                if (t75.vals[t89][t91][t93] < t77.vals[t89][t91][t93]) {
+                if (t82.vals[t89][t91][t93] < t84.vals[t89][t91][t93]) {
                     t87 = -1;
                 };
-                if (t75.vals[t89][t91][t93] > t77.vals[t89][t91][t93]) {
+                if (t82.vals[t89][t91][t93] > t84.vals[t89][t91][t93]) {
                     t87 = 1;
                 };
                 t93 = t93 + 1;
             }
             if (t87 == 0) {
-                if (t75.lens2[t89][t91] < t77.lens2[t89][t91]) {
+                if (t82.lens2[t89][t91] < t84.lens2[t89][t91]) {
                     t87 = -1;
                 };
-                if (t75.lens2[t89][t91] > t77.lens2[t89][t91]) {
+                if (t82.lens2[t89][t91] > t84.lens2[t89][t91]) {
                     t87 = 1;
                 };
             };
             t91 = t91 + 1;
         }
         if (t87 == 0) {
-            if (t75.lens[t89] < t77.lens[t89]) {
+            if (t82.lens[t89] < t84.lens[t89]) {
                 t87 = -1;
             };
-            if (t75.lens[t89] > t77.lens[t89]) {
+            if (t82.lens[t89] > t84.lens[t89]) {
                 t87 = 1;
             };
         };
         t89 = t89 + 1;
     }
     if (t87 == 0) {
-        if (t75.n < t77.n) {
+        if (t82.n < t84.n) {
             t87 = -1;
         };
-        if (t75.n > t77.n) {
+        if (t82.n > t84.n) {
             t87 = 1;
         };
     };
     if t87 == 0 {
-        if t75.n < t77.n {
+        if t82.n < t84.n {
             t87 = -1;
         };
-        if t75.n > t77.n {
+        if t82.n > t84.n {
             t87 = 1;
         };
     };
-    if (t87 > 0) != true { panic(102); };
+    if (t87 < 0) != false { panic(101); };
     let t94 = 0;
-    let t95 = t75.n;
-    if t77.n < t75.n {
-        t95 = t77.n;
+    let t95 = t82.n;
+    if t84.n < t82.n {
+        t95 = t84.n;
     };
     let t96 = 0;
     while t94 == 0 && t96 < t95 {
-        let t97 = t75.lens[t96];
-        if t77.lens[t96] < t75.lens[t96] {
-            t97 = t77.lens[t96];
+        let t97 = t82.lens[t96];
+        if t84.lens[t96] < t82.lens[t96] {
+            t97 = t84.lens[t96];
         };
         let t98 = 0;
         while t94 == 0 && t98 < t97 {
-            let t99 = t75.lens2[t96][t98];
-            if t77.lens2[t96][t98] < t75.lens2[t96][t98] {
-                t99 = t77.lens2[t96][t98];
+            let t99 = t82.lens2[t96][t98];
+            if t84.lens2[t96][t98] < t82.lens2[t96][t98] {
+                t99 = t84.lens2[t96][t98];
             };
             let t100 = 0;
             while t94 == 0 && t100 < t99 {
-                if (t75.vals[t96][t98][t100] < t77.vals[t96][t98][t100]) {
+                if (t82.vals[t96][t98][t100] < t84.vals[t96][t98][t100]) {
                     t94 = -1;
                 };
-                if (t75.vals[t96][t98][t100] > t77.vals[t96][t98][t100]) {
+                if (t82.vals[t96][t98][t100] > t84.vals[t96][t98][t100]) {
                     t94 = 1;
                 };
                 t100 = t100 + 1;
             }
             if (t94 == 0) {
-                if (t75.lens2[t96][t98] < t77.lens2[t96][t98]) {
+                if (t82.lens2[t96][t98] < t84.lens2[t96][t98]) {
                     t94 = -1;
                 };
-                if (t75.lens2[t96][t98] > t77.lens2[t96][t98]) {
+                if (t82.lens2[t96][t98] > t84.lens2[t96][t98]) {
                     t94 = 1;
                 };
             };
             t98 = t98 + 1;
         }
         if (t94 == 0) {
-            if (t75.lens[t96] < t77.lens[t96]) {
+            if (t82.lens[t96] < t84.lens[t96]) {
                 t94 = -1;
             };
-            if (t75.lens[t96] > t77.lens[t96]) {
+            if (t82.lens[t96] > t84.lens[t96]) {
                 t94 = 1;
             };
         };
         t96 = t96 + 1;
     }
     if (t94 == 0) {
-        if (t75.n < t77.n) {
+        if (t82.n < t84.n) {
             t94 = -1;
         };
-        if (t75.n > t77.n) {
+        if (t82.n > t84.n) {
             t94 = 1;
         };
     };
     if t94 == 0 {
-        if t75.n < t77.n {
+        if t82.n < t84.n {
             t94 = -1;
         };
-        if t75.n > t77.n {
+        if t82.n > t84.n {
             t94 = 1;
         };
     };
-    if (t94 >= 0) != true { panic(103); };
+    if (t94 > 0) != true { panic(102); };
     let t101 = 0;
-    let t102 = t75.n;
-    if t79.n < t75.n {
-        t102 = t79.n;
+    let t102 = t82.n;
+    if t84.n < t82.n {
+        t102 = t84.n;
     };
     let t103 = 0;
     while t101 == 0 && t103 < t102 {
-        let t104 = t75.lens[t103];
-        if t79.lens[t103] < t75.lens[t103] {
-            t104 = t79.lens[t103];
+        let t104 = t82.lens[t103];
+        if t84.lens[t103] < t82.lens[t103] {
+            t104 = t84.lens[t103];
         };
         let t105 = 0;
         while t101 == 0 && t105 < t104 {
-            let t106 = t75.lens2[t103][t105];
-            if t79.lens2[t103][t105] < t75.lens2[t103][t105] {
-                t106 = t79.lens2[t103][t105];
+            let t106 = t82.lens2[t103][t105];
+            if t84.lens2[t103][t105] < t82.lens2[t103][t105] {
+                t106 = t84.lens2[t103][t105];
             };
             let t107 = 0;
             while t101 == 0 && t107 < t106 {
-                if (t75.vals[t103][t105][t107] < t79.vals[t103][t105][t107]) {
+                if (t82.vals[t103][t105][t107] < t84.vals[t103][t105][t107]) {
                     t101 = -1;
                 };
-                if (t75.vals[t103][t105][t107] > t79.vals[t103][t105][t107]) {
+                if (t82.vals[t103][t105][t107] > t84.vals[t103][t105][t107]) {
                     t101 = 1;
                 };
                 t107 = t107 + 1;
             }
             if (t101 == 0) {
-                if (t75.lens2[t103][t105] < t79.lens2[t103][t105]) {
+                if (t82.lens2[t103][t105] < t84.lens2[t103][t105]) {
                     t101 = -1;
                 };
-                if (t75.lens2[t103][t105] > t79.lens2[t103][t105]) {
+                if (t82.lens2[t103][t105] > t84.lens2[t103][t105]) {
                     t101 = 1;
                 };
             };
             t105 = t105 + 1;
         }
         if (t101 == 0) {
-            if (t75.lens[t103] < t79.lens[t103]) {
+            if (t82.lens[t103] < t84.lens[t103]) {
                 t101 = -1;
             };
-            if (t75.lens[t103] > t79.lens[t103]) {
+            if (t82.lens[t103] > t84.lens[t103]) {
                 t101 = 1;
             };
         };
         t103 = t103 + 1;
     }
     if (t101 == 0) {
-        if (t75.n < t79.n) {
+        if (t82.n < t84.n) {
             t101 = -1;
         };
-        if (t75.n > t79.n) {
+        if (t82.n > t84.n) {
             t101 = 1;
         };
     };
     if t101 == 0 {
-        if t75.n < t79.n {
+        if t82.n < t84.n {
             t101 = -1;
         };
-        if t75.n > t79.n {
+        if t82.n > t84.n {
             t101 = 1;
         };
     };
-    if (t101 < 0) != false { panic(104); };
+    if (t101 >= 0) != true { panic(103); };
     let t108 = 0;
-    let t109 = t79.n;
-    if t75.n < t79.n {
-        t109 = t75.n;
+    let t109 = t82.n;
+    if t86.n < t82.n {
+        t109 = t86.n;
     };
     let t110 = 0;
     while t108 == 0 && t110 < t109 {
-        let t111 = t79.lens[t110];
-        if t75.lens[t110] < t79.lens[t110] {
-            t111 = t75.lens[t110];
+        let t111 = t82.lens[t110];
+        if t86.lens[t110] < t82.lens[t110] {
+            t111 = t86.lens[t110];
         };
         let t112 = 0;
         while t108 == 0 && t112 < t111 {
-            let t113 = t79.lens2[t110][t112];
-            if t75.lens2[t110][t112] < t79.lens2[t110][t112] {
-                t113 = t75.lens2[t110][t112];
+            let t113 = t82.lens2[t110][t112];
+            if t86.lens2[t110][t112] < t82.lens2[t110][t112] {
+                t113 = t86.lens2[t110][t112];
             };
             let t114 = 0;
             while t108 == 0 && t114 < t113 {
-                if (t79.vals[t110][t112][t114] < t75.vals[t110][t112][t114]) {
+                if (t82.vals[t110][t112][t114] < t86.vals[t110][t112][t114]) {
                     t108 = -1;
                 };
-                if (t79.vals[t110][t112][t114] > t75.vals[t110][t112][t114]) {
+                if (t82.vals[t110][t112][t114] > t86.vals[t110][t112][t114]) {
                     t108 = 1;
                 };
                 t114 = t114 + 1;
             }
             if (t108 == 0) {
-                if (t79.lens2[t110][t112] < t75.lens2[t110][t112]) {
+                if (t82.lens2[t110][t112] < t86.lens2[t110][t112]) {
                     t108 = -1;
                 };
-                if (t79.lens2[t110][t112] > t75.lens2[t110][t112]) {
+                if (t82.lens2[t110][t112] > t86.lens2[t110][t112]) {
                     t108 = 1;
                 };
             };
             t112 = t112 + 1;
         }
         if (t108 == 0) {
-            if (t79.lens[t110] < t75.lens[t110]) {
+            if (t82.lens[t110] < t86.lens[t110]) {
                 t108 = -1;
             };
-            if (t79.lens[t110] > t75.lens[t110]) {
+            if (t82.lens[t110] > t86.lens[t110]) {
                 t108 = 1;
             };
         };
         t110 = t110 + 1;
     }
     if (t108 == 0) {
-        if (t79.n < t75.n) {
+        if (t82.n < t86.n) {
             t108 = -1;
         };
-        if (t79.n > t75.n) {
+        if (t82.n > t86.n) {
             t108 = 1;
         };
     };
     if t108 == 0 {
-        if t79.n < t75.n {
+        if t82.n < t86.n {
             t108 = -1;
         };
-        if t79.n > t75.n {
+        if t82.n > t86.n {
             t108 = 1;
         };
     };
-    if (t108 < 0) != true { panic(105); };
-    let t115 = id([1, 9], 2);
-    let t116 = mk(t115.vals, t115.n);
-    let t117 = id([2, 0], 2);
-    let t118 = mk(t117.vals, t117.n);
-    let t119 = 0;
-    let t120 = t116.n;
-    if t118.n < t116.n {
-        t120 = t118.n;
+    if (t108 < 0) != false { panic(104); };
+    let t115 = 0;
+    let t116 = t86.n;
+    if t82.n < t86.n {
+        t116 = t82.n;
     };
-    let t121 = 0;
-    while t119 == 0 && t121 < t120 {
-        let t122 = t116.lens[t121];
-        if t118.lens[t121] < t116.lens[t121] {
-            t122 = t118.lens[t121];
+    let t117 = 0;
+    while t115 == 0 && t117 < t116 {
+        let t118 = t86.lens[t117];
+        if t82.lens[t117] < t86.lens[t117] {
+            t118 = t82.lens[t117];
         };
-        let t123 = 0;
-        while t119 == 0 && t123 < t122 {
-            let t124 = t116.lens2[t121][t123];
-            if t118.lens2[t121][t123] < t116.lens2[t121][t123] {
-                t124 = t118.lens2[t121][t123];
+        let t119 = 0;
+        while t115 == 0 && t119 < t118 {
+            let t120 = t86.lens2[t117][t119];
+            if t82.lens2[t117][t119] < t86.lens2[t117][t119] {
+                t120 = t82.lens2[t117][t119];
             };
-            let t125 = 0;
-            while t119 == 0 && t125 < t124 {
-                if (t116.vals[t121][t123][t125] < t118.vals[t121][t123][t125]) {
-                    t119 = -1;
+            let t121 = 0;
+            while t115 == 0 && t121 < t120 {
+                if (t86.vals[t117][t119][t121] < t82.vals[t117][t119][t121]) {
+                    t115 = -1;
                 };
-                if (t116.vals[t121][t123][t125] > t118.vals[t121][t123][t125]) {
-                    t119 = 1;
+                if (t86.vals[t117][t119][t121] > t82.vals[t117][t119][t121]) {
+                    t115 = 1;
                 };
-                t125 = t125 + 1;
+                t121 = t121 + 1;
             }
-            if (t119 == 0) {
-                if (t116.lens2[t121][t123] < t118.lens2[t121][t123]) {
-                    t119 = -1;
+            if (t115 == 0) {
+                if (t86.lens2[t117][t119] < t82.lens2[t117][t119]) {
+                    t115 = -1;
                 };
-                if (t116.lens2[t121][t123] > t118.lens2[t121][t123]) {
-                    t119 = 1;
+                if (t86.lens2[t117][t119] > t82.lens2[t117][t119]) {
+                    t115 = 1;
                 };
             };
-            t123 = t123 + 1;
+            t119 = t119 + 1;
         }
-        if (t119 == 0) {
-            if (t116.lens[t121] < t118.lens[t121]) {
-                t119 = -1;
+        if (t115 == 0) {
+            if (t86.lens[t117] < t82.lens[t117]) {
+                t115 = -1;
             };
-            if (t116.lens[t121] > t118.lens[t121]) {
-                t119 = 1;
+            if (t86.lens[t117] > t82.lens[t117]) {
+                t115 = 1;
             };
         };
-        t121 = t121 + 1;
+        t117 = t117 + 1;
     }
-    if (t119 == 0) {
-        if (t116.n < t118.n) {
-            t119 = -1;
+    if (t115 == 0) {
+        if (t86.n < t82.n) {
+            t115 = -1;
         };
-        if (t116.n > t118.n) {
-            t119 = 1;
-        };
-    };
-    if t119 == 0 {
-        if t116.n < t118.n {
-            t119 = -1;
-        };
-        if t116.n > t118.n {
-            t119 = 1;
+        if (t86.n > t82.n) {
+            t115 = 1;
         };
     };
-    if (t119 < 0) != true { panic(106); };
-    let t126 = id([2, 0], 2);
-    let t127 = mk(t126.vals, t126.n);
-    let t128 = id([1, 9], 2);
-    let t129 = mk(t128.vals, t128.n);
-    let t130 = 0;
-    let t131 = t127.n;
-    if t129.n < t127.n {
-        t131 = t129.n;
-    };
-    let t132 = 0;
-    while t130 == 0 && t132 < t131 {
-        let t133 = t127.lens[t132];
-        if t129.lens[t132] < t127.lens[t132] {
-            t133 = t129.lens[t132];
+    if t115 == 0 {
+        if t86.n < t82.n {
+            t115 = -1;
         };
-        let t134 = 0;
-        while t130 == 0 && t134 < t133 {
-            let t135 = t127.lens2[t132][t134];
-            if t129.lens2[t132][t134] < t127.lens2[t132][t134] {
-                t135 = t129.lens2[t132][t134];
+        if t86.n > t82.n {
+            t115 = 1;
+        };
+    };
+    if (t115 < 0) != true { panic(105); };
+    let t122 = id([1, 9], 2);
+    let t123 = mk(t122.vals, t122.n);
+    let t124 = id([2, 0], 2);
+    let t125 = mk(t124.vals, t124.n);
+    let t126 = 0;
+    let t127 = t123.n;
+    if t125.n < t123.n {
+        t127 = t125.n;
+    };
+    let t128 = 0;
+    while t126 == 0 && t128 < t127 {
+        let t129 = t123.lens[t128];
+        if t125.lens[t128] < t123.lens[t128] {
+            t129 = t125.lens[t128];
+        };
+        let t130 = 0;
+        while t126 == 0 && t130 < t129 {
+            let t131 = t123.lens2[t128][t130];
+            if t125.lens2[t128][t130] < t123.lens2[t128][t130] {
+                t131 = t125.lens2[t128][t130];
             };
-            let t136 = 0;
-            while t130 == 0 && t136 < t135 {
-                if (t127.vals[t132][t134][t136] < t129.vals[t132][t134][t136]) {
-                    t130 = -1;
+            let t132 = 0;
+            while t126 == 0 && t132 < t131 {
+                if (t123.vals[t128][t130][t132] < t125.vals[t128][t130][t132]) {
+                    t126 = -1;
                 };
-                if (t127.vals[t132][t134][t136] > t129.vals[t132][t134][t136]) {
-                    t130 = 1;
+                if (t123.vals[t128][t130][t132] > t125.vals[t128][t130][t132]) {
+                    t126 = 1;
                 };
-                t136 = t136 + 1;
+                t132 = t132 + 1;
             }
-            if (t130 == 0) {
-                if (t127.lens2[t132][t134] < t129.lens2[t132][t134]) {
-                    t130 = -1;
+            if (t126 == 0) {
+                if (t123.lens2[t128][t130] < t125.lens2[t128][t130]) {
+                    t126 = -1;
                 };
-                if (t127.lens2[t132][t134] > t129.lens2[t132][t134]) {
-                    t130 = 1;
+                if (t123.lens2[t128][t130] > t125.lens2[t128][t130]) {
+                    t126 = 1;
                 };
             };
-            t134 = t134 + 1;
+            t130 = t130 + 1;
         }
-        if (t130 == 0) {
-            if (t127.lens[t132] < t129.lens[t132]) {
-                t130 = -1;
+        if (t126 == 0) {
+            if (t123.lens[t128] < t125.lens[t128]) {
+                t126 = -1;
             };
-            if (t127.lens[t132] > t129.lens[t132]) {
-                t130 = 1;
+            if (t123.lens[t128] > t125.lens[t128]) {
+                t126 = 1;
             };
         };
-        t132 = t132 + 1;
+        t128 = t128 + 1;
     }
-    if (t130 == 0) {
-        if (t127.n < t129.n) {
-            t130 = -1;
+    if (t126 == 0) {
+        if (t123.n < t125.n) {
+            t126 = -1;
         };
-        if (t127.n > t129.n) {
-            t130 = 1;
-        };
-    };
-    if t130 == 0 {
-        if t127.n < t129.n {
-            t130 = -1;
-        };
-        if t127.n > t129.n {
-            t130 = 1;
+        if (t123.n > t125.n) {
+            t126 = 1;
         };
     };
-    if (t130 < 0) != false { panic(107); };
+    if t126 == 0 {
+        if t123.n < t125.n {
+            t126 = -1;
+        };
+        if t123.n > t125.n {
+            t126 = 1;
+        };
+    };
+    if (t126 < 0) != true { panic(106); };
+    let t133 = id([2, 0], 2);
+    let t134 = mk(t133.vals, t133.n);
+    let t135 = id([1, 9], 2);
+    let t136 = mk(t135.vals, t135.n);
+    let t137 = 0;
+    let t138 = t134.n;
+    if t136.n < t134.n {
+        t138 = t136.n;
+    };
+    let t139 = 0;
+    while t137 == 0 && t139 < t138 {
+        let t140 = t134.lens[t139];
+        if t136.lens[t139] < t134.lens[t139] {
+            t140 = t136.lens[t139];
+        };
+        let t141 = 0;
+        while t137 == 0 && t141 < t140 {
+            let t142 = t134.lens2[t139][t141];
+            if t136.lens2[t139][t141] < t134.lens2[t139][t141] {
+                t142 = t136.lens2[t139][t141];
+            };
+            let t143 = 0;
+            while t137 == 0 && t143 < t142 {
+                if (t134.vals[t139][t141][t143] < t136.vals[t139][t141][t143]) {
+                    t137 = -1;
+                };
+                if (t134.vals[t139][t141][t143] > t136.vals[t139][t141][t143]) {
+                    t137 = 1;
+                };
+                t143 = t143 + 1;
+            }
+            if (t137 == 0) {
+                if (t134.lens2[t139][t141] < t136.lens2[t139][t141]) {
+                    t137 = -1;
+                };
+                if (t134.lens2[t139][t141] > t136.lens2[t139][t141]) {
+                    t137 = 1;
+                };
+            };
+            t141 = t141 + 1;
+        }
+        if (t137 == 0) {
+            if (t134.lens[t139] < t136.lens[t139]) {
+                t137 = -1;
+            };
+            if (t134.lens[t139] > t136.lens[t139]) {
+                t137 = 1;
+            };
+        };
+        t139 = t139 + 1;
+    }
+    if (t137 == 0) {
+        if (t134.n < t136.n) {
+            t137 = -1;
+        };
+        if (t134.n > t136.n) {
+            t137 = 1;
+        };
+    };
+    if t137 == 0 {
+        if t134.n < t136.n {
+            t137 = -1;
+        };
+        if t134.n > t136.n {
+            t137 = 1;
+        };
+    };
+    if (t137 < 0) != false { panic(107); };
 }
 

@@ -79,160 +79,162 @@ fn main() -> i32 {
             t8 = 1;
         };
     };
+    let t13 = (t8 < 0);
     println("true");
-    let t13 = mk(2);
-    let t14 = mk(1);
-    let t15 = 0;
-    let t16 = t13.n;
-    if t14.n < t13.n {
-        t16 = t14.n;
+    let t14 = mk(2);
+    let t15 = mk(1);
+    let t16 = 0;
+    let t17 = t14.n;
+    if t15.n < t14.n {
+        t17 = t15.n;
     };
-    let t17 = 0;
-    while t15 == 0 && t17 < t16 {
-        let t18 = t13.lens[t17];
-        if t14.lens[t17] < t13.lens[t17] {
-            t18 = t14.lens[t17];
+    let t18 = 0;
+    while t16 == 0 && t18 < t17 {
+        let t19 = t14.lens[t18];
+        if t15.lens[t18] < t14.lens[t18] {
+            t19 = t15.lens[t18];
         };
-        let t19 = 0;
-        while t15 == 0 && t19 < t18 {
-            if (((t13.vals[t17][t19] == 1) && (t14.vals[t17][t19] == 2))) {
-                t15 = -1;
+        let t20 = 0;
+        while t16 == 0 && t20 < t19 {
+            if (((t14.vals[t18][t20] == 1) && (t15.vals[t18][t20] == 2))) {
+                t16 = -1;
             };
-            if (((t13.vals[t17][t19] == 2) && (t14.vals[t17][t19] == 1))) {
-                t15 = 1;
+            if (((t14.vals[t18][t20] == 2) && (t15.vals[t18][t20] == 1))) {
+                t16 = 1;
             };
-            t19 = t19 + 1;
+            t20 = t20 + 1;
         }
-        if (t15 == 0) {
-            if (t13.lens[t17] < t14.lens[t17]) {
-                t15 = -1;
+        if (t16 == 0) {
+            if (t14.lens[t18] < t15.lens[t18]) {
+                t16 = -1;
             };
-            if (t13.lens[t17] > t14.lens[t17]) {
-                t15 = 1;
+            if (t14.lens[t18] > t15.lens[t18]) {
+                t16 = 1;
             };
         };
-        t17 = t17 + 1;
+        t18 = t18 + 1;
     }
-    if (t15 == 0) {
-        if (t13.n < t14.n) {
-            t15 = -1;
+    if (t16 == 0) {
+        if (t14.n < t15.n) {
+            t16 = -1;
         };
-        if (t13.n > t14.n) {
-            t15 = 1;
-        };
-    };
-    if t15 == 0 {
-        if t13.n < t14.n {
-            t15 = -1;
-        };
-        if t13.n > t14.n {
-            t15 = 1;
+        if (t14.n > t15.n) {
+            t16 = 1;
         };
     };
+    if t16 == 0 {
+        if t14.n < t15.n {
+            t16 = -1;
+        };
+        if t14.n > t15.n {
+            t16 = 1;
+        };
+    };
+    let t21 = (t16 < 0);
     println("false");
     return 0;
 }
 
 @test "list_nest_ord_atom_mk.esa main values"() {
-    let t20 = mk(1);
-    let t21 = mk(2);
-    let t22 = 0;
-    let t23 = t20.n;
-    if t21.n < t20.n {
-        t23 = t21.n;
-    };
+    let t22 = mk(1);
+    let t23 = mk(2);
     let t24 = 0;
-    while t22 == 0 && t24 < t23 {
-        let t25 = t20.lens[t24];
-        if t21.lens[t24] < t20.lens[t24] {
-            t25 = t21.lens[t24];
+    let t25 = t22.n;
+    if t23.n < t22.n {
+        t25 = t23.n;
+    };
+    let t26 = 0;
+    while t24 == 0 && t26 < t25 {
+        let t27 = t22.lens[t26];
+        if t23.lens[t26] < t22.lens[t26] {
+            t27 = t23.lens[t26];
         };
-        let t26 = 0;
-        while t22 == 0 && t26 < t25 {
-            if (((t20.vals[t24][t26] == 1) && (t21.vals[t24][t26] == 2))) {
-                t22 = -1;
+        let t28 = 0;
+        while t24 == 0 && t28 < t27 {
+            if (((t22.vals[t26][t28] == 1) && (t23.vals[t26][t28] == 2))) {
+                t24 = -1;
             };
-            if (((t20.vals[t24][t26] == 2) && (t21.vals[t24][t26] == 1))) {
-                t22 = 1;
+            if (((t22.vals[t26][t28] == 2) && (t23.vals[t26][t28] == 1))) {
+                t24 = 1;
             };
-            t26 = t26 + 1;
+            t28 = t28 + 1;
         }
-        if (t22 == 0) {
-            if (t20.lens[t24] < t21.lens[t24]) {
-                t22 = -1;
+        if (t24 == 0) {
+            if (t22.lens[t26] < t23.lens[t26]) {
+                t24 = -1;
             };
-            if (t20.lens[t24] > t21.lens[t24]) {
-                t22 = 1;
+            if (t22.lens[t26] > t23.lens[t26]) {
+                t24 = 1;
             };
         };
-        t24 = t24 + 1;
+        t26 = t26 + 1;
     }
-    if (t22 == 0) {
-        if (t20.n < t21.n) {
-            t22 = -1;
+    if (t24 == 0) {
+        if (t22.n < t23.n) {
+            t24 = -1;
         };
-        if (t20.n > t21.n) {
-            t22 = 1;
-        };
-    };
-    if t22 == 0 {
-        if t20.n < t21.n {
-            t22 = -1;
-        };
-        if t20.n > t21.n {
-            t22 = 1;
+        if (t22.n > t23.n) {
+            t24 = 1;
         };
     };
-    if (t22 < 0) != true { panic(101); };
-    let t27 = mk(2);
-    let t28 = mk(1);
-    let t29 = 0;
-    let t30 = t27.n;
-    if t28.n < t27.n {
-        t30 = t28.n;
+    if t24 == 0 {
+        if t22.n < t23.n {
+            t24 = -1;
+        };
+        if t22.n > t23.n {
+            t24 = 1;
+        };
     };
+    if (t24 < 0) != true { panic(101); };
+    let t29 = mk(2);
+    let t30 = mk(1);
     let t31 = 0;
-    while t29 == 0 && t31 < t30 {
-        let t32 = t27.lens[t31];
-        if t28.lens[t31] < t27.lens[t31] {
-            t32 = t28.lens[t31];
+    let t32 = t29.n;
+    if t30.n < t29.n {
+        t32 = t30.n;
+    };
+    let t33 = 0;
+    while t31 == 0 && t33 < t32 {
+        let t34 = t29.lens[t33];
+        if t30.lens[t33] < t29.lens[t33] {
+            t34 = t30.lens[t33];
         };
-        let t33 = 0;
-        while t29 == 0 && t33 < t32 {
-            if (((t27.vals[t31][t33] == 1) && (t28.vals[t31][t33] == 2))) {
-                t29 = -1;
+        let t35 = 0;
+        while t31 == 0 && t35 < t34 {
+            if (((t29.vals[t33][t35] == 1) && (t30.vals[t33][t35] == 2))) {
+                t31 = -1;
             };
-            if (((t27.vals[t31][t33] == 2) && (t28.vals[t31][t33] == 1))) {
-                t29 = 1;
+            if (((t29.vals[t33][t35] == 2) && (t30.vals[t33][t35] == 1))) {
+                t31 = 1;
             };
-            t33 = t33 + 1;
+            t35 = t35 + 1;
         }
-        if (t29 == 0) {
-            if (t27.lens[t31] < t28.lens[t31]) {
-                t29 = -1;
+        if (t31 == 0) {
+            if (t29.lens[t33] < t30.lens[t33]) {
+                t31 = -1;
             };
-            if (t27.lens[t31] > t28.lens[t31]) {
-                t29 = 1;
+            if (t29.lens[t33] > t30.lens[t33]) {
+                t31 = 1;
             };
         };
-        t31 = t31 + 1;
+        t33 = t33 + 1;
     }
-    if (t29 == 0) {
-        if (t27.n < t28.n) {
-            t29 = -1;
+    if (t31 == 0) {
+        if (t29.n < t30.n) {
+            t31 = -1;
         };
-        if (t27.n > t28.n) {
-            t29 = 1;
-        };
-    };
-    if t29 == 0 {
-        if t27.n < t28.n {
-            t29 = -1;
-        };
-        if t27.n > t28.n {
-            t29 = 1;
+        if (t29.n > t30.n) {
+            t31 = 1;
         };
     };
-    if (t29 < 0) != false { panic(102); };
+    if t31 == 0 {
+        if t29.n < t30.n {
+            t31 = -1;
+        };
+        if t29.n > t30.n {
+            t31 = 1;
+        };
+    };
+    if (t31 < 0) != false { panic(102); };
 }
 

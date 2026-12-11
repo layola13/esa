@@ -22,13 +22,17 @@ fn h(istr_x: bool, x_i: i64, x_f: f64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", h(false, 1, 0.0));
-    println("{}", h(true, 3, 3.0));
+    let t1 = h(false, 1, 0.0);
+    println("{}", t1);
+    let t2 = h(true, 3, 3.0);
+    println("{}", t2);
     return 0;
 }
 
 @test "int_atom_b.esa main values"() {
-    if h(false, 1, 0.0) != 2 { panic(101); };
-    if h(true, 3, 3.0) != 1 { panic(102); };
+    let t3 = h(false, 1, 0.0);
+    if t3 != 2 { panic(101); };
+    let t4 = h(true, 3, 3.0);
+    if t4 != 1 { panic(102); };
 }
 

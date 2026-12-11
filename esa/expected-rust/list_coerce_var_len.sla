@@ -202,8 +202,10 @@ fn g(h: [i64; 1], h_len: i64, t: [[i64; 2]; 1], t_len: i64, t_lens: [i64; 1]) ->
 
 fn main() -> i32 {
     let t41 = f([1], 1, [[0, 0]], 1, [2]);
+    let t42 = t41;
     println("true");
-    let t42 = g([1], 1, [[0, 0]], 1, [2]);
+    let t43 = g([1], 1, [[0, 0]], 1, [2]);
+    let t44 = t43;
     println("false");
     return 0;
 }

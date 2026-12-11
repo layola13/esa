@@ -19,6 +19,7 @@ struct MapOut_MapPair_I64_I64_0 {
 
 fn main() -> i32 {
     println("{}", "#{}");
+    let t1 = (0 == 0);
     println("true");
     return 0;
 }

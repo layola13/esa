@@ -18,14 +18,20 @@ fn describe(is_x: bool, x_i: i64, x_f: f64) -> f64 {
 
 fn main() -> i32 {
     describe(false, 0, 2.5);
+    let t1 = describe(false, 0, 2.5);
+    let t2 = (t1 == 3.5);
     println("true");
+    let t3 = describe(true, 3, 3.0);
+    let t4 = (t3 == 4.0);
     println("true");
     return 0;
 }
 
 @test "dual_float.esa main values"() {
     if describe(false, 0, 2.5) != 3.5 { panic(101); };
-    if (describe(false, 0, 2.5) == 3.5) != true { panic(102); };
-    if (describe(true, 3, 3.0) == 4.0) != true { panic(103); };
+    let t5 = describe(false, 0, 2.5);
+    if (t5 == 3.5) != true { panic(102); };
+    let t6 = describe(true, 3, 3.0);
+    if (t6 == 4.0) != true { panic(103); };
 }
 

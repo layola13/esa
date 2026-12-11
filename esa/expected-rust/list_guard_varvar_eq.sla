@@ -15,18 +15,24 @@ fn eq2(a: [i64; 2], a_len: i64, b: [i64; 1], b_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = eq2([97, 0], 1, [97], 1);
+    let t2 = t1;
     println("yes");
-    let t2 = eq2([97, 0], 1, [98], 1);
+    let t3 = eq2([97, 0], 1, [98], 1);
+    let t4 = t3;
     println("no");
-    let t3 = eq2([97, 98], 2, [97], 1);
+    let t5 = eq2([97, 98], 2, [97], 1);
+    let t6 = t5;
     println("no");
     return 0;
 }
 
 @test "list_guard_varvar_eq.esa main values"() {
-    if eq2([97, 0], 1, [97], 1) != 1 { panic(101); };
-    if eq2([97, 0], 1, [98], 1) != 2 { panic(102); };
-    if eq2([97, 98], 2, [97], 1) != 2 { panic(103); };
+    let t7 = eq2([97, 0], 1, [97], 1);
+    if t7 != 1 { panic(101); };
+    let t8 = eq2([97, 0], 1, [98], 1);
+    if t8 != 2 { panic(102); };
+    let t9 = eq2([97, 98], 2, [97], 1);
+    if t9 != 2 { panic(103); };
 }
 
 fn __erlsa_guard_str_ord_0(a: [i64; 2], an: i64, b: [i64; 1], bn: i64) -> i64 {

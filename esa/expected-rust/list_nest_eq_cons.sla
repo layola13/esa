@@ -200,16 +200,22 @@ fn m(t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
 
 fn main() -> i32 {
     let t53 = f([[2]], 1, [1]);
+    let t54 = t53;
     println("true");
-    let t54 = g([[2]], 1, [1]);
+    let t55 = g([[2]], 1, [1]);
+    let t56 = t55;
     println("false");
-    let t55 = f([[0]], 1, [1]);
+    let t57 = f([[0]], 1, [1]);
+    let t58 = t57;
     println("true");
-    let t56 = g([[0]], 1, [1]);
+    let t59 = g([[0]], 1, [1]);
+    let t60 = t59;
     println("false");
-    let t57 = k([[2]], 1, [1]);
+    let t61 = k([[2]], 1, [1]);
+    let t62 = t61;
     println("false");
-    let t58 = m([[2]], 1, [1]);
+    let t63 = m([[2]], 1, [1]);
+    let t64 = t63;
     println("true");
     return 0;
 }

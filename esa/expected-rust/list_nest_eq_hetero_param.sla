@@ -24,6 +24,7 @@ fn f(h: [[i64; 2]; 2], h_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t6 = f([[1, 1], [2, 2]], 2);
+    let t7 = t6;
     println("true");
     return 0;
 }

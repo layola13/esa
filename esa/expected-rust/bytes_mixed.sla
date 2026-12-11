@@ -60,41 +60,45 @@ fn main() -> i32 {
     let t19 = bytes_new();
     let t20 = bytes_push(&t19, ([97][0] as u8));
     let t21 = ltb(t20);
+    let t22 = t21;
     println("false");
-    let t22 = bytes_new();
-    let t23 = bytes_push(&t22, ([97][0] as u8));
-    let t24 = gtb(t23);
+    let t23 = bytes_new();
+    let t24 = bytes_push(&t23, ([97][0] as u8));
+    let t25 = gtb(t24);
+    let t26 = t25;
     println("true");
     return 0;
 }
 
 @test "bytes_mixed.esa main values"() {
-    let t25 = format("a");
-    let t26 = bytes_from_str(&t25);
-    if false != false { panic(101); };
     let t27 = format("a");
     let t28 = bytes_from_str(&t27);
-    if true != true { panic(102); };
+    if false != false { panic(101); };
     let t29 = format("a");
     let t30 = bytes_from_str(&t29);
-    if false != false { panic(103); };
+    if true != true { panic(102); };
     let t31 = format("a");
     let t32 = bytes_from_str(&t31);
-    if true != true { panic(104); };
+    if false != false { panic(103); };
     let t33 = format("a");
     let t34 = bytes_from_str(&t33);
-    if true != true { panic(105); };
+    if true != true { panic(104); };
     let t35 = format("a");
     let t36 = bytes_from_str(&t35);
+    if true != true { panic(105); };
+    let t37 = format("a");
+    let t38 = bytes_from_str(&t37);
     if false != false { panic(106); };
-    let t37 = 4;
-    let t38 = 1;
-    let t39 = format("a");
-    let t40 = bytes_from_str(&t39);
+    let t39 = 4;
+    let t40 = 1;
+    let t41 = format("a");
+    let t42 = bytes_from_str(&t41);
     if true != true { panic(107); };
-    let t41 = bytes_new();
-    let t42 = bytes_push(&t41, ([97][0] as u8));
     let t43 = bytes_new();
     let t44 = bytes_push(&t43, ([97][0] as u8));
+    let t45 = ltb(t44);
+    let t46 = bytes_new();
+    let t47 = bytes_push(&t46, ([97][0] as u8));
+    let t48 = gtb(t47);
 }
 

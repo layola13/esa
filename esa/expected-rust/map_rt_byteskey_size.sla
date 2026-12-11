@@ -28,17 +28,19 @@ fn main() -> i32 {
     let t4 = format("b");
     let t5 = bytes_from_str(&t4);
     let t6 = 2;
-    println("{}", sz(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t2, v: t3 }, MapPair_Bytes_I64 { k: t5, v: t6 }], n: 2 }));
+    let t7 = sz(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t2, v: t3 }, MapPair_Bytes_I64 { k: t5, v: t6 }], n: 2 });
+    println("{}", t7);
     return 0;
 }
 
 @test "map_rt_byteskey_size.esa main values"() {
-    let t7 = format("a");
-    let t8 = bytes_from_str(&t7);
-    let t9 = 1;
-    let t10 = format("b");
-    let t11 = bytes_from_str(&t10);
-    let t12 = 2;
-    if sz(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t8, v: t9 }, MapPair_Bytes_I64 { k: t11, v: t12 }], n: 2 }) != 2 { panic(101); };
+    let t8 = format("a");
+    let t9 = bytes_from_str(&t8);
+    let t10 = 1;
+    let t11 = format("b");
+    let t12 = bytes_from_str(&t11);
+    let t13 = 2;
+    let t14 = sz(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t9, v: t10 }, MapPair_Bytes_I64 { k: t12, v: t13 }], n: 2 });
+    if t14 != 2 { panic(101); };
 }
 

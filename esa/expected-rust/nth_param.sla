@@ -14,11 +14,13 @@ fn get(l: [i64; 3], l_len: i64, i: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", get([10, 20, 30], 3, 2));
+    let t2 = get([10, 20, 30], 3, 2);
+    println("{}", t2);
     return 0;
 }
 
 @test "nth_param.esa main values"() {
-    if get([10, 20, 30], 3, 2) != 20 { panic(101); };
+    let t3 = get([10, 20, 30], 3, 2);
+    if t3 != 20 { panic(101); };
 }
 

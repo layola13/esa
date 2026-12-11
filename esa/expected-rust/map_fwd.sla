@@ -39,13 +39,15 @@ fn fwd(m: MapOut_MapPair_I64_I64_1) -> i64 {
 fn main() -> i32 {
     let t4 = 1;
     let t5 = 1;
-    println("{}", fwd(MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t4, v: t5 }], n: 1 }));
+    let t6 = fwd(MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t4, v: t5 }], n: 1 });
+    println("{}", t6);
     return 0;
 }
 
 @test "map_fwd.esa main values"() {
-    let t6 = 1;
     let t7 = 1;
-    if fwd(MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t6, v: t7 }], n: 1 }) != 1 { panic(101); };
+    let t8 = 1;
+    let t9 = fwd(MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t7, v: t8 }], n: 1 });
+    if t9 != 1 { panic(101); };
 }
 

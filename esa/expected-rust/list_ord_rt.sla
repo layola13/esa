@@ -79,153 +79,162 @@ fn main() -> i32 {
             t10 = 1;
         };
     };
+    let t13 = (t10 < 0);
     println("true");
-    let t13 = [1, 2];
-    let t14 = [1, 3];
-    let t15 = 2;
+    let t14 = [1, 2];
+    let t15 = [1, 3];
     let t16 = 2;
-    let t17 = 0;
+    let t17 = 2;
     let t18 = 0;
-    let t19 = t15;
-    if t16 < t15 {
-        t19 = t16;
+    let t19 = 0;
+    let t20 = t16;
+    if t17 < t16 {
+        t20 = t17;
     };
-    while t17 == 0 && t18 < t19 {
-        if (t13[t18] < t14[t18]) {
-            t17 = -1;
+    while t18 == 0 && t19 < t20 {
+        if (t14[t19] < t15[t19]) {
+            t18 = -1;
         };
-        if (t13[t18] > t14[t18]) {
-            t17 = 1;
+        if (t14[t19] > t15[t19]) {
+            t18 = 1;
         };
-        t18 = t18 + 1;
+        t19 = t19 + 1;
     }
-    if t17 == 0 {
-        if t15 < t16 {
-            t17 = -1;
+    if t18 == 0 {
+        if t16 < t17 {
+            t18 = -1;
         };
-        if t15 > t16 {
-            t17 = 1;
+        if t16 > t17 {
+            t18 = 1;
         };
     };
+    let t21 = (t18 < 0);
     println("true");
-    let t20 = ord_lt([1, 2], 2, [1, 3], 2);
+    let t22 = ord_lt([1, 2], 2, [1, 3], 2);
+    let t23 = t22;
     println("true");
-    let t21 = ord_lt([1, 3], 2, [1, 2], 2);
+    let t24 = ord_lt([1, 3], 2, [1, 2], 2);
+    let t25 = t24;
     println("false");
-    let t22 = ord_lt([97, 98], 2, [97, 99], 2);
+    let t26 = ord_lt([97, 98], 2, [97, 99], 2);
+    let t27 = t26;
     println("true");
-    let t23 = mk();
-    let t24 = [1, 2];
-    let t25 = 2;
-    let t26 = 0;
-    let t27 = 0;
-    let t28 = t23.n;
-    if t25 < t23.n {
-        t28 = t25;
+    let t28 = mk();
+    let t29 = [1, 2];
+    let t30 = 2;
+    let t31 = 0;
+    let t32 = 0;
+    let t33 = t28.n;
+    if t30 < t28.n {
+        t33 = t30;
     };
-    while t26 == 0 && t27 < t28 {
-        if (t23.vals[t27] < t24[t27]) {
-            t26 = -1;
+    while t31 == 0 && t32 < t33 {
+        if (t28.vals[t32] < t29[t32]) {
+            t31 = -1;
         };
-        if (t23.vals[t27] > t24[t27]) {
-            t26 = 1;
+        if (t28.vals[t32] > t29[t32]) {
+            t31 = 1;
         };
-        t27 = t27 + 1;
+        t32 = t32 + 1;
     }
-    if t26 == 0 {
-        if t23.n < t25 {
-            t26 = -1;
+    if t31 == 0 {
+        if t28.n < t30 {
+            t31 = -1;
         };
-        if t23.n > t25 {
-            t26 = 1;
+        if t28.n > t30 {
+            t31 = 1;
         };
     };
+    let t34 = (t31 >= 0);
     println("true");
     return 0;
 }
 
 @test "list_ord_rt.esa main values"() {
-    let t29 = mk();
-    let t30 = [1, 3];
-    let t31 = 2;
-    let t32 = 0;
-    let t33 = 0;
-    let t34 = t29.n;
-    if t31 < t29.n {
-        t34 = t31;
-    };
-    while t32 == 0 && t33 < t34 {
-        if (t29.vals[t33] < t30[t33]) {
-            t32 = -1;
-        };
-        if (t29.vals[t33] > t30[t33]) {
-            t32 = 1;
-        };
-        t33 = t33 + 1;
-    }
-    if t32 == 0 {
-        if t29.n < t31 {
-            t32 = -1;
-        };
-        if t29.n > t31 {
-            t32 = 1;
-        };
-    };
-    if (t32 < 0) != true { panic(101); };
-    let t35 = [1, 2];
+    let t35 = mk();
     let t36 = [1, 3];
     let t37 = 2;
-    let t38 = 2;
+    let t38 = 0;
     let t39 = 0;
-    let t40 = 0;
-    let t41 = t37;
-    if t38 < t37 {
-        t41 = t38;
+    let t40 = t35.n;
+    if t37 < t35.n {
+        t40 = t37;
     };
-    while t39 == 0 && t40 < t41 {
-        if (t35[t40] < t36[t40]) {
-            t39 = -1;
+    while t38 == 0 && t39 < t40 {
+        if (t35.vals[t39] < t36[t39]) {
+            t38 = -1;
         };
-        if (t35[t40] > t36[t40]) {
-            t39 = 1;
+        if (t35.vals[t39] > t36[t39]) {
+            t38 = 1;
         };
-        t40 = t40 + 1;
+        t39 = t39 + 1;
     }
-    if t39 == 0 {
-        if t37 < t38 {
-            t39 = -1;
+    if t38 == 0 {
+        if t35.n < t37 {
+            t38 = -1;
         };
-        if t37 > t38 {
-            t39 = 1;
+        if t35.n > t37 {
+            t38 = 1;
         };
     };
-    if (t39 < 0) != true { panic(102); };
-    let t42 = mk();
-    let t43 = [1, 2];
+    if (t38 < 0) != true { panic(101); };
+    let t41 = [1, 2];
+    let t42 = [1, 3];
+    let t43 = 2;
     let t44 = 2;
     let t45 = 0;
     let t46 = 0;
-    let t47 = t42.n;
-    if t44 < t42.n {
+    let t47 = t43;
+    if t44 < t43 {
         t47 = t44;
     };
     while t45 == 0 && t46 < t47 {
-        if (t42.vals[t46] < t43[t46]) {
+        if (t41[t46] < t42[t46]) {
             t45 = -1;
         };
-        if (t42.vals[t46] > t43[t46]) {
+        if (t41[t46] > t42[t46]) {
             t45 = 1;
         };
         t46 = t46 + 1;
     }
     if t45 == 0 {
-        if t42.n < t44 {
+        if t43 < t44 {
             t45 = -1;
         };
-        if t42.n > t44 {
+        if t43 > t44 {
             t45 = 1;
         };
     };
-    if (t45 >= 0) != true { panic(103); };
+    if (t45 < 0) != true { panic(102); };
+    let t48 = ord_lt([1, 2], 2, [1, 3], 2);
+    let t49 = ord_lt([1, 3], 2, [1, 2], 2);
+    let t50 = ord_lt([97, 98], 2, [97, 99], 2);
+    let t51 = mk();
+    let t52 = [1, 2];
+    let t53 = 2;
+    let t54 = 0;
+    let t55 = 0;
+    let t56 = t51.n;
+    if t53 < t51.n {
+        t56 = t53;
+    };
+    while t54 == 0 && t55 < t56 {
+        if (t51.vals[t55] < t52[t55]) {
+            t54 = -1;
+        };
+        if (t51.vals[t55] > t52[t55]) {
+            t54 = 1;
+        };
+        t55 = t55 + 1;
+    }
+    if t54 == 0 {
+        if t51.n < t53 {
+            t54 = -1;
+        };
+        if t51.n > t53 {
+            t54 = 1;
+        };
+    };
+    if (t54 >= 0) != true { panic(103); };
 }
 

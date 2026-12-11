@@ -102,20 +102,28 @@ fn g(a: f64, b: i64) -> i64 {
 
 fn main() -> i32 {
     let t13 = f(1, 2.0);
+    let t14 = t13;
     println("true");
-    let t14 = f(2, 1.0);
+    let t15 = f(2, 1.0);
+    let t16 = t15;
     println("false");
-    let t15 = f(1, 1.0);
+    let t17 = f(1, 1.0);
+    let t18 = t17;
     println("false");
-    let t16 = f(1, 1.5);
+    let t19 = f(1, 1.5);
+    let t20 = t19;
     println("true");
-    let t17 = g(2.0, 1);
+    let t21 = g(2.0, 1);
+    let t22 = t21;
     println("true");
-    let t18 = g(1.0, 2);
+    let t23 = g(1.0, 2);
+    let t24 = t23;
     println("false");
-    let t19 = g(1.0, 1);
+    let t25 = g(1.0, 1);
+    let t26 = t25;
     println("true");
-    let t20 = g(1.5, 1);
+    let t27 = g(1.5, 1);
+    let t28 = t27;
     println("true");
     return 0;
 }

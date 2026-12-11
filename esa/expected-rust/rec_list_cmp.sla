@@ -18,18 +18,19 @@ fn main() -> i32 {
     let t3 = Rec_r { f0: 1, f1: t2 };
     let t4 = format("");
     let t5 = bytes_from_str(&t4);
+    let t6 = (bytes_eq(&t3.f1, &t5));
     println("true");
     println("false");
     return 0;
 }
 
 @test "rec_list_cmp.esa main values"() {
-    let t6 = format("");
-    let t7 = bytes_from_str(&t6);
-    let t8 = Rec_r { f0: 1, f1: t7 };
-    let t9 = format("");
-    let t10 = bytes_from_str(&t9);
-    if (bytes_eq(&t8.f1, &t10)) != true { panic(101); };
+    let t7 = format("");
+    let t8 = bytes_from_str(&t7);
+    let t9 = Rec_r { f0: 1, f1: t8 };
+    let t10 = format("");
+    let t11 = bytes_from_str(&t10);
+    if (bytes_eq(&t9.f1, &t11)) != true { panic(101); };
     if false != false { panic(102); };
 }
 

@@ -17,13 +17,17 @@ fn head2(l: [i64; 3], l_len: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", head2([7, 8, 9], 3));
-    println("{}", head2([0, 0, 0], 0));
+    let t1 = head2([7, 8, 9], 3);
+    println("{}", t1);
+    let t2 = head2([0, 0, 0], 0);
+    println("{}", t2);
     return 0;
 }
 
 @test "list_param_head.esa main values"() {
-    if head2([7, 8, 9], 3) != 7 { panic(101); };
-    if head2([0, 0, 0], 0) != 0 { panic(102); };
+    let t3 = head2([7, 8, 9], 3);
+    if t3 != 7 { panic(101); };
+    let t4 = head2([0, 0, 0], 0);
+    if t4 != 0 { panic(102); };
 }
 

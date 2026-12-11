@@ -41,8 +41,10 @@ fn f(t: [[i64; 2]; 1], t_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t10 = f([[2, 2]], 1);
+    let t11 = t10;
     println("true");
-    let t11 = f([[1, 1]], 1);
+    let t12 = f([[1, 1]], 1);
+    let t13 = t12;
     println("false");
     return 0;
 }

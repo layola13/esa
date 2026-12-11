@@ -25,16 +25,18 @@ fn f(isfa_x: bool, x_i: i64, x_f: f64) -> FOut {
 
 fn main() -> i32 {
     let t1 = f(true, 0, 1.5);
+    let t2 = ((t1.is_float && t1.f == 1.5));
     println("true");
-    let t2 = f(false, 1, 0.0);
+    let t3 = f(false, 1, 0.0);
+    let t4 = ((!t3.is_float && t3.i == 1));
     println("true");
     return 0;
 }
 
 @test "dual_ret.esa main values"() {
-    let t3 = f(true, 0, 1.5);
-    if ((t3.is_float && t3.f == 1.5)) != true { panic(101); };
-    let t4 = f(false, 1, 0.0);
-    if ((!t4.is_float && t4.i == 1)) != true { panic(102); };
+    let t5 = f(true, 0, 1.5);
+    if ((t5.is_float && t5.f == 1.5)) != true { panic(101); };
+    let t6 = f(false, 1, 0.0);
+    if ((!t6.is_float && t6.i == 1)) != true { panic(102); };
 }
 

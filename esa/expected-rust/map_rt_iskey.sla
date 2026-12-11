@@ -39,6 +39,7 @@ fn main() -> i32 {
     let t6 = 4;
     let t7 = 2;
     let t8 = ik(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t4, v: t5 }, MapPair_I64_I64 { k: t6, v: t7 }], n: 2 });
+    let t9 = t8;
     println("true");
     return 0;
 }

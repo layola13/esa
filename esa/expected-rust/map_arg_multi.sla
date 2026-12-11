@@ -52,27 +52,31 @@ fn main() -> i32 {
         t11[t12] = t10.vals[t12];
         t12 = t12 + 1;
     }
-    println("{}", get_a(MapOut_MapPair_I64_I64_2 { vals: t11, n: t10.n }));
-    println("{}", get_a(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t6, v: t7 }, MapPair_I64_I64 { k: t8, v: t9 }], n: 2 }));
+    let t13 = get_a(MapOut_MapPair_I64_I64_2 { vals: t11, n: t10.n });
+    println("{}", t13);
+    let t14 = get_a(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t6, v: t7 }, MapPair_I64_I64 { k: t8, v: t9 }], n: 2 });
+    println("{}", t14);
     return 0;
 }
 
 @test "map_arg_multi.esa main values"() {
-    let t13 = 1;
-    let t14 = 1;
     let t15 = 1;
     let t16 = 1;
-    let t17 = 2;
-    let t18 = 2;
-    let t19 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t13, v: t14 }], n: 1 };
-    let t20 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
-    if t19.n > 2 { panic(502); };
-    let t21 = 0;
-    while t21 < t19.n {
-        t20[t21] = t19.vals[t21];
-        t21 = t21 + 1;
+    let t17 = 1;
+    let t18 = 1;
+    let t19 = 2;
+    let t20 = 2;
+    let t21 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t15, v: t16 }], n: 1 };
+    let t22 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+    if t21.n > 2 { panic(502); };
+    let t23 = 0;
+    while t23 < t21.n {
+        t22[t23] = t21.vals[t23];
+        t23 = t23 + 1;
     }
-    if get_a(MapOut_MapPair_I64_I64_2 { vals: t20, n: t19.n }) != 1 { panic(101); };
-    if get_a(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t15, v: t16 }, MapPair_I64_I64 { k: t17, v: t18 }], n: 2 }) != 1 { panic(102); };
+    let t24 = get_a(MapOut_MapPair_I64_I64_2 { vals: t22, n: t21.n });
+    if t24 != 1 { panic(101); };
+    let t25 = get_a(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t17, v: t18 }, MapPair_I64_I64 { k: t19, v: t20 }], n: 2 });
+    if t25 != 1 { panic(102); };
 }
 

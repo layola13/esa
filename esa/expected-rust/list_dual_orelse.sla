@@ -25,60 +25,62 @@ fn f(isfa_x: bool, x_i: i64, x_f: f64) -> FOut {
 
 fn main() -> i32 {
     let t1 = f(false, 1, 0.0);
+    let t2 = ((!t1.is_float && t1.i == 1));
     println("true");
-    let t2 = f(true, 0, 1.5);
-    if !t2.is_float { panic(501); };
-    println("true");
-    let t4 = true;
-    if ((!false)) {
-let t3 = f(true, 0, 1.5);
-if !t3.is_float { panic(502); };
-        t4 = (((t3.f) + 1.0) == 2.5);
-    };
+    let t3 = f(true, 0, 1.5);
+    if !t3.is_float { panic(501); };
+    let t4 = (((t3.f) + 1.0) == 2.5);
     println("true");
     let t6 = true;
-    if ((!true)) {
+    if ((!false)) {
 let t5 = f(true, 0, 1.5);
-if !t5.is_float { panic(503); };
+if !t5.is_float { panic(502); };
         t6 = (((t5.f) + 1.0) == 2.5);
     };
     println("true");
     let t8 = true;
     if ((!true)) {
-let t7 = f(false, 1, 0.0);
-if !t7.is_float { panic(504); };
+let t7 = f(true, 0, 1.5);
+if !t7.is_float { panic(503); };
         t8 = (((t7.f) + 1.0) == 2.5);
+    };
+    println("true");
+    let t10 = true;
+    if ((!true)) {
+let t9 = f(false, 1, 0.0);
+if !t9.is_float { panic(504); };
+        t10 = (((t9.f) + 1.0) == 2.5);
     };
     println("true");
     return 0;
 }
 
 @test "list_dual_orelse.esa main values"() {
-    let t9 = f(false, 1, 0.0);
-    if ((!t9.is_float && t9.i == 1)) != true { panic(101); };
-    let t10 = f(true, 0, 1.5);
-    if !t10.is_float { panic(505); };
-    if (((t10.f) + 1.0) == 2.5) != true { panic(102); };
-    let t12 = true;
-    if ((!false)) {
-let t11 = f(true, 0, 1.5);
-if !t11.is_float { panic(506); };
-        t12 = (((t11.f) + 1.0) == 2.5);
-    };
-    if t12 != true { panic(103); };
+    let t11 = f(false, 1, 0.0);
+    if ((!t11.is_float && t11.i == 1)) != true { panic(101); };
+    let t12 = f(true, 0, 1.5);
+    if !t12.is_float { panic(505); };
+    if (((t12.f) + 1.0) == 2.5) != true { panic(102); };
     let t14 = true;
-    if ((!true)) {
+    if ((!false)) {
 let t13 = f(true, 0, 1.5);
-if !t13.is_float { panic(507); };
+if !t13.is_float { panic(506); };
         t14 = (((t13.f) + 1.0) == 2.5);
     };
-    if t14 != true { panic(104); };
+    if t14 != true { panic(103); };
     let t16 = true;
     if ((!true)) {
-let t15 = f(false, 1, 0.0);
-if !t15.is_float { panic(508); };
+let t15 = f(true, 0, 1.5);
+if !t15.is_float { panic(507); };
         t16 = (((t15.f) + 1.0) == 2.5);
     };
-    if t16 != true { panic(105); };
+    if t16 != true { panic(104); };
+    let t18 = true;
+    if ((!true)) {
+let t17 = f(false, 1, 0.0);
+if !t17.is_float { panic(508); };
+        t18 = (((t17.f) + 1.0) == 2.5);
+    };
+    if t18 != true { panic(105); };
 }
 

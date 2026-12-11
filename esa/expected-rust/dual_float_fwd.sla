@@ -37,21 +37,33 @@ fn h_b(isfa_x: bool, x_i: i64, x_f: f64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", h_a(true, 0, 1.5));
-    println("{}", h_a(false, 1, 0.0));
-    println("{}", h_a(true, 0, 2.5));
-    println("{}", h_b(false, 1, 0.0));
-    println("{}", h_b(true, 0, 1.5));
-    println("{}", h_b(true, 0, 2.5));
+    let t1 = h_a(true, 0, 1.5);
+    println("{}", t1);
+    let t2 = h_a(false, 1, 0.0);
+    println("{}", t2);
+    let t3 = h_a(true, 0, 2.5);
+    println("{}", t3);
+    let t4 = h_b(false, 1, 0.0);
+    println("{}", t4);
+    let t5 = h_b(true, 0, 1.5);
+    println("{}", t5);
+    let t6 = h_b(true, 0, 2.5);
+    println("{}", t6);
     return 0;
 }
 
 @test "dual_float_fwd.esa main values"() {
-    if h_a(true, 0, 1.5) != 1 { panic(101); };
-    if h_a(false, 1, 0.0) != 2 { panic(102); };
-    if h_a(true, 0, 2.5) != 1 { panic(103); };
-    if h_b(false, 1, 0.0) != 2 { panic(104); };
-    if h_b(true, 0, 1.5) != 1 { panic(105); };
-    if h_b(true, 0, 2.5) != 1 { panic(106); };
+    let t7 = h_a(true, 0, 1.5);
+    if t7 != 1 { panic(101); };
+    let t8 = h_a(false, 1, 0.0);
+    if t8 != 2 { panic(102); };
+    let t9 = h_a(true, 0, 2.5);
+    if t9 != 1 { panic(103); };
+    let t10 = h_b(false, 1, 0.0);
+    if t10 != 2 { panic(104); };
+    let t11 = h_b(true, 0, 1.5);
+    if t11 != 1 { panic(105); };
+    let t12 = h_b(true, 0, 2.5);
+    if t12 != 1 { panic(106); };
 }
 

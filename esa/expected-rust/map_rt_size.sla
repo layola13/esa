@@ -26,15 +26,17 @@ fn main() -> i32 {
     let t2 = 1;
     let t3 = 2;
     let t4 = 2;
-    println("{}", sz(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t1, v: t2 }, MapPair_I64_I64 { k: t3, v: t4 }], n: 2 }));
+    let t5 = sz(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t1, v: t2 }, MapPair_I64_I64 { k: t3, v: t4 }], n: 2 });
+    println("{}", t5);
     return 0;
 }
 
 @test "map_rt_size.esa main values"() {
-    let t5 = 1;
     let t6 = 1;
-    let t7 = 2;
+    let t7 = 1;
     let t8 = 2;
-    if sz(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t5, v: t6 }, MapPair_I64_I64 { k: t7, v: t8 }], n: 2 }) != 2 { panic(101); };
+    let t9 = 2;
+    let t10 = sz(MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t6, v: t7 }, MapPair_I64_I64 { k: t8, v: t9 }], n: 2 });
+    if t10 != 2 { panic(101); };
 }
 

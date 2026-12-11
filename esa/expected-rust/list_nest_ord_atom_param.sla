@@ -149,12 +149,16 @@ fn h(a: i64) -> i64 {
 
 fn main() -> i32 {
     let t19 = f(2);
+    let t20 = t19;
     println("true");
-    let t20 = f(3);
+    let t21 = f(3);
+    let t22 = t21;
     println("false");
-    let t21 = g(2);
+    let t23 = g(2);
+    let t24 = t23;
     println("false");
-    let t22 = h(2);
+    let t25 = h(2);
+    let t26 = t25;
     println("false");
     return 0;
 }

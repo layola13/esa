@@ -58,33 +58,37 @@ fn main() -> i32 {
     }
     println("true");
     let t17 = eq([1, 2], 2, [1, 3], 2);
+    let t18 = t17;
     println("false");
-    let t18 = eq([97, 98], 2, [97, 98], 2);
+    let t19 = eq([97, 98], 2, [97, 98], 2);
+    let t20 = t19;
     println("true");
     return 0;
 }
 
 @test "list_eq_rt.esa main values"() {
-    let t19 = mk();
-    let t20 = [1, 2];
-    let t21 = 2;
-    let t22 = (t19.n == t21);
-    let t23 = 0;
-    while t22 && t23 < t19.n {
-        t22 = (t19.vals[t23] == t20[t23]);
-        t23 = t23 + 1;
+    let t21 = mk();
+    let t22 = [1, 2];
+    let t23 = 2;
+    let t24 = (t21.n == t23);
+    let t25 = 0;
+    while t24 && t25 < t21.n {
+        t24 = (t21.vals[t25] == t22[t25]);
+        t25 = t25 + 1;
     }
-    if t22 != true { panic(101); };
-    let t24 = [1, 2];
-    let t25 = [1, 2];
-    let t26 = 2;
-    let t27 = 2;
-    let t28 = (t26 == t27);
-    let t29 = 0;
-    while t28 && t29 < t26 {
-        t28 = (t24[t29] == t25[t29]);
-        t29 = t29 + 1;
+    if t24 != true { panic(101); };
+    let t26 = [1, 2];
+    let t27 = [1, 2];
+    let t28 = 2;
+    let t29 = 2;
+    let t30 = (t28 == t29);
+    let t31 = 0;
+    while t30 && t31 < t28 {
+        t30 = (t26[t31] == t27[t31]);
+        t31 = t31 + 1;
     }
-    if t28 != true { panic(102); };
+    if t30 != true { panic(102); };
+    let t32 = eq([1, 2], 2, [1, 3], 2);
+    let t33 = eq([97, 98], 2, [97, 98], 2);
 }
 

@@ -178,12 +178,16 @@ fn g(t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) -> i64 {
 
 fn main() -> i32 {
     let t33 = f([[2]], 1, [1]);
+    let t34 = t33;
     println("false");
-    let t34 = g([[2]], 1, [1]);
+    let t35 = g([[2]], 1, [1]);
+    let t36 = t35;
     println("true");
-    let t35 = f([[0]], 1, [1]);
+    let t37 = f([[0]], 1, [1]);
+    let t38 = t37;
     println("false");
-    let t36 = g([[0]], 1, [1]);
+    let t39 = g([[0]], 1, [1]);
+    let t40 = t39;
     println("true");
     return 0;
 }

@@ -21,11 +21,13 @@ fn outer(i: i64, acc: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", outer(0, 0));
+    let t1 = outer(0, 0);
+    println("{}", t1);
     return 0;
 }
 
 @test "x_nested.esa main values"() {
-    if outer(0, 0) != 120000 { panic(101); };
+    let t2 = outer(0, 0);
+    if t2 != 120000 { panic(101); };
 }
 

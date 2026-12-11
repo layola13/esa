@@ -24,15 +24,19 @@ fn fl(x: [i64; 1], x_len: i64) -> i64 {
 fn main() -> i32 {
     let t1 = bytes_new();
     let t2 = bytes_push(&t1, ([97][0] as u8));
-    println("{}", fb(t2));
-    println("{}", fl([1], 1));
+    let t3 = fb(t2);
+    println("{}", t3);
+    let t4 = fl([1], 1);
+    println("{}", t4);
     return 0;
 }
 
 @test "guard_isbinary.esa main values"() {
-    let t3 = bytes_new();
-    let t4 = bytes_push(&t3, ([97][0] as u8));
-    if fb(t4) != 1 { panic(101); };
-    if fl([1], 1) != 0 { panic(102); };
+    let t5 = bytes_new();
+    let t6 = bytes_push(&t5, ([97][0] as u8));
+    let t7 = fb(t6);
+    if t7 != 1 { panic(101); };
+    let t8 = fl([1], 1);
+    if t8 != 0 { panic(102); };
 }
 

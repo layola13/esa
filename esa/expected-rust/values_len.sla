@@ -36,17 +36,19 @@ fn main() -> i32 {
     let t7 = format("b");
     let t8 = bytes_from_str(&t7);
     let t9 = 2;
-    println("{}", vs(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t5, v: t6 }, MapPair_Bytes_I64 { k: t8, v: t9 }], n: 2 }));
+    let t10 = vs(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t5, v: t6 }, MapPair_Bytes_I64 { k: t8, v: t9 }], n: 2 });
+    println("{}", t10);
     return 0;
 }
 
 @test "values_len.esa main values"() {
-    let t10 = format("a");
-    let t11 = bytes_from_str(&t10);
-    let t12 = 1;
-    let t13 = format("b");
-    let t14 = bytes_from_str(&t13);
-    let t15 = 2;
-    if vs(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t11, v: t12 }, MapPair_Bytes_I64 { k: t14, v: t15 }], n: 2 }) != 2 { panic(101); };
+    let t11 = format("a");
+    let t12 = bytes_from_str(&t11);
+    let t13 = 1;
+    let t14 = format("b");
+    let t15 = bytes_from_str(&t14);
+    let t16 = 2;
+    let t17 = vs(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t12, v: t13 }, MapPair_Bytes_I64 { k: t15, v: t16 }], n: 2 });
+    if t17 != 2 { panic(101); };
 }
 

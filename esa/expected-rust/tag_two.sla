@@ -40,17 +40,25 @@ fn g(inp: GIn) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", f(FIn { tag: 1, f1_head: [1, 7, 0, 0], f1_n: 2 }));
-    println("{}", f(FIn { tag: 2, f1_head: [2, 9, 0, 0], f1_n: 2 }));
-    println("{}", g(GIn { tag: 1, y: 3 }));
-    println("{}", g(GIn { tag: 2, y: 0 }));
+    let t1 = f(FIn { tag: 1, f1_head: [1, 7, 0, 0], f1_n: 2 });
+    println("{}", t1);
+    let t2 = f(FIn { tag: 2, f1_head: [2, 9, 0, 0], f1_n: 2 });
+    println("{}", t2);
+    let t3 = g(GIn { tag: 1, y: 3 });
+    println("{}", t3);
+    let t4 = g(GIn { tag: 2, y: 0 });
+    println("{}", t4);
     return 0;
 }
 
 @test "tag_two.esa main values"() {
-    if f(FIn { tag: 1, f1_head: [1, 7, 0, 0], f1_n: 2 }) != 7 { panic(101); };
-    if f(FIn { tag: 2, f1_head: [2, 9, 0, 0], f1_n: 2 }) != 9 { panic(102); };
-    if g(GIn { tag: 1, y: 3 }) != 103 { panic(103); };
-    if g(GIn { tag: 2, y: 0 }) != 0 { panic(104); };
+    let t5 = f(FIn { tag: 1, f1_head: [1, 7, 0, 0], f1_n: 2 });
+    if t5 != 7 { panic(101); };
+    let t6 = f(FIn { tag: 2, f1_head: [2, 9, 0, 0], f1_n: 2 });
+    if t6 != 9 { panic(102); };
+    let t7 = g(GIn { tag: 1, y: 3 });
+    if t7 != 103 { panic(103); };
+    let t8 = g(GIn { tag: 2, y: 0 });
+    if t8 != 0 { panic(104); };
 }
 

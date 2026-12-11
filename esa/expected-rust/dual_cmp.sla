@@ -124,24 +124,34 @@ fn ltb(isfa_x: bool, x_i: i64, x_f: f64) -> i64 {
 
 fn main() -> i32 {
     let t31 = lt(true, 0, 1.5);
+    let t32 = t31;
     println("true");
-    let t32 = lt(false, 1, 0.0);
+    let t33 = lt(false, 1, 0.0);
+    let t34 = t33;
     println("true");
-    let t33 = eq(true, 0, 1.5);
+    let t35 = eq(true, 0, 1.5);
+    let t36 = t35;
     println("false");
-    let t34 = eq(false, 1, 0.0);
+    let t37 = eq(false, 1, 0.0);
+    let t38 = t37;
     println("false");
-    let t35 = neq(true, 0, 1.5);
+    let t39 = neq(true, 0, 1.5);
+    let t40 = t39;
     println("true");
-    let t36 = neq(false, 1, 0.0);
+    let t41 = neq(false, 1, 0.0);
+    let t42 = t41;
     println("true");
-    let t37 = gt(true, 0, 1.5);
+    let t43 = gt(true, 0, 1.5);
+    let t44 = t43;
     println("false");
-    let t38 = gt(false, 1, 0.0);
+    let t45 = gt(false, 1, 0.0);
+    let t46 = t45;
     println("false");
-    let t39 = ltb(true, 0, 1.5);
+    let t47 = ltb(true, 0, 1.5);
+    let t48 = t47;
     println("true");
-    let t40 = ltb(false, 1, 0.0);
+    let t49 = ltb(false, 1, 0.0);
+    let t50 = t49;
     println("true");
     return 0;
 }

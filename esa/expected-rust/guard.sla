@@ -35,26 +35,40 @@ fn sign(x: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = grade(true, 95, 95.0);
+    let t2 = t1;
     println("a");
-    let t2 = grade(true, 70, 70.0);
+    let t3 = grade(true, 70, 70.0);
+    let t4 = t3;
     println("b");
-    let t3 = grade(true, 30, 30.0);
+    let t5 = grade(true, 30, 30.0);
+    let t6 = t5;
     println("c");
-    let t4 = grade(false, 0, 2.5);
+    let t7 = grade(false, 0, 2.5);
+    let t8 = t7;
     println("invalid");
-    println("{}", sign(5));
-    println("{}", sign(0));
-    println("{}", sign(-3));
+    let t9 = sign(5);
+    println("{}", t9);
+    let t10 = sign(0);
+    println("{}", t10);
+    let t11 = sign(-3);
+    println("{}", t11);
     return 0;
 }
 
 @test "guard_case.esa main values"() {
-    if grade(true, 95, 95.0) != 1 { panic(101); };
-    if grade(true, 70, 70.0) != 2 { panic(102); };
-    if grade(true, 30, 30.0) != 3 { panic(103); };
-    if grade(false, 0, 2.5) != 4 { panic(104); };
-    if sign(5) != 1 { panic(105); };
-    if sign(0) != 0 { panic(106); };
-    if sign(-3) != -1 { panic(107); };
+    let t12 = grade(true, 95, 95.0);
+    if t12 != 1 { panic(101); };
+    let t13 = grade(true, 70, 70.0);
+    if t13 != 2 { panic(102); };
+    let t14 = grade(true, 30, 30.0);
+    if t14 != 3 { panic(103); };
+    let t15 = grade(false, 0, 2.5);
+    if t15 != 4 { panic(104); };
+    let t16 = sign(5);
+    if t16 != 1 { panic(105); };
+    let t17 = sign(0);
+    if t17 != 0 { panic(106); };
+    let t18 = sign(-3);
+    if t18 != -1 { panic(107); };
 }
 

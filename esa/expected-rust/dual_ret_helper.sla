@@ -46,8 +46,10 @@ fn g(isfa_x: bool, x_i: i64, x_f: f64) -> i64 {
 
 fn main() -> i32 {
     let t5 = g(true, 0, 1.5);
+    let t6 = t5;
     println("true");
-    let t6 = g(false, 1, 0.0);
+    let t7 = g(false, 1, 0.0);
+    let t8 = t7;
     println("false");
     return 0;
 }

@@ -166,14 +166,19 @@ fn g(x: [i64; 2], x_len: i64, y: [i64; 2], y_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t33 = f([1, 0], 1, [1, 0], 2);
+    let t34 = t33;
     println("true");
-    let t34 = f([1, 2], 2, [1, 2], 2);
+    let t35 = f([1, 2], 2, [1, 2], 2);
+    let t36 = t35;
     println("false");
-    let t35 = f([1, 2], 2, [1, 0], 1);
+    let t37 = f([1, 2], 2, [1, 0], 1);
+    let t38 = t37;
     println("false");
-    let t36 = g([1, 2], 2, [1, 0], 2);
+    let t39 = g([1, 2], 2, [1, 0], 2);
+    let t40 = t39;
     println("true");
-    let t37 = g([1, 0], 1, [1, 2], 2);
+    let t41 = g([1, 0], 1, [1, 2], 2);
+    let t42 = t41;
     println("false");
     return 0;
 }

@@ -12,25 +12,27 @@ fn main() -> i32 {
     let t2 = bytes_from_str(&t1);
     let t3 = format("a");
     let t4 = bytes_from_str(&t3);
+    let t5 = (bytes_eq(&t2, &t4));
     println("true");
-    let t5 = format("a");
-    let t6 = bytes_from_str(&t5);
-    let t7 = format("b");
-    let t8 = bytes_from_str(&t7);
+    let t6 = format("a");
+    let t7 = bytes_from_str(&t6);
+    let t8 = format("b");
+    let t9 = bytes_from_str(&t8);
+    let t10 = (bytes_eq(&t7, &t9));
     println("false");
     return 0;
 }
 
 @test "bytes_eq.esa main values"() {
-    let t9 = format("a");
-    let t10 = bytes_from_str(&t9);
     let t11 = format("a");
     let t12 = bytes_from_str(&t11);
-    if (bytes_eq(&t10, &t12)) != true { panic(101); };
     let t13 = format("a");
     let t14 = bytes_from_str(&t13);
-    let t15 = format("b");
+    if (bytes_eq(&t12, &t14)) != true { panic(101); };
+    let t15 = format("a");
     let t16 = bytes_from_str(&t15);
-    if (bytes_eq(&t14, &t16)) != false { panic(102); };
+    let t17 = format("b");
+    let t18 = bytes_from_str(&t17);
+    if (bytes_eq(&t16, &t18)) != false { panic(102); };
 }
 

@@ -74,14 +74,19 @@ fn ddiv() -> i64 {
 
 fn main() -> i32 {
     let t11 = force();
+    let t12 = t11;
     println("true");
-    let t12 = padd();
+    let t13 = padd();
+    let t14 = t13;
     println("true");
-    let t13 = msub();
+    let t15 = msub();
+    let t16 = t15;
     println("true");
-    let t14 = mmul();
+    let t17 = mmul();
+    let t18 = t17;
     println("true");
-    let t15 = ddiv();
+    let t19 = ddiv();
+    let t20 = t19;
     println("true");
     return 0;
 }

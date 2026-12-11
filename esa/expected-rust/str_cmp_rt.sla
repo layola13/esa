@@ -104,142 +104,149 @@ fn main() -> i32 {
             t15 = 1;
         };
     };
+    let t18 = (t15 < 0);
     println("true");
-    let t18 = [97, 98];
-    let t19 = 2;
-    let t20 = (t11 == t19);
-    let t21 = 0;
-    while t20 && t21 < t11 {
-        t20 = (t10[t21] == t18[t21]);
-        t21 = t21 + 1;
+    let t19 = [97, 98];
+    let t20 = 2;
+    let t21 = (t11 == t20);
+    let t22 = 0;
+    while t21 && t22 < t11 {
+        t21 = (t10[t22] == t19[t22]);
+        t22 = t22 + 1;
     }
     println("true");
-    let t22 = [97, 99];
-    let t23 = 2;
-    let t24 = (t11 == t23);
-    let t25 = 0;
-    while t24 && t25 < t11 {
-        t24 = (t10[t25] == t22[t25]);
-        t25 = t25 + 1;
+    let t23 = [97, 99];
+    let t24 = 2;
+    let t25 = (t11 == t24);
+    let t26 = 0;
+    while t25 && t26 < t11 {
+        t25 = (t10[t26] == t23[t26]);
+        t26 = t26 + 1;
     }
+    let t27 = (!t25);
     println("true");
-    let t26 = mk();
-    let t27 = [97, 99];
-    let t28 = 2;
-    let t29 = 0;
-    let t30 = 0;
-    let t31 = t26.n;
-    if t28 < t26.n {
-        t31 = t28;
+    let t28 = mk();
+    let t29 = [97, 99];
+    let t30 = 2;
+    let t31 = 0;
+    let t32 = 0;
+    let t33 = t28.n;
+    if t30 < t28.n {
+        t33 = t30;
     };
-    while t29 == 0 && t30 < t31 {
-        if (t26.vals[t30] < t27[t30]) {
-            t29 = -1;
+    while t31 == 0 && t32 < t33 {
+        if (t28.vals[t32] < t29[t32]) {
+            t31 = -1;
         };
-        if (t26.vals[t30] > t27[t30]) {
-            t29 = 1;
+        if (t28.vals[t32] > t29[t32]) {
+            t31 = 1;
         };
-        t30 = t30 + 1;
+        t32 = t32 + 1;
     }
-    if t29 == 0 {
-        if t26.n < t28 {
-            t29 = -1;
+    if t31 == 0 {
+        if t28.n < t30 {
+            t31 = -1;
         };
-        if t26.n > t28 {
-            t29 = 1;
+        if t28.n > t30 {
+            t31 = 1;
         };
     };
+    let t34 = (t31 < 0);
     println("true");
-    let t32 = cmp_lt([97, 98], 2, [97, 99], 2);
+    let t35 = cmp_lt([97, 98], 2, [97, 99], 2);
+    let t36 = t35;
     println("true");
-    let t33 = cmp_eq([97, 98], 2, [97, 98], 2);
+    let t37 = cmp_eq([97, 98], 2, [97, 98], 2);
+    let t38 = t37;
     println("true");
     return 0;
 }
 
 @test "str_cmp_rt.esa main values"() {
-    let t34 = [0, 0];
-    let t35 = 0;
-    let t36 = false;
-    if 1 == 1 {
-        t34 = [97, 98];
-        t35 = 2;
-        t36 = true;
-    } else {
-        t34 = [97, 99];
-        t35 = 2;
-        t36 = true;
-    };
-    let t37 = [97, 99];
-    let t38 = 2;
-    let t39 = 0;
+    let t39 = [0, 0];
     let t40 = 0;
-    let t41 = t35;
-    if t38 < t35 {
-        t41 = t38;
+    let t41 = false;
+    if 1 == 1 {
+        t39 = [97, 98];
+        t40 = 2;
+        t41 = true;
+    } else {
+        t39 = [97, 99];
+        t40 = 2;
+        t41 = true;
     };
-    while t39 == 0 && t40 < t41 {
-        if (t34[t40] < t37[t40]) {
-            t39 = -1;
-        };
-        if (t34[t40] > t37[t40]) {
-            t39 = 1;
-        };
-        t40 = t40 + 1;
-    }
-    if t39 == 0 {
-        if t35 < t38 {
-            t39 = -1;
-        };
-        if t35 > t38 {
-            t39 = 1;
-        };
-    };
-    if (t39 < 0) != true { panic(101); };
-    let t42 = [97, 98];
+    let t42 = [97, 99];
     let t43 = 2;
-    let t44 = (t35 == t43);
+    let t44 = 0;
     let t45 = 0;
-    while t44 && t45 < t35 {
-        t44 = (t34[t45] == t42[t45]);
+    let t46 = t40;
+    if t43 < t40 {
+        t46 = t43;
+    };
+    while t44 == 0 && t45 < t46 {
+        if (t39[t45] < t42[t45]) {
+            t44 = -1;
+        };
+        if (t39[t45] > t42[t45]) {
+            t44 = 1;
+        };
         t45 = t45 + 1;
     }
-    if t44 != true { panic(102); };
-    let t46 = [97, 99];
-    let t47 = 2;
-    let t48 = (t35 == t47);
-    let t49 = 0;
-    while t48 && t49 < t35 {
-        t48 = (t34[t49] == t46[t49]);
-        t49 = t49 + 1;
+    if t44 == 0 {
+        if t40 < t43 {
+            t44 = -1;
+        };
+        if t40 > t43 {
+            t44 = 1;
+        };
+    };
+    if (t44 < 0) != true { panic(101); };
+    let t47 = [97, 98];
+    let t48 = 2;
+    let t49 = (t40 == t48);
+    let t50 = 0;
+    while t49 && t50 < t40 {
+        t49 = (t39[t50] == t47[t50]);
+        t50 = t50 + 1;
     }
-    if (!t48) != true { panic(103); };
-    let t50 = mk();
+    if t49 != true { panic(102); };
     let t51 = [97, 99];
     let t52 = 2;
-    let t53 = 0;
+    let t53 = (t40 == t52);
     let t54 = 0;
-    let t55 = t50.n;
-    if t52 < t50.n {
-        t55 = t52;
-    };
-    while t53 == 0 && t54 < t55 {
-        if (t50.vals[t54] < t51[t54]) {
-            t53 = -1;
-        };
-        if (t50.vals[t54] > t51[t54]) {
-            t53 = 1;
-        };
+    while t53 && t54 < t40 {
+        t53 = (t39[t54] == t51[t54]);
         t54 = t54 + 1;
     }
-    if t53 == 0 {
-        if t50.n < t52 {
-            t53 = -1;
+    if (!t53) != true { panic(103); };
+    let t55 = mk();
+    let t56 = [97, 99];
+    let t57 = 2;
+    let t58 = 0;
+    let t59 = 0;
+    let t60 = t55.n;
+    if t57 < t55.n {
+        t60 = t57;
+    };
+    while t58 == 0 && t59 < t60 {
+        if (t55.vals[t59] < t56[t59]) {
+            t58 = -1;
         };
-        if t50.n > t52 {
-            t53 = 1;
+        if (t55.vals[t59] > t56[t59]) {
+            t58 = 1;
+        };
+        t59 = t59 + 1;
+    }
+    if t58 == 0 {
+        if t55.n < t57 {
+            t58 = -1;
+        };
+        if t55.n > t57 {
+            t58 = 1;
         };
     };
-    if (t53 < 0) != true { panic(104); };
+    if (t58 < 0) != true { panic(104); };
+    let t61 = cmp_lt([97, 98], 2, [97, 99], 2);
+    let t62 = cmp_eq([97, 98], 2, [97, 98], 2);
 }
 

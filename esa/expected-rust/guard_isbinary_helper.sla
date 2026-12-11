@@ -24,15 +24,19 @@ fn f(isbin_x: bool, x_b: Bytes, x: [i64; 1], x_len: i64) -> i64 {
 fn main() -> i32 {
     let t1 = format("a");
     let t2 = bytes_from_str(&t1);
-    println("{}", f(true, t2, [0], 0));
-    println("{}", f(false, bytes_new(), [97], 1));
+    let t3 = f(true, t2, [0], 0);
+    println("{}", t3);
+    let t4 = f(false, bytes_new(), [97], 1);
+    println("{}", t4);
     return 0;
 }
 
 @test "guard_isbinary_helper.esa main values"() {
-    let t3 = format("a");
-    let t4 = bytes_from_str(&t3);
-    if f(true, t4, [0], 0) != 1 { panic(101); };
-    if f(false, bytes_new(), [97], 1) != 0 { panic(102); };
+    let t5 = format("a");
+    let t6 = bytes_from_str(&t5);
+    let t7 = f(true, t6, [0], 0);
+    if t7 != 1 { panic(101); };
+    let t8 = f(false, bytes_new(), [97], 1);
+    if t8 != 0 { panic(102); };
 }
 

@@ -18,20 +18,21 @@ fn k(istr_x: bool, x_i: i64, x_f: f64) -> KOut {
 
 fn main() -> i32 {
     let t1 = k(false, 0, 1.5);
+    let t2 = (((t1.is_int && (t1.i as f64) == 1.5) || (!t1.is_int && t1.i == 0 && t1.f == 1.5)));
     println("true");
-    let t2 = k(false, 1, 0.0);
-    let t3 = t2;
+    let t3 = k(false, 1, 0.0);
+    let t4 = t3;
     println("foo");
-    let t4 = k(true, 3, 3.0);
-    println("{}", t4.i);
+    let t5 = k(true, 3, 3.0);
+    println("{}", t5.i);
     return 0;
 }
 
 @test "di_ret.esa main values"() {
-    let t5 = k(false, 0, 1.5);
-    if (((t5.is_int && (t5.i as f64) == 1.5) || (!t5.is_int && t5.i == 0 && t5.f == 1.5))) != true { panic(101); };
-    let t6 = k(false, 1, 0.0);
-    let t7 = k(true, 3, 3.0);
-    if t7.i != 3 { panic(102); };
+    let t6 = k(false, 0, 1.5);
+    if (((t6.is_int && (t6.i as f64) == 1.5) || (!t6.is_int && t6.i == 0 && t6.f == 1.5))) != true { panic(101); };
+    let t7 = k(false, 1, 0.0);
+    let t8 = k(true, 3, 3.0);
+    if t8.i != 3 { panic(102); };
 }
 

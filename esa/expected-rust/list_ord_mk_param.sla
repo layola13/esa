@@ -88,8 +88,10 @@ fn f(x: i64) -> i64 {
 
 fn main() -> i32 {
     let t14 = f(2);
+    let t15 = t14;
     println("true");
-    let t15 = f(3);
+    let t16 = f(3);
+    let t17 = t16;
     println("false");
     return 0;
 }

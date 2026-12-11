@@ -28,14 +28,18 @@ fn safe_div(a: i64, b: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{ok,{}}", div_safe(10, 2).v);
-    let t2 = div_safe(10, 0).err;
+    let t2 = div_safe(10, 2);
+    println("{ok,{}}", t2.v);
+    let t3 = div_safe(10, 0);
+    let t4 = t3.err;
     println("{error,zero_div}");
-    println("{}", safe_div(10, 2));
-    println("{}", safe_div(10, 0));
-    let t3 = 0;
+    let t5 = safe_div(10, 2);
+    println("{}", t5);
+    let t6 = safe_div(10, 0);
+    println("{}", t6);
+    let t7 = 0;
     if 0 != 0 {
-        t3 = 7 / 0;
+        t7 = 7 / 0;
     };
     // NOTE: catch value is {caught,badarith} (static path)
     println("{caught,badarith}");
@@ -43,15 +47,19 @@ fn main() -> i32 {
 }
 
 @test "exc_mixed.esa main values"() {
-    if div_safe(10, 2).ok != true { panic(101); };
-    if div_safe(10, 2).v != 5 { panic(102); };
-    if div_safe(10, 0).ok != false { panic(103); };
-    if div_safe(10, 0).err != 1 { panic(104); };
-    if safe_div(10, 2) != 5 { panic(105); };
-    if safe_div(10, 0) != 0 { panic(106); };
-    let t4 = 0;
+    let t8 = div_safe(10, 2);
+    if t8.ok != true { panic(101); };
+    if t8.v != 5 { panic(102); };
+    let t9 = div_safe(10, 0);
+    if t9.ok != false { panic(103); };
+    if t9.err != 1 { panic(104); };
+    let t10 = safe_div(10, 2);
+    if t10 != 5 { panic(105); };
+    let t11 = safe_div(10, 0);
+    if t11 != 0 { panic(106); };
+    let t12 = 0;
     if 0 != 0 {
-        t4 = 7 / 0;
+        t12 = 7 / 0;
     };
     // NOTE: catch value is {caught,badarith} (static path)
 }

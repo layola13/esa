@@ -12,11 +12,13 @@ fn f(t: [i64; 2], t_len: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", f([7, 8], 2));
+    let t1 = f([7, 8], 2);
+    println("{}", t1);
     return 0;
 }
 
 @test "nth_static_rt_ok.esa main values"() {
-    if f([7, 8], 2) != 8 { panic(101); };
+    let t2 = f([7, 8], 2);
+    if t2 != 8 { panic(101); };
 }
 

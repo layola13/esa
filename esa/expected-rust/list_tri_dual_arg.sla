@@ -25,15 +25,21 @@ fn h(istr_x: bool, x_i: i64, x_f: f64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", h(false, 0, 1.5));
-    println("{}", h(false, 1, 0.0));
-    println("{}", h(true, 3, 3.0));
+    let t1 = h(false, 0, 1.5);
+    println("{}", t1);
+    let t2 = h(false, 1, 0.0);
+    println("{}", t2);
+    let t3 = h(true, 3, 3.0);
+    println("{}", t3);
     return 0;
 }
 
 @test "list_tri_dual_arg.esa main values"() {
-    if h(false, 0, 1.5) != 2 { panic(101); };
-    if h(false, 1, 0.0) != 3 { panic(102); };
-    if h(true, 3, 3.0) != 1 { panic(103); };
+    let t4 = h(false, 0, 1.5);
+    if t4 != 2 { panic(101); };
+    let t5 = h(false, 1, 0.0);
+    if t5 != 3 { panic(102); };
+    let t6 = h(true, 3, 3.0);
+    if t6 != 1 { panic(103); };
 }
 

@@ -38,31 +38,47 @@ fn describe(is_x: bool, x_i: i64, x_f: f64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", bigger(3, 7));
-    println("{}", bigger(9, 2));
-    let t1 = in_range(5);
+    let t1 = bigger(3, 7);
+    println("{}", t1);
+    let t2 = bigger(9, 2);
+    println("{}", t2);
+    let t3 = in_range(5);
+    let t4 = t3;
     println("yes");
-    let t2 = in_range(50);
+    let t5 = in_range(50);
+    let t6 = t5;
     println("no");
-    let t3 = is_zero(0);
+    let t7 = is_zero(0);
+    let t8 = t7;
     println("true");
-    let t4 = is_zero(4);
+    let t9 = is_zero(4);
+    let t10 = t9;
     println("false");
-    let t5 = describe(false, 0, 2.5);
+    let t11 = describe(false, 0, 2.5);
+    let t12 = t11;
     println("float");
-    let t6 = describe(true, 3, 3.0);
+    let t13 = describe(true, 3, 3.0);
+    let t14 = t13;
     println("int");
     return 0;
 }
 
 @test "clauses_guard.esa main values"() {
-    if bigger(3, 7) != 7 { panic(101); };
-    if bigger(9, 2) != 9 { panic(102); };
-    if in_range(5) != 1 { panic(103); };
-    if in_range(50) != 2 { panic(104); };
-    if is_zero(0) != true { panic(105); };
-    if is_zero(4) != false { panic(106); };
-    if describe(false, 0, 2.5) != 1 { panic(107); };
-    if describe(true, 3, 3.0) != 2 { panic(108); };
+    let t15 = bigger(3, 7);
+    if t15 != 7 { panic(101); };
+    let t16 = bigger(9, 2);
+    if t16 != 9 { panic(102); };
+    let t17 = in_range(5);
+    if t17 != 1 { panic(103); };
+    let t18 = in_range(50);
+    if t18 != 2 { panic(104); };
+    let t19 = is_zero(0);
+    if t19 != true { panic(105); };
+    let t20 = is_zero(4);
+    if t20 != false { panic(106); };
+    let t21 = describe(false, 0, 2.5);
+    if t21 != 1 { panic(107); };
+    let t22 = describe(true, 3, 3.0);
+    if t22 != 2 { panic(108); };
 }
 

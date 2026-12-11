@@ -15,13 +15,23 @@ fn f(a: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
+    let t2 = f(1);
+    let t3 = f(4);
+    let t4 = (t2 == t3);
     println("false");
+    let t5 = f(1);
+    let t6 = f(1);
+    let t7 = (t5 == t6);
     println("true");
     return 0;
 }
 
 @test "list_atom_scalar.esa main values"() {
-    if (f(1) == f(4)) != false { panic(101); };
-    if (f(1) == f(1)) != true { panic(102); };
+    let t8 = f(1);
+    let t9 = f(4);
+    if (t8 == t9) != false { panic(101); };
+    let t10 = f(1);
+    let t11 = f(1);
+    if (t10 == t11) != true { panic(102); };
 }
 

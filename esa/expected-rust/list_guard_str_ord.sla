@@ -29,32 +29,48 @@ fn lt_abc(s: [i64; 2], s_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = classify([97, 98], 2);
+    let t2 = t1;
     println("small");
-    let t2 = classify([122, 122], 2);
+    let t3 = classify([122, 122], 2);
+    let t4 = t3;
     println("big");
-    let t3 = ge_m([109], 1);
+    let t5 = ge_m([109], 1);
+    let t6 = t5;
     println("yes");
-    let t4 = ge_m([108], 1);
+    let t7 = ge_m([108], 1);
+    let t8 = t7;
     println("no");
-    let t5 = ge_m([122], 1);
+    let t9 = ge_m([122], 1);
+    let t10 = t9;
     println("yes");
-    let t6 = lt_abc([97, 98], 2);
+    let t11 = lt_abc([97, 98], 2);
+    let t12 = t11;
     println("yes");
-    let t7 = lt_abc([97, 99], 2);
+    let t13 = lt_abc([97, 99], 2);
+    let t14 = t13;
     println("no");
-    let t8 = lt_abc([122, 122], 2);
+    let t15 = lt_abc([122, 122], 2);
+    let t16 = t15;
     println("no");
     return 0;
 }
 
 @test "list_guard_str_ord.esa main values"() {
-    if classify([97, 98], 2) != 1 { panic(101); };
-    if classify([122, 122], 2) != 2 { panic(102); };
-    if ge_m([109], 1) != 1 { panic(103); };
-    if ge_m([108], 1) != 2 { panic(104); };
-    if ge_m([122], 1) != 1 { panic(105); };
-    if lt_abc([97, 98], 2) != 1 { panic(106); };
-    if lt_abc([97, 99], 2) != 2 { panic(107); };
-    if lt_abc([122, 122], 2) != 2 { panic(108); };
+    let t17 = classify([97, 98], 2);
+    if t17 != 1 { panic(101); };
+    let t18 = classify([122, 122], 2);
+    if t18 != 2 { panic(102); };
+    let t19 = ge_m([109], 1);
+    if t19 != 1 { panic(103); };
+    let t20 = ge_m([108], 1);
+    if t20 != 2 { panic(104); };
+    let t21 = ge_m([122], 1);
+    if t21 != 1 { panic(105); };
+    let t22 = lt_abc([97, 98], 2);
+    if t22 != 1 { panic(106); };
+    let t23 = lt_abc([97, 99], 2);
+    if t23 != 2 { panic(107); };
+    let t24 = lt_abc([122, 122], 2);
+    if t24 != 2 { panic(108); };
 }
 

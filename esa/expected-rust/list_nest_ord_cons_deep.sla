@@ -238,12 +238,16 @@ fn g(t: [[[i64; 1]; 1]; 1], t_len: i64, t_lens: [i64; 1], t_lens2: [[i64; 1]; 1]
 
 fn main() -> i32 {
     let t45 = f([[[2]]], 1, [1], [[1]]);
+    let t46 = t45;
     println("false");
-    let t46 = g([[[2]]], 1, [1], [[1]]);
+    let t47 = g([[[2]]], 1, [1], [[1]]);
+    let t48 = t47;
     println("true");
-    let t47 = f([[[0]]], 1, [1], [[1]]);
+    let t49 = f([[[0]]], 1, [1], [[1]]);
+    let t50 = t49;
     println("false");
-    let t48 = g([[[0]]], 1, [1], [[1]]);
+    let t51 = g([[[0]]], 1, [1], [[1]]);
+    let t52 = t51;
     println("true");
     return 0;
 }

@@ -41,52 +41,53 @@ fn main() -> i32 {
         t11 = (t8.vals[t12] == t9[t12]);
         t12 = t12 + 1;
     }
+    let t13 = (!t11);
     println("true");
-    let t13 = [1, 2];
     let t14 = [1, 2];
-    let t15 = 2;
+    let t15 = [1, 2];
     let t16 = 2;
-    let t17 = (t15 == t16);
-    let t18 = 0;
-    while t17 && t18 < t15 {
-        t17 = (t13[t18] == t14[t18]);
-        t18 = t18 + 1;
+    let t17 = 2;
+    let t18 = (t16 == t17);
+    let t19 = 0;
+    while t18 && t19 < t16 {
+        t18 = (t14[t19] == t15[t19]);
+        t19 = t19 + 1;
     }
     println("true");
     return 0;
 }
 
 @test "str_exact_rt.esa main values"() {
-    let t19 = mk();
-    let t20 = [97, 98];
-    let t21 = 2;
-    let t22 = (t19.n == t21);
-    let t23 = 0;
-    while t22 && t23 < t19.n {
-        t22 = (t19.vals[t23] == t20[t23]);
-        t23 = t23 + 1;
+    let t20 = mk();
+    let t21 = [97, 98];
+    let t22 = 2;
+    let t23 = (t20.n == t22);
+    let t24 = 0;
+    while t23 && t24 < t20.n {
+        t23 = (t20.vals[t24] == t21[t24]);
+        t24 = t24 + 1;
     }
-    if t22 != true { panic(101); };
-    let t24 = mk();
-    let t25 = [97, 99];
-    let t26 = 2;
-    let t27 = (t24.n == t26);
-    let t28 = 0;
-    while t27 && t28 < t24.n {
-        t27 = (t24.vals[t28] == t25[t28]);
-        t28 = t28 + 1;
+    if t23 != true { panic(101); };
+    let t25 = mk();
+    let t26 = [97, 99];
+    let t27 = 2;
+    let t28 = (t25.n == t27);
+    let t29 = 0;
+    while t28 && t29 < t25.n {
+        t28 = (t25.vals[t29] == t26[t29]);
+        t29 = t29 + 1;
     }
-    if (!t27) != true { panic(102); };
-    let t29 = [1, 2];
+    if (!t28) != true { panic(102); };
     let t30 = [1, 2];
-    let t31 = 2;
+    let t31 = [1, 2];
     let t32 = 2;
-    let t33 = (t31 == t32);
-    let t34 = 0;
-    while t33 && t34 < t31 {
-        t33 = (t29[t34] == t30[t34]);
-        t34 = t34 + 1;
+    let t33 = 2;
+    let t34 = (t32 == t33);
+    let t35 = 0;
+    while t34 && t35 < t32 {
+        t34 = (t30[t35] == t31[t35]);
+        t35 = t35 + 1;
     }
-    if t33 != true { panic(103); };
+    if t34 != true { panic(103); };
 }
 

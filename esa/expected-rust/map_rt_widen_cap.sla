@@ -97,45 +97,49 @@ fn main() -> i32 {
         t15[t16] = MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t14.vals[t16].k, v: MapOut_MapPair_I64_I64_2 { vals: t18, n: t17.n } };
         t16 = t16 + 1;
     }
-    println("{}", gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: t15, n: t14.n }));
-    let t20 = 1;
-    let t21 = 2;
-    let t22 = 1;
-    let t23 = 3;
-    let t24 = 2;
-    let t25 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t21, v: t22 }, MapPair_I64_I64 { k: t23, v: t24 }], n: 2 };
-    println("{}", gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t20, v: t25 }], n: 1 }));
+    let t20 = gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: t15, n: t14.n });
+    println("{}", t20);
+    let t21 = 1;
+    let t22 = 2;
+    let t23 = 1;
+    let t24 = 3;
+    let t25 = 2;
+    let t26 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t22, v: t23 }, MapPair_I64_I64 { k: t24, v: t25 }], n: 2 };
+    let t27 = gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t21, v: t26 }], n: 1 });
+    println("{}", t27);
     return 0;
 }
 
 @test "map_rt_widen_cap.esa main values"() {
-    let t26 = 1;
-    let t27 = 2;
     let t28 = 1;
-    let t29 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t27, v: t28 }], n: 1 };
-    let t30 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: t26, v: t29 }], n: 1 };
-    let t31 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
-    if t30.n > 1 { panic(505); };
-    let t32 = 0;
-    while t32 < t30.n {
-        let t33 = t30.vals[t32].v;
-        let t34 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
-        if t33.n > 2 { panic(506); };
-        let t35 = 0;
-        while t35 < t33.n {
-            t34[t35] = t33.vals[t35];
-            t35 = t35 + 1;
+    let t29 = 2;
+    let t30 = 1;
+    let t31 = MapOut_MapPair_I64_I64_1 { vals: [MapPair_I64_I64 { k: t29, v: t30 }], n: 1 };
+    let t32 = MapOut_MapPair_I64_MapOut_MapPair_I64_I64_1_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_1 { k: t28, v: t31 }], n: 1 };
+    let t33 = [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: 0, v: MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }], n: 0 } }];
+    if t32.n > 1 { panic(505); };
+    let t34 = 0;
+    while t34 < t32.n {
+        let t35 = t32.vals[t34].v;
+        let t36 = [MapPair_I64_I64 { k: 0, v: 0 }, MapPair_I64_I64 { k: 0, v: 0 }];
+        if t35.n > 2 { panic(506); };
+        let t37 = 0;
+        while t37 < t35.n {
+            t36[t37] = t35.vals[t37];
+            t37 = t37 + 1;
         }
-        t31[t32] = MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t30.vals[t32].k, v: MapOut_MapPair_I64_I64_2 { vals: t34, n: t33.n } };
-        t32 = t32 + 1;
+        t33[t34] = MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t32.vals[t34].k, v: MapOut_MapPair_I64_I64_2 { vals: t36, n: t35.n } };
+        t34 = t34 + 1;
     }
-    if gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: t31, n: t30.n }) != 1 { panic(101); };
-    let t36 = 1;
-    let t37 = 2;
-    let t38 = 1;
-    let t39 = 3;
+    let t38 = gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: t33, n: t32.n });
+    if t38 != 1 { panic(101); };
+    let t39 = 1;
     let t40 = 2;
-    let t41 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t37, v: t38 }, MapPair_I64_I64 { k: t39, v: t40 }], n: 2 };
-    if gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t36, v: t41 }], n: 1 }) != 1 { panic(102); };
+    let t41 = 1;
+    let t42 = 3;
+    let t43 = 2;
+    let t44 = MapOut_MapPair_I64_I64_2 { vals: [MapPair_I64_I64 { k: t40, v: t41 }, MapPair_I64_I64 { k: t42, v: t43 }], n: 2 };
+    let t45 = gx(MapOut_MapPair_I64_MapOut_MapPair_I64_I64_2_1 { vals: [MapPair_I64_MapOut_MapPair_I64_I64_2 { k: t39, v: t44 }], n: 1 });
+    if t45 != 1 { panic(102); };
 }
 

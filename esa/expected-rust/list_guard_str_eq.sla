@@ -22,23 +22,33 @@ fn ne_ab(s: [i64; 2], s_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = is_ab([97, 98], 2);
+    let t2 = t1;
     println("yes");
-    let t2 = is_ab([97, 99], 2);
+    let t3 = is_ab([97, 99], 2);
+    let t4 = t3;
     println("no");
-    let t3 = is_ab([98, 97], 2);
+    let t5 = is_ab([98, 97], 2);
+    let t6 = t5;
     println("no");
-    let t4 = ne_ab([97, 98], 2);
+    let t7 = ne_ab([97, 98], 2);
+    let t8 = t7;
     println("no");
-    let t5 = ne_ab([97, 99], 2);
+    let t9 = ne_ab([97, 99], 2);
+    let t10 = t9;
     println("yes");
     return 0;
 }
 
 @test "list_guard_str_eq.esa main values"() {
-    if is_ab([97, 98], 2) != 1 { panic(101); };
-    if is_ab([97, 99], 2) != 2 { panic(102); };
-    if is_ab([98, 97], 2) != 2 { panic(103); };
-    if ne_ab([97, 98], 2) != 2 { panic(104); };
-    if ne_ab([97, 99], 2) != 1 { panic(105); };
+    let t11 = is_ab([97, 98], 2);
+    if t11 != 1 { panic(101); };
+    let t12 = is_ab([97, 99], 2);
+    if t12 != 2 { panic(102); };
+    let t13 = is_ab([98, 97], 2);
+    if t13 != 2 { panic(103); };
+    let t14 = ne_ab([97, 98], 2);
+    if t14 != 2 { panic(104); };
+    let t15 = ne_ab([97, 99], 2);
+    if t15 != 1 { panic(105); };
 }
 

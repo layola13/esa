@@ -196,8 +196,10 @@ fn h(a: [i64; 1], a_len: i64, t: [[i64; 1]; 1], t_len: i64, t_lens: [i64; 1]) ->
 
 fn main() -> i32 {
     let t39 = f([1], 1, [[2]], 1, [1]);
+    let t40 = t39;
     println("false");
-    let t40 = h([1], 1, [[2]], 1, [1]);
+    let t41 = h([1], 1, [[2]], 1, [1]);
+    let t42 = t41;
     println("true");
     return 0;
 }

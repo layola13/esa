@@ -18,13 +18,17 @@ fn g(p0: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", g(1));
-    println("{}", g(2));
+    let t1 = g(1);
+    println("{}", t1);
+    let t2 = g(2);
+    println("{}", t2);
     return 0;
 }
 
 @test "bool_disp.esa main values"() {
-    if g(1) != 1 { panic(101); };
-    if g(2) != 2 { panic(102); };
+    let t3 = g(1);
+    if t3 != 1 { panic(101); };
+    let t4 = g(2);
+    if t4 != 2 { panic(102); };
 }
 

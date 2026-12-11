@@ -43,6 +43,7 @@ fn main() -> i32 {
     let t10 = bytes_from_str(&t9);
     let t11 = 2;
     let t12 = ik(MapOut_MapPair_Bytes_I64_2 { vals: [MapPair_Bytes_I64 { k: t7, v: t8 }, MapPair_Bytes_I64 { k: t10, v: t11 }], n: 2 });
+    let t13 = t12;
     println("true");
     return 0;
 }

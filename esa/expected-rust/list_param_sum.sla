@@ -17,13 +17,17 @@ fn sum_list(l: [i64; 3], l_len: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", sum_list([1, 2, 3], 3));
-    println("{}", sum_list([0, 0, 0], 0));
+    let t3 = sum_list([1, 2, 3], 3);
+    println("{}", t3);
+    let t4 = sum_list([0, 0, 0], 0);
+    println("{}", t4);
     return 0;
 }
 
 @test "list_param_sum.esa main values"() {
-    if sum_list([1, 2, 3], 3) != 6 { panic(101); };
-    if sum_list([0, 0, 0], 0) != 0 { panic(102); };
+    let t5 = sum_list([1, 2, 3], 3);
+    if t5 != 6 { panic(101); };
+    let t6 = sum_list([0, 0, 0], 0);
+    if t6 != 0 { panic(102); };
 }
 

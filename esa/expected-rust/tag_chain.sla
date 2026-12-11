@@ -37,24 +37,32 @@ fn tag(inp: TagIn) -> i64 {
 
 fn main() -> i32 {
     let t1 = div_safe(10, 2);
-    let t2 = 2;
-    if t1.ok { t2 = 1; };
-    println("{}", tag(TagIn { tag: t2, v: t1.v }));
-    let t3 = div_safe(10, 0);
-    let t4 = 2;
-    if t3.ok { t4 = 1; };
-    println("{}", tag(TagIn { tag: t4, v: t3.v }));
+    let t2 = t1;
+    let t3 = 2;
+    if t2.ok { t3 = 1; };
+    let t4 = tag(TagIn { tag: t3, v: t2.v });
+    println("{}", t4);
+    let t5 = div_safe(10, 0);
+    let t6 = t5;
+    let t7 = 2;
+    if t6.ok { t7 = 1; };
+    let t8 = tag(TagIn { tag: t7, v: t6.v });
+    println("{}", t8);
     return 0;
 }
 
 @test "tag_chain.esa main values"() {
-    let t5 = div_safe(10, 2);
-    let t6 = 2;
-    if t5.ok { t6 = 1; };
-    if tag(TagIn { tag: t6, v: t5.v }) != 5 { panic(101); };
-    let t7 = div_safe(10, 0);
-    let t8 = 2;
-    if t7.ok { t8 = 1; };
-    if tag(TagIn { tag: t8, v: t7.v }) != 0 { panic(102); };
+    let t9 = div_safe(10, 2);
+    let t10 = t9;
+    let t11 = 2;
+    if t10.ok { t11 = 1; };
+    let t12 = tag(TagIn { tag: t11, v: t10.v });
+    if t12 != 5 { panic(101); };
+    let t13 = div_safe(10, 0);
+    let t14 = t13;
+    let t15 = 2;
+    if t14.ok { t15 = 1; };
+    let t16 = tag(TagIn { tag: t15, v: t14.v });
+    if t16 != 0 { panic(102); };
 }
 

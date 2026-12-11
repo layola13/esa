@@ -35,24 +35,34 @@ fn classify(inp: ClassifyIn) -> ClassifyOut {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{deep,{}}", classify(ClassifyIn { tag: 1, x: 15, f1_f1_head: [3, 4, 0, 0], f1_f1_n: 2 }).v);
-    println("{shallow,{}}", classify(ClassifyIn { tag: 1, x: 5, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).v);
-    println("{one,{}}", classify(ClassifyIn { tag: 1, x: 7, f1_f1_head: [9, 0, 0, 0], f1_f1_n: 1 }).v);
-    println("{err,{}}", classify(ClassifyIn { tag: 2, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).v);
-    let t1 = classify(ClassifyIn { tag: 3, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    let t1 = classify(ClassifyIn { tag: 1, x: 15, f1_f1_head: [3, 4, 0, 0], f1_f1_n: 2 });
+    println("{deep,{}}", t1.v);
+    let t2 = classify(ClassifyIn { tag: 1, x: 5, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    println("{shallow,{}}", t2.v);
+    let t3 = classify(ClassifyIn { tag: 1, x: 7, f1_f1_head: [9, 0, 0, 0], f1_f1_n: 1 });
+    println("{one,{}}", t3.v);
+    let t4 = classify(ClassifyIn { tag: 2, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    println("{err,{}}", t4.v);
+    let t5 = classify(ClassifyIn { tag: 3, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    let t6 = t5;
     println("unknown");
     return 0;
 }
 
 @test "match_depth.esa main values"() {
-    if classify(ClassifyIn { tag: 1, x: 15, f1_f1_head: [3, 4, 0, 0], f1_f1_n: 2 }).tag != 1 { panic(101); };
-    if classify(ClassifyIn { tag: 1, x: 15, f1_f1_head: [3, 4, 0, 0], f1_f1_n: 2 }).v != 18 { panic(102); };
-    if classify(ClassifyIn { tag: 1, x: 5, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).tag != 2 { panic(103); };
-    if classify(ClassifyIn { tag: 1, x: 5, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).v != 5 { panic(104); };
-    if classify(ClassifyIn { tag: 1, x: 7, f1_f1_head: [9, 0, 0, 0], f1_f1_n: 1 }).tag != 3 { panic(105); };
-    if classify(ClassifyIn { tag: 1, x: 7, f1_f1_head: [9, 0, 0, 0], f1_f1_n: 1 }).v != 7 { panic(106); };
-    if classify(ClassifyIn { tag: 2, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).tag != 4 { panic(107); };
-    if classify(ClassifyIn { tag: 2, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).v != 0 { panic(108); };
-    if classify(ClassifyIn { tag: 3, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 }).tag != 5 { panic(109); };
+    let t7 = classify(ClassifyIn { tag: 1, x: 15, f1_f1_head: [3, 4, 0, 0], f1_f1_n: 2 });
+    if t7.tag != 1 { panic(101); };
+    if t7.v != 18 { panic(102); };
+    let t8 = classify(ClassifyIn { tag: 1, x: 5, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    if t8.tag != 2 { panic(103); };
+    if t8.v != 5 { panic(104); };
+    let t9 = classify(ClassifyIn { tag: 1, x: 7, f1_f1_head: [9, 0, 0, 0], f1_f1_n: 1 });
+    if t9.tag != 3 { panic(105); };
+    if t9.v != 7 { panic(106); };
+    let t10 = classify(ClassifyIn { tag: 2, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    if t10.tag != 4 { panic(107); };
+    if t10.v != 0 { panic(108); };
+    let t11 = classify(ClassifyIn { tag: 3, x: 0, f1_f1_head: [0, 0, 0, 0], f1_f1_n: 0 });
+    if t11.tag != 5 { panic(109); };
 }
 

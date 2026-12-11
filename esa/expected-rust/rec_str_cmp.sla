@@ -19,22 +19,24 @@ fn main() -> i32 {
     let t3 = Rec_person { f0: 1, f1: t2, f2: 0 };
     let t4 = format("Ann");
     let t5 = bytes_from_str(&t4);
+    let t6 = (bytes_eq(&t3.f1, &t5));
     println("true");
-    let t6 = format("Bob");
-    let t7 = bytes_from_str(&t6);
+    let t7 = format("Bob");
+    let t8 = bytes_from_str(&t7);
+    let t9 = (bytes_eq(&t3.f1, &t8));
     println("false");
     return 0;
 }
 
 @test "rec_str_cmp.esa main values"() {
-    let t8 = format("Ann");
-    let t9 = bytes_from_str(&t8);
-    let t10 = Rec_person { f0: 1, f1: t9, f2: 0 };
-    let t11 = format("Ann");
-    let t12 = bytes_from_str(&t11);
-    if (bytes_eq(&t10.f1, &t12)) != true { panic(101); };
-    let t13 = format("Bob");
+    let t10 = format("Ann");
+    let t11 = bytes_from_str(&t10);
+    let t12 = Rec_person { f0: 1, f1: t11, f2: 0 };
+    let t13 = format("Ann");
     let t14 = bytes_from_str(&t13);
-    if (bytes_eq(&t10.f1, &t14)) != false { panic(102); };
+    if (bytes_eq(&t12.f1, &t14)) != true { panic(101); };
+    let t15 = format("Bob");
+    let t16 = bytes_from_str(&t15);
+    if (bytes_eq(&t12.f1, &t16)) != false { panic(102); };
 }
 

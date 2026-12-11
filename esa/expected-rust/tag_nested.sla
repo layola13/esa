@@ -24,13 +24,17 @@ fn tag(inp: TagIn) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", tag(TagIn { tag: 1, f1_f0: 1, v: 5 }));
-    println("{}", tag(TagIn { tag: 2, f1_f0: 0, v: 0 }));
+    let t1 = tag(TagIn { tag: 1, f1_f0: 1, v: 5 });
+    println("{}", t1);
+    let t2 = tag(TagIn { tag: 2, f1_f0: 0, v: 0 });
+    println("{}", t2);
     return 0;
 }
 
 @test "tag_nested.esa main values"() {
-    if tag(TagIn { tag: 1, f1_f0: 1, v: 5 }) != 5 { panic(101); };
-    if tag(TagIn { tag: 2, f1_f0: 0, v: 0 }) != 0 { panic(102); };
+    let t3 = tag(TagIn { tag: 1, f1_f0: 1, v: 5 });
+    if t3 != 5 { panic(101); };
+    let t4 = tag(TagIn { tag: 2, f1_f0: 0, v: 0 });
+    if t4 != 0 { panic(102); };
 }
 

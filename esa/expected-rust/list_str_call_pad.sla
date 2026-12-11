@@ -15,17 +15,23 @@ fn f(s: [i64; 4], s_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = f([97, 98, 0, 0], 2);
+    let t2 = t1;
     println("no");
-    let t2 = f([97, 98, 99, 0], 3);
+    let t3 = f([97, 98, 99, 0], 3);
+    let t4 = t3;
     println("yes");
-    let t3 = f([97, 98, 99, 100], 4);
+    let t5 = f([97, 98, 99, 100], 4);
+    let t6 = t5;
     println("no");
     return 0;
 }
 
 @test "list_str_call_pad.esa main values"() {
-    if f([97, 98, 0, 0], 2) != 2 { panic(101); };
-    if f([97, 98, 99, 0], 3) != 1 { panic(102); };
-    if f([97, 98, 99, 100], 4) != 2 { panic(103); };
+    let t7 = f([97, 98, 0, 0], 2);
+    if t7 != 2 { panic(101); };
+    let t8 = f([97, 98, 99, 0], 3);
+    if t8 != 1 { panic(102); };
+    let t9 = f([97, 98, 99, 100], 4);
+    if t9 != 2 { panic(103); };
 }
 

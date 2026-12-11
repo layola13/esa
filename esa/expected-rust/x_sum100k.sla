@@ -14,11 +14,13 @@ fn sum_to(n: i64, acc: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", sum_to(100000, 0));
+    let t1 = sum_to(100000, 0);
+    println("{}", t1);
     return 0;
 }
 
 @test "x_sum100k.esa main values"() {
-    if sum_to(100000, 0) != 5000050000 { panic(101); };
+    let t2 = sum_to(100000, 0);
+    if t2 != 5000050000 { panic(101); };
 }
 

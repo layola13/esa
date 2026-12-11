@@ -17,11 +17,12 @@ fn convert_rec(p0: [i64; 7], i: i64, out: ConvertOut) -> ConvertOut {
     if i >= len(p0) {
         return out;
     };
-    if (c2f(p0[i]) > 70.0) {
-        out.vals[out.n] = c2f(p0[i]);
+    let t1 = c2f(p0[i]);
+    if (t1 > 70.0) {
+        out.vals[out.n] = t1;
         out.n = out.n + 1;
         return convert_rec(p0, i + 1, out);
-    } else if (!(c2f(p0[i]) > 70.0)) {
+    } else if (!(t1 > 70.0)) {
         return convert_rec(p0, i + 1, out);
     };
     return convert_rec(p0, i + 1, out);
@@ -30,8 +31,8 @@ fn convert_rec(p0: [i64; 7], i: i64, out: ConvertOut) -> ConvertOut {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    let t1 = convert_rec([0, 10, 20, 25, 30, 37, 100], 0, ConvertOut { vals: [0.0, 0.0, 0.0, 0.0], n: 0 });
-    println("[{},{},{},{}]", t1.vals[0], t1.vals[1], t1.vals[2], t1.vals[3]);
+    let t2 = convert_rec([0, 10, 20, 25, 30, 37, 100], 0, ConvertOut { vals: [0.0, 0.0, 0.0, 0.0], n: 0 });
+    println("[{},{},{},{}]", t2.vals[0], t2.vals[1], t2.vals[2], t2.vals[3]);
     return 0;
 }
 

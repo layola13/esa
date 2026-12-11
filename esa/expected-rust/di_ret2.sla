@@ -23,15 +23,16 @@ fn main() -> i32 {
     let t3 = k(true, 3, 3.0);
     println("{}", t3.i);
     let t4 = k(false, 0, 1.5);
+    let t5 = (((t4.is_int && (t4.i as f64) == 1.5) || (!t4.is_int && t4.i == 0 && t4.f == 1.5)));
     println("true");
     return 0;
 }
 
 @test "di_ret2.esa main values"() {
-    let t5 = k(false, 1, 0.0);
-    let t6 = k(true, 3, 3.0);
-    if t6.i != 3 { panic(101); };
-    let t7 = k(false, 0, 1.5);
-    if (((t7.is_int && (t7.i as f64) == 1.5) || (!t7.is_int && t7.i == 0 && t7.f == 1.5))) != true { panic(102); };
+    let t6 = k(false, 1, 0.0);
+    let t7 = k(true, 3, 3.0);
+    if t7.i != 3 { panic(101); };
+    let t8 = k(false, 0, 1.5);
+    if (((t8.is_int && (t8.i as f64) == 1.5) || (!t8.is_int && t8.i == 0 && t8.f == 1.5))) != true { panic(102); };
 }
 

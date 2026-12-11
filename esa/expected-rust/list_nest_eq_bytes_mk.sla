@@ -141,202 +141,204 @@ fn main() -> i32 {
         }
         t36 = t36 + 1;
     }
+    let t39 = (!t35);
     println("true");
-    let t39 = mk(t15.vals, t15.n);
     let t40 = mk(t15.vals, t15.n);
-    let t41 = true;
-    if (t41) {
-        t41 = (t39.n == t40.n);
+    let t41 = mk(t15.vals, t15.n);
+    let t42 = true;
+    if (t42) {
+        t42 = (t40.n == t41.n);
     };
-    let t42 = 0;
-    while t41 && t42 < t39.n {
-        if (t41) {
-            t41 = (t39.lens[t42] == t40.lens[t42]);
+    let t43 = 0;
+    while t42 && t43 < t40.n {
+        if (t42) {
+            t42 = (t40.lens[t43] == t41.lens[t43]);
         };
-        let t43 = 0;
-        while t41 && t43 < t39.lens[t42] {
-            if (t41) {
-                t41 = (t39.lens2[t42][t43] == t40.lens2[t42][t43]);
+        let t44 = 0;
+        while t42 && t44 < t40.lens[t43] {
+            if (t42) {
+                t42 = (t40.lens2[t43][t44] == t41.lens2[t43][t44]);
             };
-            let t44 = 0;
-            while t41 && t44 < t39.lens2[t42][t43] {
-                t41 = (bytes_eq(&t39.vals[t42][t43][t44], &t40.vals[t42][t43][t44]));
-                t44 = t44 + 1;
+            let t45 = 0;
+            while t42 && t45 < t40.lens2[t43][t44] {
+                t42 = (bytes_eq(&t40.vals[t43][t44][t45], &t41.vals[t43][t44][t45]));
+                t45 = t45 + 1;
             }
-            t43 = t43 + 1;
+            t44 = t44 + 1;
         }
-        t42 = t42 + 1;
+        t43 = t43 + 1;
     }
     println("true");
-    let t45 = mk(t15.vals, t15.n);
-    let t46 = mk(t20.vals, t20.n);
-    let t47 = true;
-    if (t47) {
-        t47 = (t45.n == t46.n);
+    let t46 = mk(t15.vals, t15.n);
+    let t47 = mk(t20.vals, t20.n);
+    let t48 = true;
+    if (t48) {
+        t48 = (t46.n == t47.n);
     };
-    let t48 = 0;
-    while t47 && t48 < t45.n {
-        if (t47) {
-            t47 = (t45.lens[t48] == t46.lens[t48]);
+    let t49 = 0;
+    while t48 && t49 < t46.n {
+        if (t48) {
+            t48 = (t46.lens[t49] == t47.lens[t49]);
         };
-        let t49 = 0;
-        while t47 && t49 < t45.lens[t48] {
-            if (t47) {
-                t47 = (t45.lens2[t48][t49] == t46.lens2[t48][t49]);
+        let t50 = 0;
+        while t48 && t50 < t46.lens[t49] {
+            if (t48) {
+                t48 = (t46.lens2[t49][t50] == t47.lens2[t49][t50]);
             };
-            let t50 = 0;
-            while t47 && t50 < t45.lens2[t48][t49] {
-                t47 = (bytes_eq(&t45.vals[t48][t49][t50], &t46.vals[t48][t49][t50]));
-                t50 = t50 + 1;
+            let t51 = 0;
+            while t48 && t51 < t46.lens2[t49][t50] {
+                t48 = (bytes_eq(&t46.vals[t49][t50][t51], &t47.vals[t49][t50][t51]));
+                t51 = t51 + 1;
             }
-            t49 = t49 + 1;
+            t50 = t50 + 1;
         }
-        t48 = t48 + 1;
+        t49 = t49 + 1;
     }
+    let t52 = (!t48);
     println("true");
     return 0;
 }
 
 @test "list_nest_eq_bytes_mk.esa main values"() {
-    let t51 = bytes_new();
-    let t52 = bytes_push(&t51, ([97][0] as u8));
     let t53 = bytes_new();
-    let t54 = bytes_push(&t53, ([98][0] as u8));
-    let t55 = mkl(t52, t54);
-    let t56 = bytes_new();
-    let t57 = bytes_push(&t56, ([97][0] as u8));
+    let t54 = bytes_push(&t53, ([97][0] as u8));
+    let t55 = bytes_new();
+    let t56 = bytes_push(&t55, ([98][0] as u8));
+    let t57 = mkl(t54, t56);
     let t58 = bytes_new();
-    let t59 = bytes_push(&t58, ([99][0] as u8));
-    let t60 = mkl(t57, t59);
-    let t61 = mk(t55.vals, t55.n);
-    let t62 = mk(t55.vals, t55.n);
-    let t63 = true;
-    if (t63) {
-        t63 = (t61.n == t62.n);
+    let t59 = bytes_push(&t58, ([97][0] as u8));
+    let t60 = bytes_new();
+    let t61 = bytes_push(&t60, ([99][0] as u8));
+    let t62 = mkl(t59, t61);
+    let t63 = mk(t57.vals, t57.n);
+    let t64 = mk(t57.vals, t57.n);
+    let t65 = true;
+    if (t65) {
+        t65 = (t63.n == t64.n);
     };
-    let t64 = 0;
-    while t63 && t64 < t61.n {
-        if (t63) {
-            t63 = (t61.lens[t64] == t62.lens[t64]);
+    let t66 = 0;
+    while t65 && t66 < t63.n {
+        if (t65) {
+            t65 = (t63.lens[t66] == t64.lens[t66]);
         };
-        let t65 = 0;
-        while t63 && t65 < t61.lens[t64] {
-            if (t63) {
-                t63 = (t61.lens2[t64][t65] == t62.lens2[t64][t65]);
+        let t67 = 0;
+        while t65 && t67 < t63.lens[t66] {
+            if (t65) {
+                t65 = (t63.lens2[t66][t67] == t64.lens2[t66][t67]);
             };
-            let t66 = 0;
-            while t63 && t66 < t61.lens2[t64][t65] {
-                t63 = (bytes_eq(&t61.vals[t64][t65][t66], &t62.vals[t64][t65][t66]));
-                t66 = t66 + 1;
+            let t68 = 0;
+            while t65 && t68 < t63.lens2[t66][t67] {
+                t65 = (bytes_eq(&t63.vals[t66][t67][t68], &t64.vals[t66][t67][t68]));
+                t68 = t68 + 1;
             }
-            t65 = t65 + 1;
+            t67 = t67 + 1;
         }
-        t64 = t64 + 1;
+        t66 = t66 + 1;
     }
-    if t63 != true { panic(101); };
-    let t67 = mk(t55.vals, t55.n);
-    let t68 = mk(t60.vals, t60.n);
-    let t69 = true;
-    if (t69) {
-        t69 = (t67.n == t68.n);
+    if t65 != true { panic(101); };
+    let t69 = mk(t57.vals, t57.n);
+    let t70 = mk(t62.vals, t62.n);
+    let t71 = true;
+    if (t71) {
+        t71 = (t69.n == t70.n);
     };
-    let t70 = 0;
-    while t69 && t70 < t67.n {
-        if (t69) {
-            t69 = (t67.lens[t70] == t68.lens[t70]);
+    let t72 = 0;
+    while t71 && t72 < t69.n {
+        if (t71) {
+            t71 = (t69.lens[t72] == t70.lens[t72]);
         };
-        let t71 = 0;
-        while t69 && t71 < t67.lens[t70] {
-            if (t69) {
-                t69 = (t67.lens2[t70][t71] == t68.lens2[t70][t71]);
+        let t73 = 0;
+        while t71 && t73 < t69.lens[t72] {
+            if (t71) {
+                t71 = (t69.lens2[t72][t73] == t70.lens2[t72][t73]);
             };
-            let t72 = 0;
-            while t69 && t72 < t67.lens2[t70][t71] {
-                t69 = (bytes_eq(&t67.vals[t70][t71][t72], &t68.vals[t70][t71][t72]));
-                t72 = t72 + 1;
+            let t74 = 0;
+            while t71 && t74 < t69.lens2[t72][t73] {
+                t71 = (bytes_eq(&t69.vals[t72][t73][t74], &t70.vals[t72][t73][t74]));
+                t74 = t74 + 1;
             }
-            t71 = t71 + 1;
+            t73 = t73 + 1;
         }
-        t70 = t70 + 1;
+        t72 = t72 + 1;
     }
-    if t69 != false { panic(102); };
-    let t73 = mk(t55.vals, t55.n);
-    let t74 = mk(t60.vals, t60.n);
-    let t75 = true;
-    if (t75) {
-        t75 = (t73.n == t74.n);
+    if t71 != false { panic(102); };
+    let t75 = mk(t57.vals, t57.n);
+    let t76 = mk(t62.vals, t62.n);
+    let t77 = true;
+    if (t77) {
+        t77 = (t75.n == t76.n);
     };
-    let t76 = 0;
-    while t75 && t76 < t73.n {
-        if (t75) {
-            t75 = (t73.lens[t76] == t74.lens[t76]);
+    let t78 = 0;
+    while t77 && t78 < t75.n {
+        if (t77) {
+            t77 = (t75.lens[t78] == t76.lens[t78]);
         };
-        let t77 = 0;
-        while t75 && t77 < t73.lens[t76] {
-            if (t75) {
-                t75 = (t73.lens2[t76][t77] == t74.lens2[t76][t77]);
+        let t79 = 0;
+        while t77 && t79 < t75.lens[t78] {
+            if (t77) {
+                t77 = (t75.lens2[t78][t79] == t76.lens2[t78][t79]);
             };
-            let t78 = 0;
-            while t75 && t78 < t73.lens2[t76][t77] {
-                t75 = (bytes_eq(&t73.vals[t76][t77][t78], &t74.vals[t76][t77][t78]));
-                t78 = t78 + 1;
+            let t80 = 0;
+            while t77 && t80 < t75.lens2[t78][t79] {
+                t77 = (bytes_eq(&t75.vals[t78][t79][t80], &t76.vals[t78][t79][t80]));
+                t80 = t80 + 1;
             }
-            t77 = t77 + 1;
+            t79 = t79 + 1;
         }
-        t76 = t76 + 1;
+        t78 = t78 + 1;
     }
-    if (!t75) != true { panic(103); };
-    let t79 = mk(t55.vals, t55.n);
-    let t80 = mk(t55.vals, t55.n);
-    let t81 = true;
-    if (t81) {
-        t81 = (t79.n == t80.n);
+    if (!t77) != true { panic(103); };
+    let t81 = mk(t57.vals, t57.n);
+    let t82 = mk(t57.vals, t57.n);
+    let t83 = true;
+    if (t83) {
+        t83 = (t81.n == t82.n);
     };
-    let t82 = 0;
-    while t81 && t82 < t79.n {
-        if (t81) {
-            t81 = (t79.lens[t82] == t80.lens[t82]);
+    let t84 = 0;
+    while t83 && t84 < t81.n {
+        if (t83) {
+            t83 = (t81.lens[t84] == t82.lens[t84]);
         };
-        let t83 = 0;
-        while t81 && t83 < t79.lens[t82] {
-            if (t81) {
-                t81 = (t79.lens2[t82][t83] == t80.lens2[t82][t83]);
+        let t85 = 0;
+        while t83 && t85 < t81.lens[t84] {
+            if (t83) {
+                t83 = (t81.lens2[t84][t85] == t82.lens2[t84][t85]);
             };
-            let t84 = 0;
-            while t81 && t84 < t79.lens2[t82][t83] {
-                t81 = (bytes_eq(&t79.vals[t82][t83][t84], &t80.vals[t82][t83][t84]));
-                t84 = t84 + 1;
+            let t86 = 0;
+            while t83 && t86 < t81.lens2[t84][t85] {
+                t83 = (bytes_eq(&t81.vals[t84][t85][t86], &t82.vals[t84][t85][t86]));
+                t86 = t86 + 1;
             }
-            t83 = t83 + 1;
+            t85 = t85 + 1;
         }
-        t82 = t82 + 1;
+        t84 = t84 + 1;
     }
-    if t81 != true { panic(104); };
-    let t85 = mk(t55.vals, t55.n);
-    let t86 = mk(t60.vals, t60.n);
-    let t87 = true;
-    if (t87) {
-        t87 = (t85.n == t86.n);
+    if t83 != true { panic(104); };
+    let t87 = mk(t57.vals, t57.n);
+    let t88 = mk(t62.vals, t62.n);
+    let t89 = true;
+    if (t89) {
+        t89 = (t87.n == t88.n);
     };
-    let t88 = 0;
-    while t87 && t88 < t85.n {
-        if (t87) {
-            t87 = (t85.lens[t88] == t86.lens[t88]);
+    let t90 = 0;
+    while t89 && t90 < t87.n {
+        if (t89) {
+            t89 = (t87.lens[t90] == t88.lens[t90]);
         };
-        let t89 = 0;
-        while t87 && t89 < t85.lens[t88] {
-            if (t87) {
-                t87 = (t85.lens2[t88][t89] == t86.lens2[t88][t89]);
+        let t91 = 0;
+        while t89 && t91 < t87.lens[t90] {
+            if (t89) {
+                t89 = (t87.lens2[t90][t91] == t88.lens2[t90][t91]);
             };
-            let t90 = 0;
-            while t87 && t90 < t85.lens2[t88][t89] {
-                t87 = (bytes_eq(&t85.vals[t88][t89][t90], &t86.vals[t88][t89][t90]));
-                t90 = t90 + 1;
+            let t92 = 0;
+            while t89 && t92 < t87.lens2[t90][t91] {
+                t89 = (bytes_eq(&t87.vals[t90][t91][t92], &t88.vals[t90][t91][t92]));
+                t92 = t92 + 1;
             }
-            t89 = t89 + 1;
+            t91 = t91 + 1;
         }
-        t88 = t88 + 1;
+        t90 = t90 + 1;
     }
-    if (!t87) != true { panic(105); };
+    if (!t89) != true { panic(105); };
 }
 

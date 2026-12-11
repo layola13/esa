@@ -125,14 +125,19 @@ fn h(x: [i64; 1], x_len: i64, y: [i64; 2], y_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t40 = f([1, 0], 1, [1, 0], 2);
+    let t41 = t40;
     println("false");
-    let t41 = f([1, 2], 2, [1, 2], 2);
+    let t42 = f([1, 2], 2, [1, 2], 2);
+    let t43 = t42;
     println("true");
-    let t42 = h([1], 1, [1, 0], 2);
+    let t44 = h([1], 1, [1, 0], 2);
+    let t45 = t44;
     println("true");
-    let t43 = g([1, 2], 2, [1, 2], 2);
+    let t46 = g([1, 2], 2, [1, 2], 2);
+    let t47 = t46;
     println("true");
-    let t44 = g([1, 0], 1, [1, 0], 2);
+    let t48 = g([1, 0], 1, [1, 0], 2);
+    let t49 = t48;
     println("false");
     return 0;
 }

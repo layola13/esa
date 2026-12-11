@@ -17,13 +17,17 @@ fn unwrap(x_tag: i64, x_v: i64) -> i64 {
 // prints are inlined at each io:format site (static).
 
 fn main() -> i32 {
-    println("{}", unwrap(1, 5));
-    println("{}", unwrap(2, 3));
+    let t1 = unwrap(1, 5);
+    println("{}", t1);
+    let t2 = unwrap(2, 3);
+    println("{}", t2);
     return 0;
 }
 
 @test "tuple_param.esa main values"() {
-    if unwrap(1, 5) != 5 { panic(101); };
-    if unwrap(2, 3) != 0 { panic(102); };
+    let t3 = unwrap(1, 5);
+    if t3 != 5 { panic(101); };
+    let t4 = unwrap(2, 3);
+    if t4 != 0 { panic(102); };
 }
 

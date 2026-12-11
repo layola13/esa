@@ -117,74 +117,76 @@ fn main() -> i32 {
     let t55 = bytes_push(&t54, ([99][0] as u8));
     let t56 = mk(t53, t55);
     let t57 = eq(t51.vals, t51.n, t56.vals, t56.n);
+    let t58 = t57;
     println("false");
     return 0;
 }
 
 @test "list_eq_bytes_rt.esa main values"() {
-    let t58 = bytes_new();
-    let t59 = bytes_push(&t58, ([97][0] as u8));
-    let t60 = bytes_new();
-    let t61 = bytes_push(&t60, ([98][0] as u8));
-    let t62 = mk(t59, t61);
-    let t63 = bytes_new();
-    let t64 = bytes_push(&t63, ([97][0] as u8));
-    let t65 = bytes_new();
-    let t66 = bytes_push(&t65, ([98][0] as u8));
-    let t67 = mk(t64, t66);
-    let t68 = (t62.n == t67.n);
-    let t69 = 0;
-    while t68 && t69 < t62.n {
-        t68 = (bytes_eq(&t62.vals[t69], &t67.vals[t69]));
-        t69 = t69 + 1;
+    let t59 = bytes_new();
+    let t60 = bytes_push(&t59, ([97][0] as u8));
+    let t61 = bytes_new();
+    let t62 = bytes_push(&t61, ([98][0] as u8));
+    let t63 = mk(t60, t62);
+    let t64 = bytes_new();
+    let t65 = bytes_push(&t64, ([97][0] as u8));
+    let t66 = bytes_new();
+    let t67 = bytes_push(&t66, ([98][0] as u8));
+    let t68 = mk(t65, t67);
+    let t69 = (t63.n == t68.n);
+    let t70 = 0;
+    while t69 && t70 < t63.n {
+        t69 = (bytes_eq(&t63.vals[t70], &t68.vals[t70]));
+        t70 = t70 + 1;
     }
-    if t68 != true { panic(101); };
-    let t70 = bytes_new();
-    let t71 = bytes_push(&t70, ([97][0] as u8));
-    let t72 = bytes_new();
-    let t73 = bytes_push(&t72, ([98][0] as u8));
-    let t74 = mk(t71, t73);
-    let t75 = bytes_new();
-    let t76 = bytes_push(&t75, ([97][0] as u8));
-    let t77 = bytes_new();
-    let t78 = bytes_push(&t77, ([99][0] as u8));
-    let t79 = mk(t76, t78);
-    let t80 = (t74.n == t79.n);
-    let t81 = 0;
-    while t80 && t81 < t74.n {
-        t80 = (bytes_eq(&t74.vals[t81], &t79.vals[t81]));
-        t81 = t81 + 1;
+    if t69 != true { panic(101); };
+    let t71 = bytes_new();
+    let t72 = bytes_push(&t71, ([97][0] as u8));
+    let t73 = bytes_new();
+    let t74 = bytes_push(&t73, ([98][0] as u8));
+    let t75 = mk(t72, t74);
+    let t76 = bytes_new();
+    let t77 = bytes_push(&t76, ([97][0] as u8));
+    let t78 = bytes_new();
+    let t79 = bytes_push(&t78, ([99][0] as u8));
+    let t80 = mk(t77, t79);
+    let t81 = (t75.n == t80.n);
+    let t82 = 0;
+    while t81 && t82 < t75.n {
+        t81 = (bytes_eq(&t75.vals[t82], &t80.vals[t82]));
+        t82 = t82 + 1;
     }
-    if t80 != false { panic(102); };
-    let t82 = bytes_new();
-    let t83 = bytes_push(&t82, ([97][0] as u8));
-    let t84 = one(t83);
-    let t85 = bytes_new();
-    let t86 = bytes_push(&t85, ([98][0] as u8));
-    let t87 = one(t86);
-    let t88 = bytes_new();
-    let t89 = bytes_push(&t88, ([97][0] as u8));
-    let t90 = bytes_new();
-    let t91 = bytes_push(&t90, ([98][0] as u8));
-    let t92 = mk(t89, t91);
-    let t93 = [bytes_push(&bytes_new(), 97), bytes_push(&bytes_new(), 98)];
-    let t94 = 2;
-    let t95 = (t94 == t92.n);
-    let t96 = 0;
-    while t95 && t96 < t94 {
-        t95 = (bytes_eq(&t93[t96], &t92.vals[t96]));
-        t96 = t96 + 1;
+    if t81 != false { panic(102); };
+    let t83 = bytes_new();
+    let t84 = bytes_push(&t83, ([97][0] as u8));
+    let t85 = one(t84);
+    let t86 = bytes_new();
+    let t87 = bytes_push(&t86, ([98][0] as u8));
+    let t88 = one(t87);
+    let t89 = bytes_new();
+    let t90 = bytes_push(&t89, ([97][0] as u8));
+    let t91 = bytes_new();
+    let t92 = bytes_push(&t91, ([98][0] as u8));
+    let t93 = mk(t90, t92);
+    let t94 = [bytes_push(&bytes_new(), 97), bytes_push(&bytes_new(), 98)];
+    let t95 = 2;
+    let t96 = (t95 == t93.n);
+    let t97 = 0;
+    while t96 && t97 < t95 {
+        t96 = (bytes_eq(&t94[t97], &t93.vals[t97]));
+        t97 = t97 + 1;
     }
-    if t95 != true { panic(103); };
-    let t97 = bytes_new();
-    let t98 = bytes_push(&t97, ([97][0] as u8));
-    let t99 = bytes_new();
-    let t100 = bytes_push(&t99, ([98][0] as u8));
-    let t101 = mk(t98, t100);
-    let t102 = bytes_new();
-    let t103 = bytes_push(&t102, ([97][0] as u8));
-    let t104 = bytes_new();
-    let t105 = bytes_push(&t104, ([99][0] as u8));
-    let t106 = mk(t103, t105);
+    if t96 != true { panic(103); };
+    let t98 = bytes_new();
+    let t99 = bytes_push(&t98, ([97][0] as u8));
+    let t100 = bytes_new();
+    let t101 = bytes_push(&t100, ([98][0] as u8));
+    let t102 = mk(t99, t101);
+    let t103 = bytes_new();
+    let t104 = bytes_push(&t103, ([97][0] as u8));
+    let t105 = bytes_new();
+    let t106 = bytes_push(&t105, ([99][0] as u8));
+    let t107 = mk(t104, t106);
+    let t108 = eq(t102.vals, t102.n, t107.vals, t107.n);
 }
 

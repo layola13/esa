@@ -18,21 +18,29 @@ fn cmp(a: [i64; 2], a_len: i64, b: [i64; 1], b_len: i64) -> i64 {
 
 fn main() -> i32 {
     let t1 = cmp([97, 0], 1, [98], 1);
+    let t2 = t1;
     println("lt");
-    let t2 = cmp([98, 0], 1, [97], 1);
+    let t3 = cmp([98, 0], 1, [97], 1);
+    let t4 = t3;
     println("gt");
-    let t3 = cmp([97, 0], 1, [97], 1);
+    let t5 = cmp([97, 0], 1, [97], 1);
+    let t6 = t5;
     println("eq");
-    let t4 = cmp([97, 98], 2, [97], 1);
+    let t7 = cmp([97, 98], 2, [97], 1);
+    let t8 = t7;
     println("gt");
     return 0;
 }
 
 @test "list_guard_varvar_ord.esa main values"() {
-    if cmp([97, 0], 1, [98], 1) != 1 { panic(101); };
-    if cmp([98, 0], 1, [97], 1) != 3 { panic(102); };
-    if cmp([97, 0], 1, [97], 1) != 2 { panic(103); };
-    if cmp([97, 98], 2, [97], 1) != 3 { panic(104); };
+    let t9 = cmp([97, 0], 1, [98], 1);
+    if t9 != 1 { panic(101); };
+    let t10 = cmp([98, 0], 1, [97], 1);
+    if t10 != 3 { panic(102); };
+    let t11 = cmp([97, 0], 1, [97], 1);
+    if t11 != 2 { panic(103); };
+    let t12 = cmp([97, 98], 2, [97], 1);
+    if t12 != 3 { panic(104); };
 }
 
 fn __erlsa_guard_str_ord_0(a: [i64; 2], an: i64, b: [i64; 1], bn: i64) -> i64 {
