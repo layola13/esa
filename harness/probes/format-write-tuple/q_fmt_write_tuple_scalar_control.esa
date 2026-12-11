@@ -1,0 +1,4 @@
+-module(q_fmt_write_tuple_scalar_control).
+-export([main/0]).
+main() ->
+    io:format("~w ~p~n", [{ok, 7, {false, 0}}, {ok, 7, {false, 0}}]).

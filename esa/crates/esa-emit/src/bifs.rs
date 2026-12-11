@@ -54,7 +54,7 @@ pub(crate) fn value_to_node(v: &Value) -> Option<Node> {
                 tail: None,
             })
         }
-        Value::Bytes(_) => None,
+        Value::Bytes(_) | Value::Map(_) => None,
         Value::Fun(_, _, _) => None,
     }
 }

@@ -491,7 +491,16 @@ impl Translator {
                 static_v,
             ));
         }
-        let code = format!("{}({})", name, sla_args.join(", "));
+        let mut code = format!("{}({})", name, sla_args.join(", "));
+        if self.eager_value_calls && matches!(info.kind.as_str(), "scalar" | "struct")
+            && matches!(&ret, Some(Ty::I64 | Ty::F64 | Ty::Bool | Ty::Atom | Ty::Struct(_) | Ty::Res))
+        {
+            // Arguments are being lowered in source order. Complete the
+            // call here, before later argument preludes and before an
+            // outer println can begin streaming its format chunks.
+            // A result projected into multiple fields is also evaluated once.
+            code = self.materialize(&code, w);
+        }
         Ok(Val::new(Code::Str(code), ret.unwrap_or(Ty::Unknown), static_v))
     }
 

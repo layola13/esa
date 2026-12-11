@@ -1,0 +1,6 @@
+-module(q_rebind_signed_zero).
+-export([main/0]).
+main() ->
+    Z = 0.0,
+    Z = -0.0,
+    io:format("continued ~p~n", [Z]).

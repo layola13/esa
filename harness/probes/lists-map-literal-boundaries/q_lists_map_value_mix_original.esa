@@ -1,0 +1,9 @@
+-module(q_lists_map_value_mix_original).
+-export([main/0]).
+%% G12 cross extension (C3/L9): map fun body return type depends on
+%% the element value (describe/1: int for X < 10, float otherwise).
+%% Native: [1,20.0,3]. Expected: esa refuses 4012 at emit time.
+describe(X) when X < 10 -> X;
+describe(X) -> X * 1.0.
+main() ->
+    io:format("~p~n", [lists:map(fun(X) -> describe(X) end, [1, 20, 3])]).

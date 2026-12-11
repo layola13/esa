@@ -1,0 +1,13 @@
+-module(q_fmt_charlist_write_effects).
+-export([main/0]).
+first() ->
+    io:format("first~n", []),
+    "ab".
+second() ->
+    io:format("second~n", []),
+    "cd".
+mark(N) ->
+    io:format("item(~p)~n", [N]),
+    N.
+main() ->
+    io:format("outer ~w ~p ~s ~w~n", [first(), second(), [mark(69)], [mark(70), mark(71)]]).

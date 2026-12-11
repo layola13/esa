@@ -1,0 +1,5 @@
+-module(q_fmt_write_controls).
+-export([main/0]).
+main() ->
+    E = "",
+    io:format("~w ~w ~w~n", [7, E, [1, 2]]).

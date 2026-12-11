@@ -6,6 +6,176 @@ use esa_ast::value::{ type_of_value };
 use esa_ast::{ BinSize, Code, Node, Refusal, Ty, Val, Value };
 
 impl Translator {
+    /// Complete an ordinary expression match (not a clause-head test).
+    /// Integer literals require exact integer equality; evaluating the
+    /// RHS, performing the check, and returning that same value are
+    /// separate steps. Do not trust the trace's `statik` as proof.
+    ///
+    /// An already-bound scalar variable is an equality pattern, not a
+    /// new binding. Compound and clause-head patterns still use their
+    /// existing paths.
+    pub(crate) fn match_value(
+        &mut self,
+        pat: &Node,
+        mut val: Val,
+        env: &mut VEnv,
+        w: &mut Writer,
+        atoms: Option<&[(String, i64)]>,
+    ) -> Result<Val, Refusal> {
+        if let Node::Var(name) = pat {
+            if name != "_" {
+                if let Some(bound) = env.get(name) {
+                    return self.check_repeated_scalar(bound, val, w);
+                }
+            }
+        }
+        let Node::Int(want) = pat else {
+            self.bind_pattern(pat, &val, env, w, atoms)?;
+            return Ok(val);
+        };
+        let Code::Str(code) = &val.code else {
+            return Err(Refusal::new(
+                "4012",
+                "integer literal match RHS is not a supported scalar".to_string(),
+            ));
+        };
+        match val.ty {
+            Ty::I64 => {
+                if let Ok(actual) = code.parse::<i64>() {
+                    if actual != *want {
+                        w.w(&format!("panic({}); // badmatch", self.panic()));
+                    }
+                } else {
+                    let once = self.tmp();
+                    w.w(&format!("let {} = {};", once, code));
+                    w.w(&format!(
+                        "if {} != {} {{ panic({}); }}; // badmatch",
+                        once,
+                        want,
+                        self.panic()
+                    ));
+                    val.code = Code::Str(once);
+                }
+            }
+            // Integers never match non-integer scalar terms, regardless
+            // of a numeric conversion (or a shared atom-code storage type).
+            Ty::F64 | Ty::Bool | Ty::Atom => {
+                let once = self.tmp();
+                w.w(&format!("let {} = {};", once, code));
+                w.w(&format!("panic({}); // badmatch", self.panic()));
+                val.code = Code::Str(once);
+            }
+            _ => {
+                return Err(Refusal::new(
+                    "4012",
+                    "integer literal match RHS is not a supported scalar".to_string(),
+                ));
+            }
+        }
+        Ok(val)
+    }
+
+    /// Check a repeated plain binding without updating the environment.
+    /// The old value must be a stable scalar: replaying an inline call
+    /// from an earlier binding could duplicate effects. Until ordinary
+    /// binding materializes every such value, refuse that shape loudly.
+    fn check_repeated_scalar(
+        &mut self,
+        bound: &Val,
+        mut rhs: Val,
+        w: &mut Writer,
+    ) -> Result<Val, Refusal> {
+        let unsupported = || {
+            Refusal::new("4012", "repeated match requires stable scalar bindings".to_string())
+        };
+        let scalar = |t: &Ty| matches!(t, Ty::I64 | Ty::F64 | Ty::Bool | Ty::Atom);
+        let (Code::Str(old), Code::Str(new)) = (&bound.code, &rhs.code) else {
+            return Err(unsupported());
+        };
+        if !scalar(&bound.ty) || !scalar(&rhs.ty) {
+            return Err(unsupported());
+        }
+        let float_literal = |code: &str| {
+            code.strip_prefix('(').and_then(|s| s.strip_suffix(')'))
+                .unwrap_or(code).parse::<f64>().ok().filter(|v| v.is_finite())
+        };
+        let literal = |code: &str, ty: &Ty| match ty {
+            Ty::I64 | Ty::Atom => code.parse::<i64>().is_ok(),
+            Ty::F64 => float_literal(code).is_some(),
+            Ty::Bool => matches!(code, "true" | "false"),
+            _ => false,
+        };
+        if !crate::is_simple_path(old) && !literal(old, &bound.ty) {
+            return Err(unsupported());
+        }
+        if matches!((&bound.ty, &rhs.ty), (Ty::Atom, Ty::Bool) | (Ty::Bool, Ty::Atom)) {
+            // A bool is an Erlang atom, but not with the same SLA
+            // representation. Do not compare their raw storage.
+            return Err(Refusal::new(
+                "4012", "repeated match across atom/boolean layouts".to_string(),
+            ));
+        }
+        let float_pair = bound.ty == Ty::F64 && rhs.ty == Ty::F64;
+        let (old_float, new_float) = if float_pair {
+            (float_literal(old), float_literal(new))
+        } else {
+            (None, None)
+        };
+        let float_equal = old_float.zip(new_float)
+            .map(|(a, b)| a.to_bits() == b.to_bits());
+        let once = if literal(new, &rhs.ty) {
+            new.clone()
+        } else {
+            self.materialize(new, w)
+        };
+        if bound.ty != rhs.ty || float_equal == Some(false) {
+            w.w(&format!("panic({}); // badmatch", self.panic()));
+        } else if float_equal.is_none() && old != &once {
+            let can_both_be_zero = float_pair
+                && ![old_float, new_float].into_iter().flatten().any(|value| value != 0.0);
+            if can_both_be_zero {
+                self.check_float_with_signed_zero(old, &once, w)?;
+            } else {
+                w.w(&format!(
+                    "if {} != {} {{ panic({}); }}; // badmatch", old, once, self.panic()
+                ));
+            }
+        }
+        rhs.code = Code::Str(once);
+        Ok(rhs)
+    }
+
+    fn check_float_with_signed_zero(
+        &mut self,
+        old: &str,
+        once: &str,
+        w: &mut Writer,
+    ) -> Result<(), Refusal> {
+        // The imported pure f64 contract can be shadowed by a source
+        // function in SLA. Never let a match invoke user code by mistake.
+        if self.module.funcs.iter().any(|((name, _), _)| name == "sa_math_atan2") {
+            return Err(Refusal::new(
+                "4012", "source function sa_math_atan2 conflicts with exact float match".to_string(),
+            ));
+        }
+        self.needs_float_match_math = true;
+        let panic = self.panic();
+        w.open(&format!("if {} != {}", old, once));
+        w.w(&format!("panic({}); // badmatch", panic));
+        w.else_if(&format!("{} == 0.0", old));
+        // For finite f64 terms, only equal numerical zeros can have
+        // different bits. OTP 27+ exact matching observes their signs.
+        // The existing typed atan2 contract maps ±0 at x = -1 to ±pi,
+        // where numeric inequality can distinguish them. SLA 'as' is
+        // a numerical conversion, not a bit cast.
+        w.w(&format!(
+            "if sa_math_atan2({}, -1.0) != sa_math_atan2({}, -1.0) {{ panic({}); }}; // badmatch",
+            old, once, panic,
+        ));
+        w.close();
+        Ok(())
+    }
+
     pub fn bind_pattern(
         &mut self,
         pat: &Node,
@@ -53,7 +223,7 @@ impl Translator {
                 Ok(())
             }
             Node::List { items, tail } => {
-                if !matches!(val.ty, Ty::List(_, _)) {
+                if !matches!(val.ty, Ty::List(_, _)) || matches!(val.statik, Some(Value::Bytes(_))) {
                     return Err(Refusal::new(
                         "4012",
                         "list pattern on non-list value".to_string(),

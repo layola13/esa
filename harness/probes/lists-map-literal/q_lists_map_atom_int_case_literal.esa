@@ -1,0 +1,18 @@
+-module(q_lists_map_atom_int_case_literal).
+-export([main/0]).
+choose(X) ->
+    case X of
+        2 -> two;
+        _ -> X
+    end.
+main() ->
+    R = lists:map(fun choose/1, [1, 2, 3]),
+    io:format("~p~n", [R]),
+    case R > [1, 1, 3] of
+        true -> io:format("atom-higher~n", []);
+        false -> io:format("wrong-type~n", [])
+    end,
+    case R < [1, 1, 3] of
+        true -> io:format("wrong-order~n", []);
+        false -> io:format("not-less~n", [])
+    end.

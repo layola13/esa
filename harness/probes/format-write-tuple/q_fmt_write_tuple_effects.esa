@@ -1,0 +1,10 @@
+-module(q_fmt_write_tuple_effects).
+-export([main/0]).
+word() ->
+    io:format("word~n", []),
+    "ab".
+mark(N) ->
+    io:format("mark(~p)~n", [N]),
+    N.
+main() ->
+    io:format("outer: ~w ~p~n", [{word(), {[mark(67), mark(68)], 7}}, mark(3)]).

@@ -60,7 +60,7 @@ impl Translator {
             Err(_) => return Ok(()),
         };
         let atoms = info.atom_codes.clone();
-        let v = self.lower_expr(node, env, w, Some(&atoms), None)?;
+        let v = self.with_eager_value_calls(|tr| tr.lower_expr(node, env, w, Some(&atoms), None))?;
         self.assert_value(&v, &sv, node, w, counter)
     }
 
@@ -280,7 +280,10 @@ impl Translator {
                 }
                 Ok(())
             }
-            Value::List(items) => {
+            Value::List(items) | Value::Map(items) => {
+                if matches!(sv, Value::Map(_)) && !self.is_map_out_ty(&v.ty) {
+                    return Err(Refusal::new("4012", "map assertion without MapOut layout".to_string()));
+                }
                 if let Ty::Struct(_) = v.ty {
                     *counter += 1;
                     w.w(&format!(

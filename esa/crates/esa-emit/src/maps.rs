@@ -614,7 +614,7 @@ impl Translator {
         _info: &esa_ast::FnInfo,
     ) -> Result<(String, Vec<String>), Refusal> {
         let pairs = match static_v {
-            Value::List(items) => items.clone(),
+            Value::Map(items) => items.clone(),
             _ => {
                 return Err(Refusal::new(
                     "4012",
@@ -658,7 +658,7 @@ impl Translator {
             let ks = render_erlang(k)?;
             let vs = if self.is_map_out_ty(&vty) {
                 let nested_pairs = match val {
-                    Value::List(items) => items.clone(),
+                    Value::Map(items) => items.clone(),
                     _ => {
                         return Err(Refusal::new(
                             "4012",

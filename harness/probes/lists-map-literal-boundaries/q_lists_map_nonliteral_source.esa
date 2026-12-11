@@ -1,0 +1,11 @@
+-module(q_lists_map_nonliteral_source).
+-export([main/0]).
+choose(X) ->
+    case X of
+        2 -> two;
+        _ -> X
+    end.
+main() ->
+    L = [1, 2, 3],
+    R = lists:map(fun choose/1, L),
+    io:format("~p~n", [R]).

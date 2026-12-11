@@ -1,0 +1,10 @@
+-module(q_fmt_atom_call).
+-export([main/0]).
+mark(N) ->
+    io:format("number(~p)~n", [N]),
+    N.
+announce() ->
+    io:format("atom~n", []),
+    blue.
+main() ->
+    io:format("value: ~p ~p~n", [mark(3), announce()]).

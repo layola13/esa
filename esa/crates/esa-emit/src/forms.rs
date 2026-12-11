@@ -16,14 +16,20 @@ impl Translator {
     ) -> Result<Val, Refusal> {
         if let Ok(raw) = self.ev.ev(node, &mut Env::new()) {
             if let Value::Bytes(bs) = raw {
-                let arr = format!(
-                    "[{}]",
-                    bs.iter().map(|b| b.to_string()).collect::<Vec<_>>().join(", ")
-                );
+                let arr = if bs.is_empty() {
+                    "[0; 0]".to_string()
+                } else {
+                    format!(
+                        "[{}]",
+                        bs.iter().map(|b| b.to_string()).collect::<Vec<_>>().join(", ")
+                    )
+                };
+                // The Pair describes a reusable array layout, not an Erlang
+                // list. Preserve the source term tag through ordinary binding.
                 return Ok(Val::new(
                     Code::Pair(arr, bs.len().to_string()),
                     Ty::List(Box::new(Ty::I64), bs.len()),
-                    Some(Value::List(bs.iter().map(|b| Value::Int(*b as i64)).collect())),
+                    Some(Value::Bytes(bs)),
                 ));
             }
         }

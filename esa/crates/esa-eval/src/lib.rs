@@ -1,7 +1,7 @@
 //! Constant evaluator helpers: ev_match / ev_match_bin and the
 //! main-print evaluation (mirrors Python evaluator helpers).
 use esa_ast::{BinSize, Node, Refusal, Value};
-use esa_ast::value::{atom, ev_eq, is_true, Env};
+use esa_ast::value::{atom, ev_eq, ev_exact, is_true, Env};
 
 pub mod eval;
 mod eval_call;
@@ -20,7 +20,7 @@ pub fn ev_match(pat: &Node, val: &Value, env: &Env) -> Result<Option<Env>, Refus
                 return Ok(Some(Env::new()));
             }
             if let Some(bound) = env.get(name) {
-                return Ok(if ev_eq(bound, val) { Some(Env::new()) } else { None });
+                return Ok(if ev_exact(bound, val) { Some(Env::new()) } else { None });
             }
             let mut out = Env::new();
             out.insert(name.clone(), val.clone());

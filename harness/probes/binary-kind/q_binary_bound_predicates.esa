@@ -1,0 +1,11 @@
+-module(q_binary_bound_predicates).
+-export([main/0]).
+main() ->
+    B = <<"ab">>,
+    Alias = B,
+    S = "ab",
+    BL = case is_binary(Alias) of true -> 1; false -> 0 end,
+    LL = case is_list(Alias) of true -> 1; false -> 0 end,
+    BT = case is_binary(S) of true -> 1; false -> 0 end,
+    LT = case is_list(S) of true -> 1; false -> 0 end,
+    io:format("~p ~p ~p ~p~n", [BL, LL, BT, LT]).

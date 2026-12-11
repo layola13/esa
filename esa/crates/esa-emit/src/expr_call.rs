@@ -5,8 +5,26 @@
 
 use crate::expr::VEnv;
 use crate::{ Translator, Writer };
-use esa_ast::{ Code, FnKey, Node, Refusal, Ty, Val, Value };
+use esa_ast::{ BinSize, Code, FnKey, Node, Refusal, Ty, Val, Value };
 use std::collections::HashMap;
+
+/// Literal terms (including the parser's desugared map literal) can
+/// be classified without materializing their layout. Other operands
+/// may have effects or fail, and must be lowered normally.
+fn is_literal_term(node: &Node) -> bool {
+    match node {
+        Node::Int(_) | Node::Float(_) | Node::Atom(_) | Node::Str(_) | Node::BinStr(_) => true,
+        Node::Tuple(items) | Node::List { items, tail: None } | Node::Bin { segs: items } => {
+            items.iter().all(is_literal_term)
+        }
+        Node::BinSeg { e, size: BinSize::None | BinSize::Lit(_), .. } => is_literal_term(e),
+        // A fun body is not evaluated by constructing the function term.
+        Node::Fun { .. } | Node::FunRef { .. } => true,
+        Node::Call { module, name, args } if module.as_deref() == Some("maps")
+            && name == "from_list" && args.len() == 1 => is_literal_term(&args[0]),
+        _ => false,
+    }
+}
 
 impl Translator {
     pub(crate) fn lower_call(
@@ -84,7 +102,14 @@ impl Translator {
             return self.lower_length_value(v, w);
         }
         if name == "byte_size" {
+            if args.len() != 1 {
+                return Err(Refusal::new("4012", "byte_size/1 takes exactly one argument".to_string()));
+            }
             let v = self.lower_expr(&args[0], env, w, atoms, None)?;
+            if let (Code::Pair(_, _), Some(Value::Bytes(bytes))) = (&v.code, &v.statik) {
+                let n = bytes.len() as i64;
+                return Ok(Val::new(Code::Str(n.to_string()), Ty::I64, Some(Value::Int(n))));
+            }
             if v.ty == Ty::Bytes {
                 return Ok(Val::new(
                     Code::Str(format!("bytes_len(&{})", v.code.as_str())),
@@ -105,7 +130,10 @@ impl Translator {
             ));
         }
         if name == "binary_to_list" {
-            let v = self.lower_expr(&args[0], env, w, atoms, None)?;
+            if args.len() != 1 {
+                return Err(Refusal::new("4012", "binary_to_list/1 takes exactly one argument".to_string()));
+            }
+            let mut v = self.lower_expr(&args[0], env, w, atoms, None)?;
             if let Ty::ByteSlice(_, len_opt) = v.ty {
                 let (arr, off, ln) = match &v.code {
                     Code::Slice(a, o, l) => (a.clone(), o.clone(), l.clone()),
@@ -123,12 +151,13 @@ impl Translator {
                     v.statik.clone(),
                 ));
             }
-            if matches!(v.ty, Ty::List(_, _)) {
+            if let (Code::Pair(_, _), Some(Value::Bytes(bytes))) = (&v.code, &v.statik) {
+                v.statik = Some(Value::List(bytes.iter().map(|&b| Value::Int(b as i64)).collect()));
                 return Ok(v);
             }
             return Err(Refusal::new(
                 "4012",
-                "binary_to_list/1 on unsupported value".to_string(),
+                "binary_to_list/1 needs a supported binary value".to_string(),
             ));
         }
         // G14 (C7): the five guard predicates in guard_type_pred
@@ -166,13 +195,34 @@ impl Translator {
                     format!("{}/1 takes exactly one argument", name),
                 ));
             }
-            let r = self.guard_type_pred(name, &args[0], env, &HashMap::new())?;
-            let (code, statik) = if r == "true" {
-                ("true".to_string(), Some(Value::Atom("true".to_string())))
+            let arg = &args[0];
+            let r = if name == "is_map" && !matches!(arg, Node::Var(_)) && !is_literal_term(arg) {
+                let v = self.lower_expr(arg, env, w, atoms, None)?;
+                // A scalar call may still be represented as an inline
+                // expression. Evaluate it before folding the type check.
+                match &v.code {
+                    Code::Str(s) => { self.materialize(s, w); }
+                    Code::Pair(a, n) => { self.materialize(a, w); self.materialize(n, w); }
+                    Code::Slice(a, off, n) => {
+                        self.materialize(a, w); self.materialize(off, w); self.materialize(n, w);
+                    }
+                }
+                if matches!(v.ty, Ty::Union(..)) {
+                    self.union_type_pred(name, &v)?
+                } else if v.ty == Ty::Unknown {
+                    return Err(Refusal::new("4011", "is_map/1 on an unknown type".to_string()));
+                } else {
+                    self.is_map_out_ty(&v.ty).to_string()
+                }
             } else {
-                ("false".to_string(), Some(Value::Atom("false".to_string())))
+                // During ordered value lowering, a predicate folded
+                // from the known argument still evaluates its source calls.
+                self.evaluate_folded_calls(arg, env, w, atoms)?;
+                self.guard_type_pred(name, arg, env, &HashMap::new())?
             };
-            return Ok(Val::new(Code::Str(code), Ty::Bool, statik));
+            let statik = matches!(r.as_str(), "true" | "false")
+                .then(|| Value::Atom(r.clone()));
+            return Ok(Val::new(Code::Str(r), Ty::Bool, statik));
         }
         if name == "self" {
             return Err(Refusal::new(

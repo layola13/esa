@@ -457,8 +457,8 @@ impl Evaluator {
                             || matches!(&r, Value::Bytes(_))
                             || matches!(&l, Value::Atom(_))
                             || matches!(&r, Value::Atom(_))
-                            || matches!(&l, Value::List(_))
-                            || matches!(&r, Value::List(_))
+                            || matches!(&l, Value::List(_) | Value::Map(_))
+                            || matches!(&r, Value::List(_) | Value::Map(_))
                         {
                             let ord = term_cmp(&l, &r);
                             match op.as_str() {

@@ -227,9 +227,9 @@ impl Translator {
                 ));
             }
             if all_map {
-                if let Some(Ty::List(_, _)) = ret.clone() {
+                if let Some(Ty::Map(..)) = ret.clone() {
                     if let Some(Ty::Struct(mapout)) =
-                        self.map_out_from_list_ty(&ret.clone().unwrap())?
+                        self.map_out_from_trace(&ret.clone().unwrap())?
                     {
                         let info = self.fn_info_mut(key);
                         info.out_struct = Some(mapout.clone());
@@ -270,7 +270,7 @@ impl Translator {
                 // G26 (A): a list of char lists (strings) returned
                 // by maps:keys/1 or maps:values/1 on a RUNTIME map
                 // is stored as Bytes by the pair-struct layer
-                // (map_out_from_list_ty maps List(I64) keys/values
+                // (map_out_from_trace maps List(I64) keys/values
                 // to Bytes), while the tracer types it List(I64).
                 // The out-struct must use Bytes, or the return
                 // refuses 4011 against the emitter's List(Bytes).

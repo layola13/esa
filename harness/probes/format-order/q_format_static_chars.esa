@@ -1,0 +1,10 @@
+-module(q_format_static_chars).
+-export([main/0]).
+label(C) ->
+    io:format("char ~p~n", [C]),
+    C.
+text() ->
+    io:format("text~n", []),
+    "done".
+main() ->
+    io:format("~s | ~p | ~s~n", [[label(65), label(66)], [label(67)], text()]).

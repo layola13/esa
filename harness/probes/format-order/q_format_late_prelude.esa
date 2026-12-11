@@ -1,0 +1,10 @@
+-module(q_format_late_prelude).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+items(N) ->
+    io:format("list(~p)~n", [N]),
+    [N, N + 1].
+main() ->
+    io:format("values: ~p ~p~n", [mark(2), items(5)]).

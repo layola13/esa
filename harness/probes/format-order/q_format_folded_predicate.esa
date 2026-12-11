@@ -1,0 +1,7 @@
+-module(q_format_folded_predicate).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+main() ->
+    io:format("type: ~p ~p~n", [is_integer(mark(1)), mark(2)]).

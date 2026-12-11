@@ -1,9 +1,6 @@
-# Known rc-divergent census pairs under the FULL-COMPARISON rule
-# (muse #43748 ruling 1; G54 exam plan section 1.1). The accept gate
-# fails on any silent-accept / both-fail-divergent pair NOT listed here.
-# Format: <probe> <class> <defect/ruling>
-# Classes: silent-accept (exactly one side rc=0),
-#          both-fail-divergent (both rc!=0, rc differs).
-q_dual_slice silent-accept DEF-ESA-DUAL-SLICE-BADMATCH muse-#43748-ruling-1 (BEAM badmatch rc=1, sa accepts as ByteSlice, exe rc=0)
-q_dual_arith_atom both-fail-divergent pre-existing (BEAM badarith rc=1, exe PANIC 501 rc=117)
-q_dual_orelse both-fail-divergent pre-existing (BEAM badarith rc=1, exe PANIC 503 rc=119; muse-#43748-ruling-6)
+# Legacy runtime divergences; these never count as a match.
+# Format: <probe> <class> <BEAM exit> <EXE exit> <defect/ruling>
+# Any different exit pair or class, missing stage, timeout or signal fails.
+q_dual_slice candidate_accepts_failure 1 0 DEF-ESA-DUAL-SLICE-BADMATCH (muse #43748 ruling 1)
+q_dual_arith_atom both_fail_divergent 1 117 pre-existing badarith versus PANIC 501
+q_dual_orelse both_fail_divergent 1 119 pre-existing badarith versus PANIC 503 (muse #43748 ruling 6)

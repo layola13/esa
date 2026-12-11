@@ -1,0 +1,8 @@
+-module(q_fmt_write_bound_tuple_effect_rhs).
+-export([main/0]).
+word() ->
+    io:format("word~n", []),
+    "ab".
+main() ->
+    T = {wrap, word()},
+    io:format("w=~w~n", [T]).

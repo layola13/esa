@@ -1,0 +1,13 @@
+-module(q_map_runtime).
+-export([main/0]).
+report(X) ->
+    io:format("~p~n", [is_map(X)]),
+    0.
+make() ->
+    io:format("operand~n", []),
+    #{k=>2}.
+main() ->
+    report(#{}),
+    report(#{a=>1}),
+    report(7),
+    io:format("~p~n", [is_map(make())]).

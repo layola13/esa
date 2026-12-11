@@ -1,0 +1,6 @@
+-module(q_fmt_write_nested_tuple).
+-export([main/0]).
+main() ->
+    X = "xy",
+    io:format("p=~p~n", [{wrap, {X, "{}"}, {}}]),
+    io:format("w=~w~n", [{wrap, {X, "{}"}, {}}]).

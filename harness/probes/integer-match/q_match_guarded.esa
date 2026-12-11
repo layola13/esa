@@ -1,0 +1,10 @@
+-module(q_match_guarded).
+-export([main/0]).
+checked(X) ->
+    1 = X,
+    io:format("passed~n", []),
+    X.
+main() ->
+    checked(1),
+    checked(2),
+    io:format("continued~n", []).

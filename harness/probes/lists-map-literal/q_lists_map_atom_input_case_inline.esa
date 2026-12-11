@@ -1,0 +1,10 @@
+-module(q_lists_map_atom_input_case_inline).
+-export([main/0]).
+main() ->
+    R = lists:map(fun(X) ->
+        case X of
+            red -> 3;
+            _ -> X
+        end
+    end, [red, blue, red]),
+    io:format("~p~n", [R]).

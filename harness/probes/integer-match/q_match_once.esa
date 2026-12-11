@@ -1,0 +1,10 @@
+-module(q_match_once).
+-export([main/0]).
+amount(N) ->
+    io:format("rhs~n", []),
+    N.
+checked(N) ->
+    1 = amount(N).
+main() ->
+    V = checked(1),
+    io:format("~p~n", [V]).

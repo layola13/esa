@@ -1,0 +1,11 @@
+-module(q_format_float).
+-export([main/0]).
+observe(B) ->
+    io:format("rhs~n", []),
+    B.
+checked(A, B) ->
+    A = observe(B).
+main() ->
+    X = checked(2.5, 2.5),
+    Y = checked(-1.25, -1.25),
+    io:format("~p ~p~n", [X, Y]).

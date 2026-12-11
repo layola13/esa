@@ -1,0 +1,5 @@
+-module(q_match_float).
+-export([main/0]).
+main() ->
+    1 = 1.0,
+    io:format("continued~n", []).

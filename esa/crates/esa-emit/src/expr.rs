@@ -12,23 +12,21 @@ use std::collections::HashMap;
 pub type VEnv = HashMap<String, Val>;
 
 /// Python str() of an evaluator value (used for cons tails).
-pub(crate) fn py_str_value(v: &Value) -> String {
-    match v {
+pub(crate) fn py_str_value(v: &Value) -> Result<String, Refusal> {
+    Ok(match v {
         Value::Int(n) => n.to_string(),
         Value::Float(f) => py_repr_f64(*f),
         Value::Atom(a) => format!("('atom', '{}')", a),
         Value::Tuple(items) => {
-            let inner: Vec<String> = items.iter().map(py_str_value).collect();
+            let inner = items.iter().map(py_str_value).collect::<Result<Vec<_>, _>>()?;
             format!("('tuple', [{}])", inner.join(", "))
         }
         Value::List(items) => {
-            let inner: Vec<String> = items.iter().map(py_str_value).collect();
+            let inner = items.iter().map(py_str_value).collect::<Result<Vec<_>, _>>()?;
             format!("[{}]", inner.join(", "))
         }
         Value::Bytes(bs) => {
-            // G31: no Bytes literal exists in SLA (an int array does
-            // not coerce to Bytes); render as a bytes_push chain over
-            // bytes_new(), verified by /home/ctyun/g31-probe/pushchain.sla.
+            // No Bytes literal exists in SLA. Render a bytes_push chain.
             let mut s = "bytes_new()".to_string();
             for b in bs {
                 s = format!("bytes_push(&{}, {})", s, b);
@@ -36,7 +34,10 @@ pub(crate) fn py_str_value(v: &Value) -> String {
             s
         }
         Value::Fun(_, _, _) => "<fun>".to_string(),
-    }
+        Value::Map(_) => {
+            return Err(Refusal::new("4012", "map requires a MapOut layout".to_string()));
+        }
+    })
 }
 
 
@@ -58,6 +59,62 @@ pub(crate) fn elem_code(e: &Val) -> Result<String, Refusal> {
 }
 
 impl Translator {
+    pub(crate) fn with_eager_value_calls<R>(&mut self, lower: impl FnOnce(&mut Self) -> R) -> R {
+        if self.mb_uses || !self.spawn_map.is_empty() {
+            return lower(self);
+        }
+        let previous = std::mem::replace(&mut self.eager_value_calls, true);
+        let result = lower(self);
+        self.eager_value_calls = previous;
+        result
+    }
+
+    pub(crate) fn lower_match_rhs(
+        &mut self,
+        pat: &Node,
+        expr: &Node,
+        env: &mut VEnv,
+        w: &mut Writer,
+        atoms: Option<&[(String, i64)]>,
+    ) -> Result<Val, Refusal> {
+        // A plain variable match already evaluates its RHS in Erlang.
+        // An effectful call must not be deferred to a future use
+        // of the variable, or replayed for each use in an io:format list.
+        if matches!(pat, Node::Var(_)) {
+            self.with_eager_value_calls(|tr| tr.lower_expr(expr, env, w, atoms, None))
+        } else {
+            self.lower_expr(expr, env, w, atoms, None)
+        }
+    }
+
+    fn has_source_call(&self, node: &Node) -> bool {
+        match node {
+            // Constructing a function value does not run its body.
+            Node::Fun { .. } | Node::FunRef { .. } => false,
+            Node::Call { module: None, name, args }
+                if self.has_fn(&(name.clone(), args.len())) => true,
+            _ => crate::node_children(node).iter().any(|child| self.has_source_call(child)),
+        }
+    }
+
+    pub(crate) fn evaluate_folded_calls(
+        &mut self,
+        node: &Node,
+        env: &mut VEnv,
+        w: &mut Writer,
+        atoms: Option<&[(String, i64)]>,
+    ) -> Result<(), Refusal> {
+        // Using a known rendering or predicate cannot discard calls
+        // in the source expression that computed the known value.
+        if self.eager_value_calls && self.has_source_call(node) {
+            let v = self.lower_expr(node, env, w, atoms, None)?;
+            if let Code::Str(code) = &v.code {
+                self.materialize(code, w);
+            }
+        }
+        Ok(())
+    }
+
     pub fn tmp(&mut self) -> String {
         self.tmp_n += 1;
         format!("t{}", self.tmp_n)
@@ -291,9 +348,8 @@ impl Translator {
             }
             Node::Call { .. } => self.lower_call(node, env, w, atoms),
             Node::Match { pat, expr } => {
-                let v = self.lower_expr(expr, env, w, atoms, None)?;
-                self.bind_pattern(pat, &v, env, w, atoms)?;
-                Ok(v)
+                let v = self.lower_match_rhs(pat, expr, env, w, atoms)?;
+                self.match_value(pat, v, env, w, atoms)
             }
             Node::Case { .. } => Err(Refusal::new(
                 "4012",

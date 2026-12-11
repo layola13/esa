@@ -1,0 +1,5 @@
+-module(q_fmt_exact_bound_no_newline).
+-export([main/0]).
+main() ->
+    T = {wrap, "ab"},
+    io:format("~w", [T]).

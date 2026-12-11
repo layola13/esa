@@ -1,0 +1,9 @@
+-module(q_map_guard).
+-export([main/0]).
+classify(X) when is_map(X) -> 1;
+classify(_) -> 0.
+empty() -> #{}.
+main() ->
+    M = empty(),
+    io:format("~p ~p~n", [is_map(M), is_list(M)]),
+    io:format("~p ~p ~p~n", [classify(M), classify(#{k=>3}), classify(5)]).

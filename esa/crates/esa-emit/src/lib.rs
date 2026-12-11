@@ -31,6 +31,7 @@ pub mod case;
 pub mod case_value;
 pub mod coerce;
 pub mod cons;
+mod display_tuple;
 pub mod expr;
 pub mod expr_call;
 pub mod expr_binop;
@@ -46,6 +47,7 @@ pub mod link_params;
 pub mod list_eq;
 pub mod list_exact;
 pub mod list_hetero;
+mod list_map_literal;
 pub mod listlit;
 pub mod listrec;
 pub mod lists;
@@ -127,6 +129,11 @@ pub struct Translator {
     /// an unguarded Dual arithmetic refuses 4011 instead of
     /// emitting its float-form guard.
     pub guard_unsafe: usize,
+    /// An exact dynamic float match may have to distinguish the two zeros.
+    pub(crate) needs_float_match_math: bool,
+    /// Sequencing context for ordinary calls that would otherwise
+    /// remain as inline SLA expressions.
+    pub(crate) eager_value_calls: bool,
     /// G44 (A): guard string-comparison helpers synthesized while
     /// lowering (one per var-vs-var guard site): the .sla text of
     /// each `__erlsa_guard_str_ord_N` helper fn, emitted into the
@@ -215,6 +222,8 @@ impl Translator {
             tri_out_structs: Vec::new(),
             hetero_out_structs: Vec::new(),
             guard_unsafe: 0,
+            needs_float_match_math: false,
+            eager_value_calls: false,
             guard_str_helpers: Vec::new(),
             guard_str_helper_n: 0,
             mb_servers: std::collections::HashSet::new(),

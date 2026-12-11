@@ -1,0 +1,7 @@
+-module(q_lists_map_int_atom_capture).
+-export([main/0]).
+label(_) -> selected.
+main() ->
+    R = lists:map(fun label/1, [1, 2, 3]),
+    H = lists:nth(1, R),
+    io:format("~p atom=~p exact=~p~n", [R, is_atom(H), H =:= selected]).

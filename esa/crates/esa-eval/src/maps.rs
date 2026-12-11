@@ -1,5 +1,5 @@
 //! `maps:*` remote-call evaluation (G13 K2, muse #26801 ruling A):
-//! a map is a `Value::List` of `Value::Tuple([k, v])` pairs, sorted
+//! a map is a `Value::Map` of `Value::Tuple([k, v])` pairs, sorted
 //! by Erlang term order and deduplicated (the later value wins for a
 //! repeated key). Float keys are refused — the ruling forbids
 //! inventing float-key semantics.
@@ -18,9 +18,10 @@ pub fn term_cmp(a: &Value, b: &Value) -> Ordering {
         Value::Int(_) | Value::Float(_) => 0,
         Value::Atom(_) => 1,
         Value::Tuple(_) => 2,
-        Value::List(_) => 3,
-        Value::Bytes(_) => 4,
-        Value::Fun(..) => 5,
+        Value::Map(_) => 3,
+        Value::List(_) => 4,
+        Value::Bytes(_) => 5,
+        Value::Fun(..) => 6,
     };
     let (ra, rb) = (rank(a), rank(b));
     if ra != rb {
@@ -39,6 +40,7 @@ pub fn term_cmp(a: &Value, b: &Value) -> Ordering {
         }
         (Value::Atom(x), Value::Atom(y)) => x.cmp(y),
         (Value::Tuple(xs), Value::Tuple(ys)) => seq_cmp(xs, ys),
+        (Value::Map(xs), Value::Map(ys)) => map_cmp(xs, ys),
         // G29: lists order lexicographically (element-wise, first
         // difference decides; shorter prefix first) — NOT size-first
         // like tuples. seq_cmp's size-first rule is correct only for
@@ -47,6 +49,27 @@ pub fn term_cmp(a: &Value, b: &Value) -> Ordering {
         (Value::Bytes(xs), Value::Bytes(ys)) => xs.cmp(ys),
         _ => Ordering::Equal,
     }
+}
+
+/// Map term order: size, ordered keys, then corresponding values.
+fn map_cmp(xs: &[Value], ys: &[Value]) -> Ordering {
+    let n = xs.len().cmp(&ys.len());
+    if n != Ordering::Equal {
+        return n;
+    }
+    for slot in [0, 1] {
+        for (x, y) in xs.iter().zip(ys) {
+            if let (Value::Tuple(x), Value::Tuple(y)) = (x, y) {
+                if let (Some(x), Some(y)) = (x.get(slot), y.get(slot)) {
+                    let order = term_cmp(x, y);
+                    if order != Ordering::Equal {
+                        return order;
+                    }
+                }
+            }
+        }
+    }
+    Ordering::Equal
 }
 
 /// Sequence order (tuples): shorter first, then element-wise by
@@ -118,7 +141,7 @@ pub fn map_from_pairs(pairs: Vec<Value>) -> EvalResult<Value> {
         }
         dedup.push((k, v));
     }
-    Ok(Value::List(
+    Ok(Value::Map(
         dedup
             .into_iter()
             .map(|(k, v)| Value::Tuple(vec![k, v]))
@@ -126,12 +149,10 @@ pub fn map_from_pairs(pairs: Vec<Value>) -> EvalResult<Value> {
     ))
 }
 
-/// Read a map value as (key, value) pairs. A plain list of 2-tuples
-/// is accepted as a map (the evaluator cannot tell them apart; the
-/// emitter's MapOut type is what marks a value as a map).
+/// Read only a tagged map value as (key, value) pairs.
 fn as_map(v: &Value, name: &str) -> EvalResult<Vec<(Value, Value)>> {
     match v {
-        Value::List(items) => {
+        Value::Map(items) => {
             let mut out = Vec::new();
             for it in items {
                 match it {
@@ -280,7 +301,7 @@ impl Evaluator {
                 Err(e) => Err(e),
             }),
             ("to_list", 1) => Some(match &arg_vals[0] {
-                Value::List(items) => Ok(Value::List(items.clone())),
+                Value::Map(items) => Ok(Value::List(items.clone())),
                 _ => refusal("4012", "maps:to_list/1 on non-map".to_string()),
             }),
             ("is_key", 2) => Some(match as_map(&arg_vals[1], "maps:is_key/2") {
@@ -293,5 +314,44 @@ impl Evaluator {
             }),
             _ => None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use esa_ast::value::{ev_exact, type_of_value, Env};
+    use esa_ast::{Module, Node, Ty};
+
+    fn check_call(ev: &mut Evaluator, env: &mut Env, module: Option<&str>, name: &str, arg: &str) -> EvalResult<Value> {
+        ev.ev(&Node::Call {
+            module: module.map(str::to_owned),
+            name: name.to_owned(),
+            args: vec![Node::Var(arg.to_owned())],
+        }, env)
+    }
+
+    #[test]
+    fn map_identity_does_not_come_from_the_pair_layout() {
+        let pairs = vec![Value::Tuple(vec![Value::Atom("a".to_owned()), Value::Int(1)])];
+        let list = Value::List(pairs.clone());
+        let map = map_from_pairs(pairs).unwrap();
+        let empty = map_from_pairs(vec![]).unwrap();
+        assert!(matches!(type_of_value(&list).unwrap(), Ty::List(..)));
+        assert!(matches!(type_of_value(&map).unwrap(), Ty::Map(..)));
+        assert!(matches!(type_of_value(&empty).unwrap(), Ty::Map(_, _, 0)));
+        assert!(!ev_exact(&list, &map));
+
+        let mut ev = Evaluator::new(Module {
+            name: None, exports: vec![], funcs: vec![], records: vec![],
+        });
+        let mut env = Env::from([("L".to_owned(), list.clone()), ("M".to_owned(), map),
+                                 ("E".to_owned(), empty)]);
+        for (var, truth) in [("L", "false"), ("M", "true"), ("E", "true")] {
+            assert_eq!(check_call(&mut ev, &mut env, None, "is_map", var).unwrap(),
+                       Value::Atom(truth.to_owned()));
+        }
+        assert_eq!(check_call(&mut ev, &mut env, Some("maps"), "to_list", "M").unwrap(), list);
+        assert!(check_call(&mut ev, &mut env, Some("maps"), "size", "L").is_err());
     }
 }

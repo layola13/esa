@@ -1,0 +1,4 @@
+-module(q_lists_map_numeric_change).
+-export([main/0]).
+main() ->
+    io:format("~p~n", [lists:map(fun(N) -> N * 0.5 end, [1, 2, 3])]).

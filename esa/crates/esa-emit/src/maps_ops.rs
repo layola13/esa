@@ -164,7 +164,7 @@ impl Translator {
             ));
         }
         let orig_pairs = match &orig.statik {
-            Some(Value::List(items)) => items.clone(),
+            Some(Value::Map(items)) => items.clone(),
             _ => {
                 // G18 (K1): the map value came from a call — no
                 // static pairs on the Val. Rebuild it at runtime.
@@ -196,7 +196,7 @@ impl Translator {
         }
         let orig_tmp = self.materialize(orig.code.as_str(), w);
         let result_pairs = match sv {
-            Value::List(items) => items.clone(),
+            Value::Map(items) => items.clone(),
             _ => {
                 return Err(Refusal::new(
                     "4012",
@@ -277,7 +277,7 @@ impl Translator {
             ));
         }
         let orig_pairs = match &orig.statik {
-            Some(Value::List(items)) => items.clone(),
+            Some(Value::Map(items)) => items.clone(),
             _ => {
                 return Err(Refusal::new(
                     "4012",
@@ -293,7 +293,7 @@ impl Translator {
         })?;
         let orig_tmp = self.materialize(orig.code.as_str(), w);
         let result_pairs = match sv {
-            Value::List(items) => items.clone(),
+            Value::Map(items) => items.clone(),
             _ => {
                 return Err(Refusal::new(
                     "4012",
@@ -374,7 +374,7 @@ impl Translator {
             ));
         }
         let orig_pairs = match &orig.statik {
-            Some(Value::List(items)) => items.clone(),
+            Some(Value::Map(items)) => items.clone(),
             _ => {
                 // G18 (K1): the map value came from a call (e.g.
                 // maps:get(a, mk())) — its static pairs are not on

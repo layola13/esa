@@ -1,0 +1,5 @@
+-module(q_fmt_write_inline_p6_control).
+-export([main/0]).
+main() ->
+    io:format("p=~p~n", [{wrap, "ab"}]),
+    io:format("w=~w~n", [{wrap, "ab"}]).

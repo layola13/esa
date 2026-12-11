@@ -1,0 +1,5 @@
+-module(q_match_equal).
+-export([main/0]).
+main() ->
+    1 = 1,
+    io:format("kept~n", []).

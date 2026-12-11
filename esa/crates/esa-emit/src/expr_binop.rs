@@ -250,7 +250,7 @@ impl Translator {
                     };
                     let arr = format!(
                         "[{}]",
-                        vals.iter().map(py_str_value).collect::<Vec<_>>().join(", ")
+                        vals.iter().map(py_str_value).collect::<Result<Vec<_>, _>>()?.join(", ")
                     );
                     return Ok(Val::new(
                         Code::Pair(arr, vals.len().to_string()),

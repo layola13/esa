@@ -1,0 +1,6 @@
+-module(q_binary_pattern_and_format).
+-export([main/0]).
+main() ->
+    B = <<"ab">>,
+    <<First:8, Second:8>> = B,
+    io:format("~p ~p ~p ~p~n", [First, Second, B, "ab"]).

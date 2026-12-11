@@ -101,7 +101,7 @@ impl Translator {
                     Ok(format!("[{}]", rendered.join(", ")))
                 } else {
                     let rendered: Vec<String> =
-                        items.iter().map(py_str_value).collect();
+                        items.iter().map(py_str_value).collect::<Result<_, _>>()?;
                     Ok(format!("[{}]", rendered.join(", ")))
                 }
             }
@@ -122,6 +122,10 @@ impl Translator {
                     .collect::<Result<_, _>>()?;
                 Ok(format!("{{{}}}", rendered.join(", ")))
             }
+            Value::Map(_) => Err(Refusal::new(
+                "4012",
+                "map literal requires a MapOut layout".to_string(),
+            )),
             Value::Fun(_, _, _) => Err(Refusal::new(
                 "4012",
                 "cannot render literal fun".to_string(),

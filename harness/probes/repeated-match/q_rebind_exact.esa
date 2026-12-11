@@ -1,0 +1,10 @@
+-module(q_rebind_exact).
+-export([main/0]).
+main() ->
+    X = 1,
+    X = 1,
+    A = blue,
+    A = blue,
+    B = true,
+    B = true,
+    io:format("~p ~p ~p~n", [X, A, B]).

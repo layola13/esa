@@ -1,0 +1,6 @@
+-module(q_lists_map_atom_int_mix).
+-export([main/0]).
+describe(N) when N < 10 -> low;
+describe(N) -> N.
+main() ->
+    io:format("~p~n", [lists:map(fun(N) -> describe(N) end, [1, 20, 3])]).

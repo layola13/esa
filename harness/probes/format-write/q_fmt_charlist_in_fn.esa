@@ -1,0 +1,8 @@
+-module(q_fmt_charlist_in_fn).
+-export([main/0]).
+render() ->
+    V = "xy",
+    io:format("inner ~w ~w~n", [V, "z"]),
+    5.
+main() ->
+    io:format("value ~p~n", [render()]).

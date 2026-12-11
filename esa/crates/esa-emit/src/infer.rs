@@ -136,12 +136,12 @@ impl Translator {
                     format!("no type for {}/{} param {}", key.0, key.1, j),
                 ));
             }
-            // G18 (K1): a traced list-of-pairs param is a map value.
-            let t = self.map_out_from_list_ty(&t)?.unwrap_or(t);
+            // G18 (K1): only a tagged map trace gets a MapOut.
+            let t = self.map_out_from_trace(&t)?.unwrap_or(t);
             // G53 (D2, Map stage): a Union whose container side is
-            // a map-shaped list converts to the MapOut struct.
+            // a map converts to the MapOut struct.
             let t = match &t {
-                Ty::Union(c, s) => match self.map_out_from_list_ty(c)? {
+                Ty::Union(c, s) => match self.map_out_from_trace(c)? {
                     Some(m) => Ty::Union(Box::new(m), s.clone()),
                     None => t,
                 },

@@ -1,0 +1,9 @@
+-module(q_format_nested).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+combine(A, B) ->
+    A * 10 + B.
+main() ->
+    io:format("nested: ~p ~p~n", [{mark(1), mark(2)}, combine(mark(3), mark(4))]).

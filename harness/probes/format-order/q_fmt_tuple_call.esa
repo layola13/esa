@@ -1,0 +1,7 @@
+-module(q_fmt_tuple_call).
+-export([main/0]).
+pair(N) ->
+    io:format("build(~p)~n", [N]),
+    {N, N + 1}.
+main() ->
+    io:format("value: ~p~n", [pair(8)]).

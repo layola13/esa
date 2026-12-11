@@ -13,6 +13,8 @@ pub enum Ty {
     Bool,
     Atom,
     List(Box<Ty>, usize),
+    /// Map trace type (key/value types and capacity). Lowered to the existing MapOut.
+    Map(Box<Ty>, Box<Ty>, usize),
     Bytes,
     Struct(String),
     Res,
@@ -123,13 +125,14 @@ pub fn join_types(a: &Ty, b: &Ty) -> Result<Ty, Refusal> {
         };
         return Ok(Ty::List(Box::new(et), n));
     }
-    // G19 (Item 4): join tuple types element-wise, so the trace
-    // join across call sites takes the max inner capacity of nested
-    // maps (a map's traced type is List(TupleVal, n), and the inner
-    // capacity lives inside the TupleVal — without this arm the
-    // join failed and the first call site's capacity won, so a
-    // wider later site could only panic in the deep-copy check).
-    // Arity mismatch, or an unjoinable element, still refuses 4011.
+    if let (Ty::Map(ka, va, na), Ty::Map(kb, vb, nb)) = (a, b) {
+        return Ok(Ty::Map(
+            Box::new(join_types(ka, kb)?),
+            Box::new(join_types(va, vb)?),
+            (*na).max(*nb),
+        ));
+    }
+    // G19 (Item 4): join tuple types element-wise (arity must agree).
     if let (Ty::TupleVal(ta), Ty::TupleVal(tb)) = (a, b) {
         if ta.len() != tb.len() {
             return Err(Refusal::new(

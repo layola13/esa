@@ -178,7 +178,7 @@ impl Translator {
         if let Node::Match { pat, expr } = node {
             let atoms = info.atom_codes.clone();
             let v = self.lower_expr(expr, env, w, Some(&atoms), None)?;
-            self.bind_pattern(pat, &v, env, w, Some(&atoms))?;
+            let v = self.match_value(pat, v, env, w, Some(&atoms))?;
             let v = self.coerce(&v, &Ty::I64)?;
             return Ok(v.code.as_str().to_string());
         }

@@ -1,0 +1,12 @@
+-module(q_lists_map_atom_int_local).
+-export([main/0]).
+price(red) ->
+    io:format("red~n", []),
+    3;
+price(blue) ->
+    io:format("blue~n", []),
+    5.
+main() ->
+    R = lists:map(fun(X) -> price(X) end, [blue, red, blue]),
+    H = lists:nth(2, R),
+    io:format("~p head=~p integer=~p~n", [R, H, is_integer(H)]).

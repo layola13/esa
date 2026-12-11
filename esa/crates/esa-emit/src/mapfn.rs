@@ -6,24 +6,15 @@ use crate::{Translator, Writer};
 use esa_ast::{FnInfo, Refusal, Ty, Val};
 
 impl Translator {
-    /// Convert a traced `List(TupleVal([k, v]), n)` type — the
-    /// evaluator's shape for a map value — into the `Ty::Struct`
-    /// of the MapOut out-struct for that pair type and capacity.
-    /// Nested map values recurse. Returns Ok(None) when the type is
-    /// not a map-shaped list, or when a key/value type has no pair
-    /// struct (a genuine list of 2-tuples, a list value, ...); those
-    /// stay lists and are refused downstream exactly as today.
-    /// G19 (Item 2): a char-list key/value type `List(I64, n)` is
-    /// a string, stored as Bytes — the map-literal path
-    /// (lower_map_kv) only ever stores strings as Bytes among
-    /// List-typed keys/values (a non-char list is refused at
-    /// creation), so a List(I64, n) here can only be a string.
-    pub(crate) fn map_out_from_list_ty(&mut self, t: &Ty) -> Result<Option<Ty>, Refusal> {
+    /// Convert only a tagged map trace type into the existing
+    /// MapOut struct. A list of pairs never takes this path.
+    /// Char-list keys/values keep the established Bytes storage.
+    pub(crate) fn map_out_from_trace(&mut self, t: &Ty) -> Result<Option<Ty>, Refusal> {
         let (k, v, n) = match t {
-            Ty::List(e, n) => match &**e {
-                Ty::TupleVal(ts) if ts.len() == 2 => (&ts[0], &ts[1], *n),
-                _ => return Ok(None),
-            },
+            Ty::Map(k, v, 0) if **k == Ty::Unknown && **v == Ty::Unknown => {
+                (&Ty::I64, &Ty::I64, 0)
+            }
+            Ty::Map(k, v, n) => (k.as_ref(), v.as_ref(), *n),
             _ => return Ok(None),
         };
         let kt = match k {
@@ -35,7 +26,7 @@ impl Translator {
         };
         let vt = match v {
             Ty::List(inner, _) if **inner == Ty::I64 => Ty::Bytes,
-            Ty::List(_, _) => match self.map_out_from_list_ty(v)? {
+            Ty::Map(..) => match self.map_out_from_trace(v)? {
                 Some(m) => m,
                 None => return Ok(None),
             },
@@ -89,8 +80,13 @@ impl Translator {
                     }
                 };
                 let zp = self.zero_map_pair(&pair)?;
-                let zeros: Vec<String> = (0..cap).map(|_| zp.clone()).collect();
-                Ok(format!("{} {{ vals: [{}], n: 0 }}", s, zeros.join(", ")))
+                let vals = if cap == 0 {
+                    format!("[{}; 0]", zp)
+                } else {
+                    let zeros: Vec<_> = (0..cap).map(|_| zp.as_str()).collect();
+                    format!("[{}]", zeros.join(", "))
+                };
+                Ok(format!("{} {{ vals: {}, n: 0 }}", s, vals))
             }
             _ => Ok("0".to_string()),
         }
@@ -240,6 +236,12 @@ impl Translator {
             ));
         }
         let src = self.materialize(v.code.as_str(), w);
+        if n == 0 {
+            // No element can be copied out of a zero-capacity map.
+            // Use the typed empty array form instead of untyped [].
+            w.w(&format!("if {}.n != 0 {{ panic({}); }};", src, self.panic()));
+            return self.zero_map_value(&Ty::Struct(out_name));
+        }
         let tmp = self.tmp();
         let zero = self.zero_map_pair(&pair_out)?;
         let zeros: Vec<String> = (0..n).map(|_| zero.clone()).collect();

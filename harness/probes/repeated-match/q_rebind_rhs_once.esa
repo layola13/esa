@@ -1,0 +1,13 @@
+-module(q_rebind_rhs_once).
+-export([main/0]).
+observe(N) ->
+    io:format("rhs~n", []),
+    N.
+checked(X,N) ->
+    X = observe(N),
+    io:format("matched~n", []),
+    X.
+main() ->
+    checked(4,4),
+    checked(4,5),
+    io:format("continued~n", []).

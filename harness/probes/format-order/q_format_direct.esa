@@ -1,0 +1,7 @@
+-module(q_format_direct).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+main() ->
+    io:format("outer: ~p, ~w~n", [mark(1), 10 + mark(2)]).

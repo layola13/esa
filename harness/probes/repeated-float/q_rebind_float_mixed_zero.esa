@@ -1,0 +1,9 @@
+-module(q_rebind_float_mixed_zero).
+-export([main/0]).
+checked(A, B) ->
+    A = B,
+    io:format("continued~n", []),
+    A.
+main() ->
+    checked(0.0, -0.0),
+    io:format("continued~n", []).

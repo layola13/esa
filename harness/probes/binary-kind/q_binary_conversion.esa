@@ -1,0 +1,8 @@
+-module(q_binary_conversion).
+-export([main/0]).
+main() ->
+    B = <<"ab">>,
+    L = binary_to_list(B),
+    BL = case is_binary(L) of true -> 1; false -> 0 end,
+    LL = case is_list(L) of true -> 1; false -> 0 end,
+    io:format("~p ~p ~p~n", [BL, LL, L]).

@@ -1,0 +1,10 @@
+-module(q_rebind_float_equal).
+-export([main/0]).
+observe(B) ->
+    io:format("rhs~n", []),
+    B.
+checked(A, B) ->
+    A = observe(B).
+main() ->
+    io:format("~p~n", [checked(2.5, 2.5)]),
+    io:format("~p~n", [checked(-1.25, -1.25)]).

@@ -1,0 +1,11 @@
+-module(q_format_failed_arg).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+check(N) ->
+    1 = N,
+    N.
+main() ->
+    io:format("outer: ~p ~p~n", [mark(1), check(2)]),
+    io:format("continued~n", []).

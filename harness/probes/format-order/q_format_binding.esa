@@ -1,0 +1,10 @@
+-module(q_format_binding).
+-export([main/0]).
+mark(N) ->
+    io:format("eval(~p)~n", [N]),
+    N.
+main() ->
+    A = mark(3),
+    io:format("between~n", []),
+    B = mark(4),
+    io:format("bound: ~p ~p ~p~n", [B, A, A]).

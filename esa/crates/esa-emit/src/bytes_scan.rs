@@ -37,6 +37,7 @@ pub(crate) fn module_needs_bytes_import(
     if fns.iter().any(|(_, info)| {
         info.param_types.iter().any(|t| *t == Ty::Bytes)
             || info.ret_type == Some(Ty::Bytes)
+            || !info.bl_mixed.is_empty()
     }) {
         return true;
     }

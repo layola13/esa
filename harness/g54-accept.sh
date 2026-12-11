@@ -10,12 +10,14 @@
 #     regression scripts until G54-adapted copies land with scope.
 # Output lands on disk first (direct redirection, never tee) per muse #41164.
 # Usage logs: /home/ctyun/g54-cargo-build-<tag>.log, g54-exam-<tag>.log,
-#   g54-census-<tag>.log. Progress: /media/vdb/beacon/g54-readiness/progress.txt.
+#   g54-census-check-<tag>.log; raw records in /home/ctyun/g54-census-<tag>/.
+# Progress: /media/vdb/beacon/g54-readiness/progress.txt.
 set -u
 HARNESS="$(cd "$(dirname "$0")" && pwd)"
 ERLSA=/media/vdb/erlsa
 ESA_DIR=/media/vdb/erlsa/esa
-IMPL=/media/vdb/g52-impl
+CENSUS_DIR=${G54_CENSUS_DIR:-/media/vdb/g37-census}
+SLA_DIR=${G54_SLA_DIR:-/content/lxxii-fix/sa_plugin_sla}
 PROG=/media/vdb/beacon/g54-readiness/progress.txt
 PIN_MD5=f6880394e0a624e48fac67fe488f3b5f
 PLUGIN=/media/vdb/plugin-87b451bc/zig-out/lib/libsla.so
@@ -33,7 +35,7 @@ check() {
   [ "$(cd "$ERLSA" && git rev-parse --short HEAD)" = "546f641" ] || say "NOTE erlsa HEAD is not G53 546f641"
   [ "$(ls -d "$ERLSA"/exam/*/ | wc -l)" = "236" ] || { say "HOLD exam dirs != 236"; fail=1; }
   [ "$(ls "$ERLSA"/neg/*.esa | wc -l)" = "65" ] || { say "HOLD neg .esa != 65"; fail=1; }
-  [ "$(ls /media/vdb/g37-census/q_*.esa | wc -l)" = "183" ] || { say "HOLD census probes != 183"; fail=1; }
+  [ "$(find "$CENSUS_DIR" -maxdepth 1 -name "q_*.esa" -type f | wc -l)" = "183" ] || { say "HOLD census probes != 183"; fail=1; }
   [ "$(cd "$ERLSA" && git ls-files cross | grep -c 'x_.*\.esa')" = "54" ] || { say "HOLD cross tracked != 54"; fail=1; }
   [ -f "$HARNESS/g54-census-check.py" ] || { say "HOLD no g54-census-check.py"; fail=1; }
   [ "$(grep -vc '^\s*#' "$HARNESS/g54-exclusions.txt")" = "3" ] || { say "HOLD exclusions != 3"; fail=1; }
@@ -44,8 +46,11 @@ check() {
 if [ "$MODE" = "check" ]; then check; exit 0; fi
 [ "$MODE" = "accept" ] || { echo "usage: g54-accept.sh check | accept <tag>" >&2; exit 2; }
 TAG="${2:?tag required}"
+[[ "$TAG" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "invalid tag" >&2; exit 2; }
 if [ ! -f "$HARNESS/g54-scope.txt" ]; then
-  echo "G54_ACCEPT_${TAG}_HOLD scope not assigned -- exam does not run (muse #45500)" >> "$PROG"
+  if [ -d "$(dirname "$PROG")" ]; then
+    echo "G54_ACCEPT_${TAG}_HOLD scope not assigned -- exam does not run (muse #45500)" >> "$PROG"
+  fi
   echo "G54_ACCEPT_HOLD: no harness/g54-scope.txt; write it when muse assigns G54 scope." >&2
   exit 8
 fi
@@ -85,16 +90,16 @@ if ! cmp -s /tmp/g54-fails-$TAG.txt /tmp/g54-excl-$TAG.txt; then
 fi
 neg_rc=$(grep "NEG_DONE" /home/ctyun/g54-exam-$TAG.log | head -1 | sed -n 's/.*rc=\([0-9]*\).*/\1/p')
 if [ "$neg_rc" != "0" ]; then echo "G54_ACCEPT_${TAG}_HOLD neg gate: NEG_DONE rc=$neg_rc" >> "$PROG"; exit 5; fi
-bash "$IMPL/g52-run.sh" /home/ctyun/g54-census-$TAG.log
-echo "G54_CENSUS_${TAG}_DONE $(date '+%F %T %Z') probes=$(grep -c '^### ' /home/ctyun/g54-census-$TAG.log) emit_ok=$(grep -c 'EMIT rc=0' /home/ctyun/g54-census-$TAG.log) buildexe_ok=$(grep -c 'BUILD-EXE rc=0' /home/ctyun/g54-census-$TAG.log)" >> "$PROG"
-python3 "$HARNESS/g54-census-check.py" /home/ctyun/g54-census-$TAG.log "G54-$TAG" > /home/ctyun/g54-census-check-$TAG.log 2>&1
-cat /home/ctyun/g54-census-check-$TAG.log >> "$PROG"
-mism=$(grep -o 'mismatch=[0-9]*' /home/ctyun/g54-census-check-$TAG.log | head -1 | cut -d= -f2)
-[ "$mism" = "0" ] || { echo "G54_ACCEPT_${TAG}_HOLD census gate: mismatch=$mism" >> "$PROG"; exit 9; }
-for cls in silent_accept both_fail_divergent; do
-  grep "^G54 $cls=" /home/ctyun/g54-census-check-$TAG.log | tr ',' '\n' | grep -o "'[a-z_0-9]*'" | tr -d "'" | while read -r probe; do
-    grep -q "^$probe " "$HARNESS/g54-known-divergent.txt" || echo "G54_ACCEPT_${TAG}_HOLD census gate: unregistered $cls $probe" >> "$PROG"
-  done
-done
-if grep -q "G54_ACCEPT_${TAG}_HOLD census gate: unregistered" "$PROG"; then exit 10; fi
+census_log="/home/ctyun/g54-census-check-$TAG.log"
+census_out="/home/ctyun/g54-census-$TAG"
+python3 "$HARNESS/g54-census-check.py" run \
+  --corpus "$CENSUS_DIR" --expected-count 183 --known "$HARNESS/g54-known-divergent.txt" \
+  --out "$census_out" --label "G54-$TAG" \
+  --esa "$ESA_DIR/target/release/esa" --sa "$SA" --sla-dir "$SLA_DIR" > "$census_log" 2>&1
+census_rc=$?
+cat "$census_log" >> "$PROG"
+if [ "$census_rc" -ne 0 ]; then
+  echo "G54_ACCEPT_${TAG}_HOLD census gate: exit $census_rc; see $census_log" >> "$PROG"
+  exit 9
+fi
 echo "G54_ACCEPT_${TAG}_DONE $(date '+%F %T %Z') (cross/bench run separately at final acceptance)" >> "$PROG"

@@ -52,7 +52,7 @@ impl Translator {
                 + match &tv {
                     Value::List(tv_items) => {
                         for x in tv_items {
-                            parts.push(py_str_value(x));
+                            parts.push(py_str_value(x)?);
                         }
                         tv_items.len()
                     }

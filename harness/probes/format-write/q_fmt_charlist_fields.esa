@@ -1,0 +1,6 @@
+-module(q_fmt_charlist_fields).
+-export([main/0]).
+main() ->
+    A = [97, 123, 125, 98],
+    B = "x",
+    io:format("~p|~w|~s|~w~n", [A, A, A, B]).

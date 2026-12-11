@@ -54,6 +54,9 @@ impl Translator {
         v: Val,
         w: &mut Writer,
     ) -> Result<Val, Refusal> {
+        if matches!(v.statik, Some(Value::Bytes(_))) {
+            return Err(Refusal::new("4012", "length/1 on non-list binary".to_string()));
+        }
         if let Some((_, ln, _, _)) = self.as_list_pair(&v, w) {
             // G11 Item 5: the static value is only the true
             // length when the length code is a plain integer
@@ -443,6 +446,9 @@ impl Translator {
         w: &mut Writer,
         atoms: Option<&[(String, i64)]>,
     ) -> Result<Val, Refusal> {
+        if let Some(literal) = self.exact_literal_list_map(node) {
+            return self.lower_list(&literal, env, w, atoms, None);
+        }
         self.lower_lists_higher_order(node, env, w, atoms, "lists:map/2", true)
     }
 

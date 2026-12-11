@@ -1,0 +1,6 @@
+-module(q_lists_map_atom_int_capture).
+-export([main/0]).
+value(_) -> 7.
+main() ->
+    R = lists:map(fun value/1, [red, blue, green]),
+    io:format("~p sum=~p len=~p~n", [R, lists:sum(R), length(R)]).

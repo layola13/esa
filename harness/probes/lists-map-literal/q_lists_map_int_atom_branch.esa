@@ -1,0 +1,15 @@
+-module(q_lists_map_int_atom_branch).
+-export([main/0]).
+label(_) -> selected.
+main() ->
+    R = lists:map(fun label/1, [1, 2, 3]),
+    H = lists:nth(1, R),
+    case is_atom(H) of
+        true -> io:format("atom~n", []);
+        false -> io:format("wrong-type~n", [])
+    end,
+    case H =:= selected of
+        true -> io:format("selected~n", []);
+        false -> io:format("wrong-value~n", [])
+    end,
+    io:format("~p~n", [R]).

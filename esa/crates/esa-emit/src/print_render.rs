@@ -37,6 +37,7 @@ impl Translator {
                     })
                     .collect();
                 s = s.replace('\\', "\\\\").replace('"', "\\\"");
+                self.evaluate_folded_calls(node, env, w, Some(&info.atom_codes))?;
                 return Ok(self.route_static_frag(format!("\\\"{}\\\"", s), Vec::new()));
             }
         }
@@ -121,7 +122,7 @@ impl Translator {
             Value::Tuple(_) => self.render_tuple_value(v, static_v, node, env, w, info),
             Value::List(_) => self.render_list_static(v, static_v, node, env, w, info),
             Value::Bytes(_) => self.render_bytes_value(v, static_v, env, w),
-            Value::Fun(_, _, _) => Err(Refusal::new(
+            Value::Map(_) | Value::Fun(_, _, _) => Err(Refusal::new(
                 "4012",
                 format!("cannot render static value {:?}", static_v),
             )),

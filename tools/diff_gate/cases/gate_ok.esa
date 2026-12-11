@@ -1,0 +1,5 @@
+-module(gate_ok).
+-export([main/0]).
+main() ->
+    3 = 3,
+    io:format("literal matched~n").

@@ -1,0 +1,10 @@
+-module(q_rebind_float_literal).
+-export([main/0]).
+checked(A) ->
+    A = -0.0,
+    io:format("matched~n", []),
+    A.
+main() ->
+    checked(-0.0),
+    checked(0.0),
+    io:format("continued~n", []).

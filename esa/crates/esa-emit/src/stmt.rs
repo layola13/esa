@@ -30,7 +30,7 @@ impl Translator {
                             clauses, after, env, w, info, dual, &mbvar, false,
                         )?;
                         let atoms = info.atom_codes.clone();
-                        self.bind_pattern(pat, &v, env, w, Some(&atoms))?;
+                        self.match_value(pat, v, env, w, Some(&atoms))?;
                         return Ok(());
                     }
                 }
@@ -39,12 +39,12 @@ impl Translator {
                 // G14 (C6): case in value position as a match RHS.
                 let v = self.lower_case_value(expr, env, w, info, dual)?;
                 let atoms = info.atom_codes.clone();
-                self.bind_pattern(pat, &v, env, w, Some(&atoms))?;
+                self.match_value(pat, v, env, w, Some(&atoms))?;
                 return Ok(());
             }
             let atoms = info.atom_codes.clone();
-            let v = self.lower_expr(expr, env, w, Some(&atoms), None)?;
-            self.bind_pattern(pat, &v, env, w, Some(&atoms))?;
+            let v = self.lower_match_rhs(pat, expr, env, w, Some(&atoms))?;
+            self.match_value(pat, v, env, w, Some(&atoms))?;
             return Ok(());
         }
         if let Node::Call { module, name, .. } = stmt {
@@ -136,9 +136,9 @@ impl Translator {
                 // G14 (C6): case in value position as a match RHS.
                 self.lower_case_value(expr, env, w, info, dual)?
             } else {
-                self.lower_expr(expr, env, w, Some(&atoms), None)?
+                self.lower_match_rhs(pat, expr, env, w, Some(&atoms))?
             };
-            self.bind_pattern(pat, &v, env, w, Some(&atoms))?;
+            let v = self.match_value(pat, v, env, w, Some(&atoms))?;
             let code = self.ret_code(&v, info, w)?;
             let code = self.mb_ret_wrap(info, &code);
             w.w(&format!("return {};", code));

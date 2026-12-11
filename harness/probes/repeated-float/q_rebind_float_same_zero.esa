@@ -1,0 +1,9 @@
+-module(q_rebind_float_same_zero).
+-export([main/0]).
+checked(A, B) ->
+    A = B,
+    A.
+main() ->
+    X = checked(0.0, 0.0),
+    Y = checked(-0.0, -0.0),
+    io:format("~p ~p~n", [X, Y]).

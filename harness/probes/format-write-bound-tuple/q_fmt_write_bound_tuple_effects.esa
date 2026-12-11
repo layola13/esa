@@ -1,0 +1,9 @@
+-module(q_fmt_write_bound_tuple_effects).
+-export([main/0]).
+mark(N) ->
+    io:format("mark(~p)~n", [N]),
+    N.
+main() ->
+    T = {wrap, "ab"},
+    io:format("outer: ~p ~w ~p~n", [mark(1), T, mark(2)]),
+    io:format("again: ~w~n", [T]).

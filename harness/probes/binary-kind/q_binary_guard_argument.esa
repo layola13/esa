@@ -1,0 +1,7 @@
+-module(q_binary_guard_argument).
+-export([main/0]).
+classify(V) when is_binary(V) -> 1;
+classify(_) -> 0.
+main() ->
+    B = <<"ab">>,
+    io:format("~p ~p~n", [classify(B), classify("ab")]).

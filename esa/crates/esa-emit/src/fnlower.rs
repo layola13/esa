@@ -528,17 +528,6 @@ impl Translator {
         env: &VEnv,
         dual: &HashMap<String, String>,
     ) -> Result<String, Refusal> {
-        // G13 (K2): a maps call that constructs a map is a map
-        // (the tracer's type_of_value would call it a list).
-        if name == "is_map" {
-            if let Node::Call { module, name: fname, .. } = arg {
-                if module.as_deref() == Some("maps")
-                    && matches!(fname.as_str(), "from_list" | "put" | "update" | "remove")
-                {
-                    return Ok("true".to_string());
-                }
-            }
-        }
         let v: Option<Val> = match arg {
             Node::Var(a) => {
                 // G24: a kind-B dual var (flag "isfa_<param>") is an
@@ -571,6 +560,9 @@ impl Translator {
                 env.get(a).cloned()
             }
             _ => match self.ev.ev(arg, &mut Env::new()) {
+                Ok(sv) if name == "is_map" => {
+                    return Ok(matches!(sv, Value::Map(_)).to_string());
+                }
                 // G15 (K9): a bare fun literal evaluates to
                 // Value::Fun, which has no Ty (type_of_value
                 // errors on it) — answer directly: only
@@ -607,7 +599,9 @@ impl Translator {
             return self.union_type_pred(name, &v);
         }
         let r = match name {
-            "is_list" => matches!(v.ty, Ty::List(..)) || self.is_list_out_struct(&v.ty),
+            "is_list" => !matches!(v.statik, Some(Value::Bytes(_)))
+                && (matches!(v.ty, Ty::List(..))
+                    || (!self.is_map_out_ty(&v.ty) && self.is_list_out_struct(&v.ty))),
             "is_tuple" => {
                 matches!(v.ty, Ty::TupleVal(_) | Ty::Res) || self.is_tuple_struct(&v.ty)
             }
@@ -632,10 +626,8 @@ impl Translator {
             "is_binary" => {
                 v.ty == Ty::Bytes || matches!(v.statik, Some(Value::Bytes(..)))
             }
-            // G13 (K2): a map is a MapOut out-struct. (A maps:get
-            // that returns a nested map is not detected here — the
-            // tracer types it as a list; use a variable for that.)
-            "is_map" => self.is_map_out_ty(&v.ty),
+            // MapOut is the native layout; the evaluator has a separate map tag.
+            "is_map" => matches!(v.ty, Ty::Map(..)) || self.is_map_out_ty(&v.ty),
             _ => unreachable!(),
         };
         Ok(if r { "true".to_string() } else { "false".to_string() })

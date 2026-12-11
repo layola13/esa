@@ -1,5 +1,5 @@
 //! Runtime values of the constant evaluator (mirrors Python values:
-//! int, float, ('atom', name), ('tuple', [v]), list, bytes,
+//! int, float, ('atom', name), ('tuple', [v]), list, map, bytes,
 //! ('fun', params, body, env)). True/false are Atom values.
 use crate::diag::Refusal;
 use crate::ty::{join_types, Ty};
@@ -15,6 +15,9 @@ pub enum Value {
     Atom(String),
     Tuple(Vec<Value>),
     List(Vec<Value>),
+    /// Ordered, unique {key, value} pairs from a map constructor.
+    /// Ordinary lists of pairs still have the List tag.
+    Map(Vec<Value>),
     Bytes(Vec<u8>),
     Fun(Vec<Node>, Vec<Node>, Env),
 }
@@ -66,6 +69,7 @@ pub fn ev_eq(a: &Value, b: &Value) -> bool {
         (Value::List(x), Value::List(y)) => {
             x.len() == y.len() && x.iter().zip(y.iter()).all(|(u, v)| ev_eq(u, v))
         }
+        (Value::Map(x), Value::Map(y)) => map_eq(x, y, ev_eq),
         (Value::Bytes(x), Value::Bytes(y)) => x == y,
         _ => false,
     }
@@ -78,7 +82,7 @@ pub fn ev_eq(a: &Value, b: &Value) -> bool {
 pub fn ev_exact(a: &Value, b: &Value) -> bool {
     match (a, b) {
         (Value::Int(x), Value::Int(y)) => x == y,
-        (Value::Float(x), Value::Float(y)) => x == y,
+        (Value::Float(x), Value::Float(y)) => x.to_bits() == y.to_bits(),
         (Value::Atom(x), Value::Atom(y)) => x == y,
         (Value::Tuple(x), Value::Tuple(y)) => {
             x.len() == y.len() && x.iter().zip(y.iter()).all(|(u, v)| ev_exact(u, v))
@@ -86,9 +90,21 @@ pub fn ev_exact(a: &Value, b: &Value) -> bool {
         (Value::List(x), Value::List(y)) => {
             x.len() == y.len() && x.iter().zip(y.iter()).all(|(u, v)| ev_exact(u, v))
         }
+        (Value::Map(x), Value::Map(y)) => map_eq(x, y, ev_exact),
         (Value::Bytes(x), Value::Bytes(y)) => x == y,
         _ => false,
     }
+}
+
+fn map_eq(x: &[Value], y: &[Value], value_eq: fn(&Value, &Value) -> bool) -> bool {
+    x.len() == y.len() && x.iter().zip(y).all(|(a, b)| {
+        match (a, b) {
+            (Value::Tuple(a), Value::Tuple(b)) if a.len() == 2 && b.len() == 2 => {
+                ev_exact(&a[0], &b[0]) && value_eq(&a[1], &b[1])
+            }
+            _ => false,
+        }
+    })
 }
 
 /// type_of_value mirrors Python type_of_value.
@@ -125,6 +141,21 @@ pub fn type_of_value(v: &Value) -> Result<Ty, Refusal> {
                 }
             }
             Ok(Ty::List(Box::new(et), items.len()))
+        }
+        Value::Map(items) => {
+            let mut key = Ty::Unknown;
+            let mut val = Ty::Unknown;
+            for item in items {
+                let Value::Tuple(pair) = item else {
+                    return Err(Refusal::new("4012", "invalid map entry".to_string()));
+                };
+                if pair.len() != 2 {
+                    return Err(Refusal::new("4012", "invalid map pair arity".to_string()));
+                }
+                key = join_types(&key, &type_of_value(&pair[0])?)?;
+                val = join_types(&val, &type_of_value(&pair[1])?)?;
+            }
+            Ok(Ty::Map(Box::new(key), Box::new(val), items.len()))
         }
         Value::Tuple(items) => {
             let mut ts = Vec::new();
@@ -171,6 +202,15 @@ pub fn render_erlang(v: &Value) -> Result<String, Refusal> {
             let parts: Result<Vec<String>, Refusal> =
                 items.iter().map(render_erlang).collect();
             Ok(format!("[{}]", parts?.join(",")))
+        }
+        Value::Map(items) => {
+            let parts: Result<Vec<_>, Refusal> = items.iter().map(|it| match it {
+                Value::Tuple(pair) if pair.len() == 2 => {
+                    Ok(format!("{} => {}", render_erlang(&pair[0])?, render_erlang(&pair[1])?))
+                }
+                _ => Err(Refusal::new("4012", "invalid map pair".to_string())),
+            }).collect();
+            Ok(format!("#{{{}}}", parts?.join(",")))
         }
         Value::Bytes(bytes) => {
             if let Ok(s) = std::str::from_utf8(bytes) {

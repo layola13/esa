@@ -1,0 +1,6 @@
+-module(q_binary_byte_size).
+-export([main/0]).
+main() ->
+    B = <<"ab">>,
+    Empty = <<>>,
+    io:format("~p ~p~n", [byte_size(B), byte_size(Empty)]).

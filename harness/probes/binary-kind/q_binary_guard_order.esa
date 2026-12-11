@@ -1,0 +1,7 @@
+-module(q_binary_guard_order).
+-export([main/0]).
+classify(V) when is_binary(V) -> 1;
+classify(_) -> 0.
+main() ->
+    B = <<0,255>>,
+    io:format("~p ~p~n", [classify([0,255]), classify(B)]).

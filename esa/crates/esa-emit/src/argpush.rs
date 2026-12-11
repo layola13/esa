@@ -182,6 +182,22 @@ impl Translator {
             return Ok(());
         }
         let v = self.lower_expr(a, env, w, atoms, None)?;
+        if let (Code::Pair(_, _), Some(Value::Bytes(bytes))) = (&v.code, &v.statik) {
+            // Bound literal: a byte array layout still uses the binary
+            // side of the existing BL ABI. No array indexing is needed.
+            let mut cur = self.tmp();
+            w.w(&format!("let {} = bytes_new();", cur));
+            for &byte in bytes {
+                let next = self.tmp();
+                w.w(&format!("let {} = bytes_push(&{}, {}u8);", next, cur, byte));
+                cur = next;
+            }
+            sla_args.push("true".to_string());
+            sla_args.push(cur);
+            sla_args.push(self.zero_expr(&lt));
+            sla_args.push("0".to_string());
+            return Ok(());
+        }
         if v.ty == Ty::Bytes {
             sla_args.push("true".to_string());
             sla_args.push(v.code.as_str().to_string());
