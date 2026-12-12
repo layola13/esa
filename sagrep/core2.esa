@@ -1,0 +1,14 @@
+-module(core2).
+-export([main/0]).
+prefix(_, []) -> true;
+prefix([], _) -> false;
+prefix([A | T1], [A | T2]) -> prefix(T1, T2);
+prefix(_, _) -> false.
+scan([], _, N) -> N;
+scan([H | T], P, N) ->
+    case prefix([H | T], P) of
+        true -> scan(T, P, N + 1);
+        false -> scan(T, P, N)
+    end.
+main() ->
+    io:format("~p~n", [scan("hello world hello sagrep", "hello", 0)]).
